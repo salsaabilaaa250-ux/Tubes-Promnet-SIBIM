@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard Mahasiswa | SIBIM</title>
 
-    <link rel="stylesheet" href="{{ asset('css/mahasiswa.css') }}">
+    @vite(['resources/css/Mahasiswa.css'])
 </head>
 <body>
 

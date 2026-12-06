@@ -18,7 +18,7 @@
             </div>
 
             <div class="welcome-text">
-                <span class="subtitle">SISTEM INFORMASI BIMBINGAN</span>
+                <span class="subtitle">SISTEM INFORMASI BIMBINGAN SKRIPSI</span>
                 <h1>Wujudkan Perjalanan Akademikmu dengan Lebih Mudah.</h1>
                 <p>
                     Kelola proses bimbingan skripsi, pantau perkembangan,
@@ -71,7 +71,7 @@
                     </div>
 
                     <button type="button" class="login-button">
-                        Masuk ke Akun
+                        Login
                     </button>
 
                 </form>

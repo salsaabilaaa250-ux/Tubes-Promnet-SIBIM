@@ -7,7 +7,7 @@
 
     <title>SIBIM | Sistem Informasi Bimbingan Skripsi</title>
 
-    <link rel="stylesheet" href="{{ asset('css/guest.css') }}">
+    @vite(['resources/css/guest.css'])
 </head>
 <body>
 
