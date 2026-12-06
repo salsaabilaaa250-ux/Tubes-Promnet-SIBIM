@@ -1,98 +1,123 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard Mahasiswa | SIBIM</title>
+
+    <link rel="stylesheet" href="{{ asset('css/mahasiswa.css') }}">
 </head>
 <body>
 
-    <h1>Dashboard Mahasiswa</h1>
-    <p>Selamat datang di Sistem Informasi Bimbingan Skripsi.</p>
+    <!-- SIDEBAR -->
+    <div class="sidebar">
 
-    <hr>
+        <div class="logo">SI<span>BIM</span></div>
 
-    <h2>Informasi Mahasiswa</h2>
+        <p>Menu Utama</p>
+        <a href="/mahasiswa/dashboard" class="active">Dashboard</a>
+        <a href="#">Data Skripsi</a>
+        <a href="#">Pengajuan Bimbingan</a>
+        <a href="#">Catatan Bimbingan</a>
+        <a href="#">Riwayat Bimbingan</a>
+        <a href="#">Rekapitulasi</a>
 
-    <table border="1" cellpadding="10">
-        <tr>
-            <th>NIM</th>
-            <td>Belum tersedia</td>
-        </tr>
-        <tr>
-            <th>Nama Mahasiswa</th>
-            <td>Belum tersedia</td>
-        </tr>
-        <tr>
-            <th>Judul Skripsi</th>
-            <td>Belum tersedia</td>
-        </tr>
-        <tr>
-            <th>Dosen Pembimbing</th>
-            <td>Belum tersedia</td>
-        </tr>
-    </table>
+        <p>Lainnya</p>
+        <a href="#">Informasi</a>
+        <a href="/login">Logout</a>
 
-    <hr>
+    </div>
 
-    <h2>Ringkasan Bimbingan</h2>
+    <!-- MAIN CONTENT -->
+    <div class="main">
 
-    <table border="1" cellpadding="10">
-        <thead>
-            <tr>
-                <th>Total Bimbingan</th>
-                <th>Disetujui</th>
-                <th>Menunggu Verifikasi</th>
-                <th>Ditolak</th>
-            </tr>
-        </thead>
+        <div class="header">
+            <div>
+                <h1>Dashboard Mahasiswa</h1>
+                <p>Selamat datang! Pantau perkembangan bimbingan skripsimu.</p>
+            </div>
 
-        <tbody>
-            <tr>
-                <td>0</td>
-                <td>0</td>
-                <td>0</td>
-                <td>0</td>
-            </tr>
-        </tbody>
-    </table>
+            <div class="profile">
+                Mahasiswa
+            </div>
+        </div>
 
-    <hr>
+        <!-- STATISTIK -->
+        <div class="cards">
 
-    <h2>Menu Mahasiswa</h2>
+            <div class="card">
+                <p>Total Bimbingan</p>
+                <h2>12</h2>
+            </div>
 
-    <ul>
-        <li><a href="#">Dashboard</a></li>
-        <li><a href="#">Data Skripsi</a></li>
-        <li><a href="#">Pengajuan Bimbingan</a></li>
-        <li><a href="#">Catatan Bimbingan</a></li>
-        <li><a href="#">Riwayat Bimbingan</a></li>
-        <li><a href="#">Rekapitulasi Bimbingan</a></li>
-        <li><a href="#">Informasi</a></li>
-        <li><a href="#">Logout</a></li>
-    </ul>
+            <div class="card">
+                <p>Bimbingan Disetujui</p>
+                <h2>8</h2>
+            </div>
 
-    <hr>
+            <div class="card">
+                <p>Menunggu Verifikasi</p>
+                <h2>4</h2>
+            </div>
 
-    <h2>Riwayat Bimbingan Terbaru</h2>
+        </div>
 
-    <table border="1" cellpadding="10">
-        <thead>
-            <tr>
-                <th>No</th>
-                <th>Tanggal</th>
-                <th>Topik Bimbingan</th>
-                <th>Dosen Pembimbing</th>
-                <th>Status</th>
-            </tr>
-        </thead>
+        <!-- PROGRESS -->
+        <div class="content">
 
-        <tbody>
-            <tr>
-                <td colspan="5">Belum ada riwayat bimbingan.</td>
-            </tr>
-        </tbody>
-    </table>
+            <h3>Progres Bimbingan Skripsi</h3>
+
+            <div class="progress-info">
+                <span>8 dari 12 bimbingan disetujui</span>
+                <strong>66,67%</strong>
+            </div>
+
+            <div class="progress">
+                <div class="progress-bar"></div>
+            </div>
+
+        </div>
+
+        <!-- RIWAYAT -->
+        <div class="content">
+
+            <h3>Riwayat Bimbingan Terbaru</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Tanggal</th>
+                        <th>Topik Bimbingan</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>02 Desember 2026</td>
+                        <td>Revisi Bab I</td>
+                        <td>
+                            <span class="status approved">Disetujui</span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>2</td>
+                        <td>04 Desember 2026</td>
+                        <td>Konsultasi Bab II</td>
+                        <td>
+                            <span class="status pending">Menunggu</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+    </div>
 
 </body>
 </html>
