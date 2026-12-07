@@ -1,3 +1,7 @@
+
+/* =========================
+   PENGATURAN DASAR
+========================= */
 * {
     margin: 0;
     padding: 0;
@@ -15,6 +19,9 @@ body {
     min-height: 100vh;
 }
 
+/* =========================
+   BAGIAN KIRI
+========================= */
 .login-left {
     width: 50%;
     background: linear-gradient(145deg, #173D2D, #285B43);
@@ -76,6 +83,9 @@ body {
     color: #C4D8C9;
 }
 
+/* =========================
+   BAGIAN KANAN
+========================= */
 .login-right {
     width: 50%;
     display: flex;
@@ -191,6 +201,9 @@ body {
     color: #285B43;
 }
 
+/* =========================
+   RESPONSIVE
+========================= */
 @media (max-width: 850px) {
     .login-left {
         display: none;
