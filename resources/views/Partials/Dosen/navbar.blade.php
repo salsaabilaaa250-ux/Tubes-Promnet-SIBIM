@@ -1,32 +1,45 @@
-<header class="navbar">
+<header class="topbar">
 
-    <!-- Judul halaman -->
-    <div class="navbar-left">
-        <p>Workspace / Dashboard</p>
-        <h3>Dashboard Dosen</h3>
+    <!-- Bagian Kiri -->
+    <div class="topbar-left">
+
+        <div class="mobile-brand">
+            SIBIM<span>.</span>
+        </div>
+
+        <div class="breadcrumb">
+            Workspace <span>/</span> Dashboard
+        </div>
+
     </div>
 
-    <!-- Bagian kanan navbar -->
-    <div class="navbar-right">
+    <!-- Bagian Kanan -->
+    <div class="topbar-right">
 
         <!-- Tanggal -->
-        <div class="navbar-date">
+        <div class="date-info">
+            <i data-lucide="calendar-days"></i>
             <span id="current-date"></span>
         </div>
 
         <!-- Notifikasi -->
-        <button class="notification-button" type="button">
-            🔔
+        <button class="notification-btn" aria-label="Notifikasi">
+            <i data-lucide="bell"></i>
+            <span class="notification-dot"></span>
         </button>
 
-        <!-- Profil dosen -->
-        <div class="navbar-profile">
+        <!-- Profil Dosen -->
+        <div class="profile">
+
             <div class="profile-avatar">D</div>
 
             <div class="profile-info">
                 <h4>Dosen</h4>
-                <p>Dosen Pembimbing</p>
+                <span>Lecturer Account</span>
             </div>
+
+            <i data-lucide="chevron-down"></i>
+
         </div>
 
     </div>
