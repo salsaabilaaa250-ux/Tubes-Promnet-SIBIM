@@ -1,226 +1,236 @@
-
-/* =========================
-   PENGATURAN DASAR
-========================= */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background-color: #F4F6F3;
-    color: #26352D;
-}
-
-.login-container {
-    display: flex;
     min-height: 100vh;
 }
 
-/* =========================
-   BAGIAN KIRI
-========================= */
-.login-left {
-    width: 50%;
-    background: linear-gradient(145deg, #173D2D, #285B43);
-    color: white;
-    padding: 55px 65px;
+/* BACKGROUND */
+.login-container {
+    min-height: 100vh;
     display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background:
+        linear-gradient(rgba(20, 15, 65, 0.55), rgba(20, 15, 65, 0.72)),
+        url('/Images/BG Login.jpg') center / cover no-repeat;
 }
 
+/* LOGO */
 .brand {
+    position: absolute;
+    top: 35px;
+    left: 45px;
     display: flex;
     align-items: center;
     gap: 12px;
+    color: white;
+    z-index: 2;
 }
 
 .brand-icon {
-    width: 43px;
-    height: 43px;
-    background-color: white;
-    color: #1D4935;
+    width: 42px;
+    height: 42px;
+    background: #a58afb;
+    color: #211b46;
     border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 25px;
+    font-size: 23px;
     font-weight: bold;
 }
 
 .brand h2 {
-    font-size: 25px;
+    font-size: 24px;
     letter-spacing: 2px;
 }
 
-.welcome-text {
-    max-width: 490px;
-}
-
-.subtitle {
-    font-size: 12px;
-    letter-spacing: 3px;
-    color: #C4D8C9;
-}
-
-.welcome-text h1 {
-    font-size: 39px;
-    line-height: 1.3;
-    margin: 22px 0;
-}
-
-.welcome-text p {
-    font-size: 15px;
-    line-height: 1.8;
-    color: #D9E5DC;
-}
-
-.left-footer {
-    font-size: 12px;
-    color: #C4D8C9;
-}
-
-/* =========================
-   BAGIAN KANAN
-========================= */
-.login-right {
-    width: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 40px;
-}
-
+/* KARTU LOGIN */
 .login-box {
-    width: 100%;
-    max-width: 420px;
+    width: 390px;
+    padding: 35px;
+    background: rgba(32, 27, 76, 0.82);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(183, 154, 255, 0.65);
+    border-radius: 22px;
+    box-shadow: 0 10px 40px rgba(10, 5, 40, 0.35);
+    color: white;
+    z-index: 1;
+    animation: muncul 0.7s ease;
 }
 
+/* JUDUL LOGIN */
 .login-heading {
-    margin-bottom: 35px;
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.login-icon {
+    color: #b99cff;
+    font-size: 30px;
+    margin-bottom: 8px;
 }
 
 .login-heading h2 {
-    font-size: 30px;
-    margin-bottom: 10px;
-    color: #203B2C;
+    font-size: 25px;
+    margin-bottom: 8px;
 }
 
 .login-heading p {
-    color: #7A857D;
-    font-size: 14px;
+    color: #c9c0ed;
+    font-size: 13px;
 }
 
-/* =========================
-   FORM LOGIN
-========================= */
+/* INPUT */
 .form-group {
-    margin-bottom: 23px;
+    margin-bottom: 19px;
 }
 
 .form-group label {
     display: block;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
     font-size: 14px;
-    font-weight: bold;
+    font-weight: 600;
+    color: #e5ddff;
 }
 
 .form-group input {
     width: 100%;
-    padding: 15px;
-    border: 1px solid #D8DFD9;
-    border-radius: 9px;
+    padding: 13px;
+    border: 1px solid #65549d;
+    border-radius: 10px;
+    background: rgba(75, 61, 125, 0.55);
+    color: white;
     outline: none;
-    font-size: 14px;
-    background-color: white;
+    font-size: 13px;
+}
+
+.form-group input::placeholder {
+    color: #c0b5df;
 }
 
 .form-group input:focus {
-    border-color: #285B43;
-    box-shadow: 0 0 0 3px rgba(40, 91, 67, 0.1);
+    border-color: #b99cff;
+    box-shadow: 0 0 8px rgba(165, 138, 251, 0.35);
 }
 
+/* INGAT SAYA */
 .form-options {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 28px;
-    font-size: 13px;
+    font-size: 12px;
+    margin: 5px 0 22px;
+    color: #d4ccef;
 }
 
 .remember {
     display: flex;
     align-items: center;
-    gap: 7px;
-    color: #69756D;
+    gap: 6px;
 }
 
 .form-options a {
-    color: #285B43;
+    color: #c4aaff;
     text-decoration: none;
-    font-weight: bold;
 }
 
+/* TOMBOL */
 .login-button {
     width: 100%;
-    padding: 15px;
-    background-color: #285B43;
-    color: white;
+    padding: 13px;
     border: none;
-    border-radius: 9px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #a58afb, #7954db);
+    color: #211b46;
     font-size: 15px;
     font-weight: bold;
     cursor: pointer;
     transition: 0.3s;
 }
 
-.login-button:hover {
-    background-color: #173D2D;
-    transform: translateY(-2px);
+.login-button span {
+    margin-left: 6px;
 }
 
-/* =========================
-   CATATAN LOGIN
-========================= */
+.login-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 18px rgba(165, 138, 251, 0.4);
+}
+
+/* PESAN ERROR */
+.error-message {
+    color: #ffc5d2;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+/* FOOTER */
 .login-note {
     text-align: center;
-    margin-top: 35px;
-    line-height: 1.8;
-}
-
-.login-note p {
-    font-size: 13px;
-    color: #69756D;
-}
-
-.login-note span {
+    margin-top: 25px;
+    color: #c9c0ed;
     font-size: 12px;
-    color: #285B43;
 }
 
-/* =========================
-   RESPONSIVE
-========================= */
-@media (max-width: 850px) {
-    .login-left {
-        display: none;
+.page-footer {
+    position: absolute;
+    bottom: 20px;
+    color: #e0d8ff;
+    font-size: 11px;
+}
+
+/* DEKORASI */
+.decoration {
+    position: absolute;
+    border: 1px solid rgba(190, 160, 255, 0.4);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.decoration-one {
+    width: 180px;
+    height: 180px;
+    top: -75px;
+    right: -55px;
+}
+
+.decoration-two {
+    width: 100px;
+    height: 100px;
+    bottom: 55px;
+    left: 45px;
+}
+
+/* ANIMASI */
+@keyframes muncul {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
     }
 
-    .login-right {
-        width: 100%;
-        padding: 30px 22px;
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 
+/* RESPONSIVE */
 @media (max-width: 480px) {
-    .login-heading h2 {
-        font-size: 26px;
+    .login-box {
+        width: 90%;
+        padding: 27px 22px;
     }
 
-    .login-box {
-        max-width: 100%;
+    .brand {
+        top: 20px;
+        left: 20px;
     }
 }
