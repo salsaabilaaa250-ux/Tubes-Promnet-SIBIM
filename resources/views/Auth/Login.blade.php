@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login | SIBIM</title>
-    <link rel="stylesheet" href="{{ asset('css/Auth.css') }}">
+
     @vite('resources/css/Auth.css')
 </head>
 <body>
@@ -19,7 +19,9 @@
 
             <div class="welcome-text">
                 <span class="subtitle">SISTEM INFORMASI BIMBINGAN SKRIPSI</span>
+
                 <h1>Wujudkan Perjalanan Akademikmu dengan Lebih Mudah.</h1>
+
                 <p>
                     Kelola proses bimbingan skripsi, pantau perkembangan,
                     dan dapatkan informasi persetujuan sidang dalam satu sistem.
@@ -39,38 +41,51 @@
                     <p>Silakan masuk ke akun SIBIM Anda.</p>
                 </div>
 
-                <form onsubmit="return false;">
+                <form action="{{ route('login.process') }}" method="POST">
+
+                    @csrf
 
                     <div class="form-group">
-                        <label for="identity">Email / NIM / NIP</label>
+                        <label for="email">Email</label>
+
                         <input
                             type="text"
-                            id="identity"
-                            placeholder="Masukkan email, NIM, atau NIP"
+                            id="email"
+                            name="email"
+                            value="{{ old('email') }}"
+                            placeholder="Masukkan email"
                             required
                         >
                     </div>
 
                     <div class="form-group">
                         <label for="password">Password</label>
+
                         <input
                             type="password"
                             id="password"
+                            name="password"
                             placeholder="Masukkan password"
                             required
                         >
                     </div>
 
+                    @if ($errors->any())
+                        <div class="error-message">
+                            {{ $errors->first() }}
+                        </div>
+                    @endif
+
                     <div class="form-options">
                         <label class="remember">
-                            <input type="checkbox">
+                            <input type="checkbox" name="remember">
                             Ingat saya
                         </label>
 
                         <a href="#">Lupa password?</a>
                     </div>
 
-                    <button type="button" class="login-button">
+                    <button type="submit" class="login-button">
                         Login
                     </button>
 
