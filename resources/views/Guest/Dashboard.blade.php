@@ -6,7 +6,7 @@
 
     <title>SIBIM | Sistem Informasi Bimbingan Skripsi</title>
 
-    @vite(['resources/css/guest.css'])
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
 
@@ -172,6 +172,11 @@
         <a href="/login">Login Sekarang</a>
 
     </section>
+    <div class="min-h-screen bg-purple-600 flex items-center justify-center">
+    <h1 class="text-4xl font-bold text-white">
+        SIBIM BERHASIL! 💜
+    </h1>
+    </div>
 
     <!-- FOOTER -->
     <footer>

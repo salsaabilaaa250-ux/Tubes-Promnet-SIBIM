@@ -1,19 +1,50 @@
 <div class="sidebar">
 
-    <div class="logo">SI<span>BIM</span></div>
+    <!-- LOGO -->
+    <div class="logo">
+        <div class="logo-icon">S</div>
+        <div>
+            <span class="logo-name">SIBIM.</span>
+            <small>Academic Companion</small>
+        </div>
+    </div>
 
-    <p>Menu Utama</p>
+    <!-- MENU UTAMA -->
+    <p>MENU UTAMA</p>
 
-    <a href="/mahasiswa/dashboard" class="active">Dashboard</a>
-    <a href="#">Data Skripsi</a>
-    <a href="#">Pengajuan Bimbingan</a>
-    <a href="#">Catatan Bimbingan</a>
-    <a href="#">Riwayat Bimbingan</a>
-    <a href="#">Rekapitulasi</a>
+    <a href="/mahasiswa/dashboard" class="active">
+        <span>▦</span> Dashboard
+    </a>
 
-    <p>Lainnya</p>
+    <a href="#">
+        <span>📚</span> Data Skripsi
+    </a>
 
-    <a href="#">Informasi</a>
-    <a href="/login">Logout</a>
+    <a href="#">
+        <span>📝</span> Pengajuan Bimbingan
+    </a>
+
+    <a href="#">
+        <span>💬</span> Catatan Bimbingan
+    </a>
+
+    <a href="#">
+        <span>🕘</span> Riwayat Bimbingan
+    </a>
+
+    <a href="#">
+        <span>📊</span> Rekapitulasi
+    </a>
+
+    <!-- MENU LAINNYA -->
+    <p>LAINNYA</p>
+
+    <a href="#">
+        <span>📢</span> Informasi
+    </a>
+
+    <a href="/login">
+        <span>↪</span> Logout
+    </a>
 
 </div>

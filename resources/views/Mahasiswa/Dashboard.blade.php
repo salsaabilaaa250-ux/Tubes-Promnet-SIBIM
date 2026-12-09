@@ -16,7 +16,7 @@
                 Sedikit demi sedikit, pasti sampai tujuan!
             </p>
 
-            <a href="#" class="welcome-button">
+            <a href="#progress-bimbingan" class="welcome-button">
                 Lihat Bimbingan →
             </a>
         </div>
@@ -53,7 +53,7 @@
     </section>
 
     <!-- PROGRESS -->
-    <section class="dashboard-card progress-section">
+    <section class="dashboard-card progress-section" id="progress-bimbingan">
 
         <div class="section-heading">
             <div>
@@ -78,7 +78,7 @@
     </section>
 
     <!-- RIWAYAT -->
-    <section class="dashboard-card history-section">
+    <section class="dashboard-card history-section" id="riwayat-bimbingan">
 
         <div class="section-heading">
             <div>
@@ -86,7 +86,7 @@
                 <h3>Riwayat Bimbingan 📝</h3>
             </div>
 
-            <a href="#" class="see-all">Lihat Semua →</a>
+            <a href="#riwayat-bimbingan" class="see-all">Lihat Semua →</a>
         </div>
 
         <div class="history-list">
