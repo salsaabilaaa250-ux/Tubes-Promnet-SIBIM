@@ -9,7 +9,7 @@
 </head>
 <body>
 
-    <div class="login-container">
+    <div class="login-container" style="background: linear-gradient(rgba(20, 15, 65, 0.35), rgba(20, 15, 65, 0.45)), url('{{ asset('Images/BGLogin.jpg') }}') center / cover no-repeat;">
 
         <!-- LOGO -->
         <div class="brand">
