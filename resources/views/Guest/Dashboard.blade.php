@@ -6,177 +6,260 @@
 
     <title>SIBIM | Sistem Informasi Bimbingan Skripsi</title>
 
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @vite([
+        'resources/css/app.css',
+        'resources/css/Guest.css',
+        'resources/js/app.js',
+        'resources/js/Guest.js'
+    ])
 </head>
 <body>
 
     <!-- NAVBAR -->
     <nav class="navbar">
 
-        <div class="logo">
-            SI<span>BIM</span>
-        </div>
+        <a href="/" class="logo">
+            SI<span>BIM.</span>
+        </a>
 
-        <div>
-            <a href="/">Beranda</a>
+        <div class="nav-menu">
+            <a href="#beranda">Beranda</a>
             <a href="#tentang">Tentang</a>
             <a href="#fitur">Fitur</a>
             <a href="#alur">Alur Bimbingan</a>
-            <a href="/login" class="login-btn">Login</a>
+            <a href="/login" class="login-btn">Masuk ↗</a>
         </div>
 
     </nav>
 
+
     <!-- HERO -->
-    <section class="hero">
+    <section class="hero" id="beranda">
 
-        <h1>Sistem Informasi Bimbingan Skripsi</h1>
+        <div class="hero-content">
 
-        <p>
-            Selamat datang di SIBIM, sistem informasi berbasis web
-            untuk membantu proses pencatatan dan monitoring
-            bimbingan skripsi antara mahasiswa dan dosen pembimbing.
-        </p>
+            <span class="hero-label">
+                ✦ SISTEM INFORMASI BIMBINGAN SKRIPSI
+            </span>
 
-        <a href="/login">Mulai Sekarang</a>
+            <h1>
+                Bimbingan Skripsi
+                <span>Jadi Lebih Terarah.</span>
+            </h1>
+
+            <p>
+                Kelola proses bimbingan skripsi dengan lebih mudah.
+                Mulai dari pengajuan, konsultasi, hingga pemantauan
+                perkembangan dalam satu sistem.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="/login" class="primary-btn">
+                    Mulai Sekarang →
+                </a>
+
+                <a href="#tentang" class="secondary-btn">
+                    Kenali SIBIM
+                </a>
+            </div>
+
+        </div>
+
+
+        <!-- MOCKUP ALUR BIMBINGAN -->
+        <div class="hero-visual">
+
+            <div class="visual-decoration"></div>
+
+            <div class="preview-card">
+
+                <div class="preview-header">
+                    <div>
+                        <span>SIBIM</span>
+                        <h3>Alur Bimbingan</h3>
+                    </div>
+
+                    <div class="preview-icon">✦</div>
+                </div>
+
+                <div class="preview-item">
+                    <div class="preview-number">01</div>
+                    <div>
+                        <h4>Pengajuan Bimbingan</h4>
+                        <p>Mahasiswa mengajukan konsultasi</p>
+                    </div>
+                </div>
+
+                <div class="preview-item">
+                    <div class="preview-number">02</div>
+                    <div>
+                        <h4>Verifikasi Dosen</h4>
+                        <p>Dosen memeriksa pengajuan</p>
+                    </div>
+                </div>
+
+                <div class="preview-item">
+                    <div class="preview-number">03</div>
+                    <div>
+                        <h4>Catatan Bimbingan</h4>
+                        <p>Hasil konsultasi tercatat</p>
+                    </div>
+                </div>
+
+                <div class="preview-item">
+                    <div class="preview-number">04</div>
+                    <div>
+                        <h4>Monitoring</h4>
+                        <p>Perkembangan dapat dipantau</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="floating-note">
+                ✨ Bimbingan lebih terorganisir
+            </div>
+
+        </div>
 
     </section>
+
 
     <!-- TENTANG -->
     <section class="section" id="tentang">
 
-        <h2>Tentang SIBIM</h2>
+        <span class="section-label">TENTANG SIBIM</span>
+
+        <h2>
+            Satu tempat untuk
+            mengelola bimbingan skripsi.
+        </h2>
 
         <p class="section-desc">
-            SIBIM merupakan sistem yang dirancang untuk mempermudah
-            mahasiswa dalam mengajukan bimbingan, mencatat hasil
-            konsultasi, serta memantau perkembangan bimbingan skripsi
-            secara terstruktur dan terintegrasi.
+            SIBIM merupakan sistem informasi berbasis web yang
+            membantu mahasiswa dan dosen dalam mengelola proses
+            bimbingan skripsi secara terstruktur dan terintegrasi.
         </p>
 
     </section>
 
-    <!-- FITUR -->
-    <section class="section" id="fitur">
 
-        <h2>Fitur Sistem</h2>
+    <!-- FITUR -->
+    <section class="section feature-section" id="fitur">
+
+        <span class="section-label">FITUR SISTEM</span>
+
+        <h2>Semua kebutuhan bimbingan dalam satu sistem.</h2>
 
         <p class="section-desc">
-            Berbagai fitur yang mendukung proses bimbingan skripsi.
+            Fitur yang membantu setiap tahap proses bimbingan skripsi.
         </p>
 
         <div class="feature-container">
 
             <div class="feature-card">
+                <div class="feature-icon">📝</div>
                 <h3>Pengajuan Bimbingan</h3>
-                <p>
-                    Mahasiswa dapat mengajukan jadwal dan topik
-                    konsultasi kepada dosen pembimbing.
-                </p>
+                <p>Mahasiswa dapat mengajukan jadwal dan topik konsultasi kepada dosen.</p>
             </div>
 
             <div class="feature-card">
+                <div class="feature-icon">📚</div>
                 <h3>Catatan Konsultasi</h3>
-                <p>
-                    Mencatat hasil konsultasi dan arahan revisi
-                    dari dosen pembimbing.
-                </p>
+                <p>Mencatat hasil konsultasi dan arahan revisi dari dosen pembimbing.</p>
             </div>
 
             <div class="feature-card">
+                <div class="feature-icon">✓</div>
                 <h3>Verifikasi Bimbingan</h3>
-                <p>
-                    Dosen dapat memeriksa dan memberikan
-                    persetujuan terhadap aktivitas bimbingan.
-                </p>
+                <p>Dosen dapat memeriksa dan menyetujui aktivitas bimbingan.</p>
             </div>
 
             <div class="feature-card">
+                <div class="feature-icon">📊</div>
                 <h3>Monitoring Bimbingan</h3>
-                <p>
-                    Memantau perkembangan dan status
-                    bimbingan skripsi.
-                </p>
+                <p>Memantau perkembangan dan status bimbingan skripsi.</p>
             </div>
 
             <div class="feature-card">
+                <div class="feature-icon">🗂️</div>
                 <h3>Riwayat Bimbingan</h3>
-                <p>
-                    Melihat catatan seluruh aktivitas
-                    bimbingan yang telah dilakukan.
-                </p>
+                <p>Melihat catatan seluruh aktivitas bimbingan yang telah dilakukan.</p>
             </div>
 
             <div class="feature-card">
+                <div class="feature-icon">📋</div>
                 <h3>Rekapitulasi</h3>
-                <p>
-                    Menyediakan laporan dan rekapitulasi
-                    aktivitas bimbingan skripsi.
-                </p>
+                <p>Menyediakan laporan aktivitas bimbingan skripsi.</p>
             </div>
 
         </div>
 
     </section>
 
-    <!-- ALUR -->
-    <section class="section" id="alur">
 
-        <h2>Alur Bimbingan</h2>
+    <!-- ALUR BIMBINGAN -->
+    <section class="section flow-section" id="alur">
+
+        <span class="section-label">TAHAPAN BIMBINGAN</span>
+
+        <h2>Bagaimana SIBIM bekerja?</h2>
 
         <p class="section-desc">
-            Berikut tahapan proses bimbingan skripsi melalui SIBIM.
+            Proses bimbingan skripsi melalui beberapa tahapan berikut.
         </p>
 
         <div class="flow-container">
 
             <div class="flow-item">
-                <h3>01. Pengajuan Bimbingan</h3>
-                <p>Mahasiswa mengajukan bimbingan kepada dosen pembimbing.</p>
+                <span>01</span>
+                <h3>Pengajuan</h3>
+                <p>Mahasiswa mengajukan bimbingan.</p>
             </div>
 
             <div class="flow-item">
-                <h3>02. Konsultasi</h3>
-                <p>Mahasiswa melakukan konsultasi bersama dosen pembimbing.</p>
+                <span>02</span>
+                <h3>Konsultasi</h3>
+                <p>Mahasiswa melakukan konsultasi dengan dosen.</p>
             </div>
 
             <div class="flow-item">
-                <h3>03. Pencatatan</h3>
-                <p>Mahasiswa mencatat hasil konsultasi dan arahan revisi.</p>
+                <span>03</span>
+                <h3>Pencatatan</h3>
+                <p>Hasil konsultasi dicatat dalam sistem.</p>
             </div>
 
             <div class="flow-item">
-                <h3>04. Verifikasi</h3>
-                <p>Dosen memeriksa dan memverifikasi catatan bimbingan.</p>
+                <span>04</span>
+                <h3>Verifikasi</h3>
+                <p>Dosen memeriksa catatan bimbingan.</p>
             </div>
 
             <div class="flow-item">
-                <h3>05. Monitoring</h3>
-                <p>Mahasiswa dapat melihat riwayat dan perkembangan bimbingan.</p>
+                <span>05</span>
+                <h3>Monitoring</h3>
+                <p>Perkembangan bimbingan dapat dipantau.</p>
             </div>
 
         </div>
 
     </section>
 
-    <!-- INFORMASI -->
+
+    <!-- AJAKAN LOGIN -->
     <section class="information">
 
-        <h2>Mulai Bimbingan Skripsimu</h2>
+        <h2>Siap memulai bimbingan skripsi?</h2>
 
         <p>
-            Silakan masuk menggunakan akun yang telah terdaftar
-            untuk mengakses seluruh fitur SIBIM.
+            Masuk ke SIBIM untuk mengakses seluruh fitur
+            bimbingan skripsi.
         </p>
 
-        <a href="/login">Login Sekarang</a>
+        <a href="/login">Masuk ke SIBIM ↗</a>
 
     </section>
-    <div class="min-h-screen bg-purple-600 flex items-center justify-center">
-    <h1 class="text-4xl font-bold text-white">
-        SIBIM BERHASIL! 💜
-    </h1>
-    </div>
+
 
     <!-- FOOTER -->
     <footer>
