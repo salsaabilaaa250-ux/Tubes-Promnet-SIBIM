@@ -1,40 +1,53 @@
 <?php
 
-namespace Database\Seeders;
+namespace App\Http\Controllers;
 
-use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Hash;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
-class UserSeeder extends Seeder
+class LoginController extends Controller
 {
-    public function run(): void
+    // Menampilkan halaman login
+    public function showLogin()
     {
-        DB::table('users')->insert([
-            [
-                'name' => 'Admin SIBIM',
-                'email' => 'adminSibim@Pilkom.com',
-                'password' => Hash::make('adminMantau'),
-                'role' => 'admin',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'name' => 'Dosen Pembimbing',
-                'email' => 'dosenPilkom@Upi.edu',
-                'password' => Hash::make('dosenNgebimbing'),
-                'role' => 'dosen',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'name' => 'Mahasiswa Bimbingan',
-                'email' => 'mahasiswaBimbinganPilkom@Student.Upi.Edu',
-                'password' => Hash::make('mahasiswaDibimbing'),
-                'role' => 'mahasiswa',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
+        return view('Auth.login');
+    }
+
+    // Memproses login
+    public function login(Request $request)
+    {
+        $credentials = $request->validate([
+            'email' => 'required|email',
+            'password' => 'required',
         ]);
+
+        if (Auth::attempt($credentials)) {
+            $request->session()->regenerate();
+
+            $role = Auth::user()->role;
+
+            if ($role == 'admin') {
+                return redirect('/admin/dashboard');
+            } elseif ($role == 'dosen') {
+                return redirect('/dosen/dashboard');
+            } elseif ($role == 'mahasiswa') {
+                return redirect('/mahasiswa/dashboard');
+            }
+        }
+
+        return back()->withErrors([
+            'email' => 'Email atau password salah.',
+        ])->onlyInput('email');
+    }
+
+    // Logout pengguna
+    public function logout(Request $request)
+    {
+        Auth::logout();
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect('/login');
     }
 }
