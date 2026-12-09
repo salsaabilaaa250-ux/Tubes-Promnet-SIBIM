@@ -8,7 +8,7 @@
         </div>
 
         <div class="breadcrumb">
-            Workspace <span>/</span> Dashboard
+            Beranda <span>/</span> Dashboard
         </div>
 
     </div>
@@ -35,7 +35,7 @@
 
             <div class="profile-info">
                 <h4>Dosen</h4>
-                <span>Lecturer Account</span>
+                <span>Akun Dosen</span>
             </div>
 
             <i data-lucide="chevron-down"></i>

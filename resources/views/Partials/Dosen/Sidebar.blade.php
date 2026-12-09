@@ -6,7 +6,7 @@
 
         <div>
             <h2>SIBIM<span>.</span></h2>
-            <p>Academic Companion</p>
+            <p>Sistem Informasi Bimbingan Skripsi</p>
         </div>
     </div>
 

@@ -6,7 +6,7 @@
 
     <title>@yield('title') | SIBIM</title>
 
-    <script src="https://unpkg.com/lucide@latest" defer></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
 
     @vite([
         'resources/css/Dosen.css',

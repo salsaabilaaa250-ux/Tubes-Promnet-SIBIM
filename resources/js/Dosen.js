@@ -1,7 +1,6 @@
 // Menampilkan ikon dari Lucide
 lucide.createIcons();
 
-
 // Menampilkan tanggal hari ini
 const tanggal = document.getElementById('current-date');
 
