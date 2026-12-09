@@ -53,12 +53,14 @@ body {
     color: white;
 }
 
-/* MAIN */
-.main {
+/* MAIN CONTENT */
+.main-content {
     margin-left: 250px;
     padding: 35px;
+    min-height: 100vh;
 }
 
+/* NAVBAR */
 .header {
     display: flex;
     justify-content: space-between;
@@ -96,7 +98,7 @@ body {
     background: white;
     padding: 25px;
     border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
     border: 1px solid #edf0f4;
 }
 
@@ -154,7 +156,8 @@ table {
     border-collapse: collapse;
 }
 
-th, td {
+th,
+td {
     padding: 15px;
     text-align: left;
     border-bottom: 1px solid #edf0f4;
@@ -166,6 +169,7 @@ th {
     background: #f8fafc;
 }
 
+/* STATUS */
 .status {
     padding: 6px 12px;
     border-radius: 20px;
@@ -182,13 +186,21 @@ th {
     color: #b45309;
 }
 
+/* FOOTER */
+.footer {
+    padding: 20px 0;
+    color: #8290a0;
+    font-size: 13px;
+    text-align: center;
+}
+
 /* RESPONSIVE */
 @media (max-width: 900px) {
     .cards {
         grid-template-columns: 1fr;
     }
 
-    .main {
+    .main-content {
         margin-left: 0;
         padding: 20px;
     }
