@@ -4,78 +4,121 @@
 
 @section('content')
 
+    <!-- SAPAAN -->
+    <section class="welcome-section">
+        <div class="welcome-text">
+            <span class="welcome-label">✦ YOUR ACADEMIC SPACE</span>
+
+            <h1>Hai, Mahasiswa! 👋</h1>
+
+            <p>
+                Semangat terus menyelesaikan skripsimu.
+                Sedikit demi sedikit, pasti sampai tujuan!
+            </p>
+
+            <a href="#" class="welcome-button">
+                Lihat Bimbingan →
+            </a>
+        </div>
+
+        <div class="welcome-decoration">
+            🎓
+        </div>
+    </section>
+
     <!-- STATISTIK -->
-    <div class="cards">
+    <section class="stats-section">
 
-        <div class="card">
+        <div class="stat-card purple-card">
+            <div class="stat-icon">📚</div>
             <p>Total Bimbingan</p>
-            <h2>12</h2>
+            <h2 class="counter" data-target="12">0</h2>
+            <span>Seluruh sesi bimbingan</span>
         </div>
 
-        <div class="card">
-            <p>Bimbingan Disetujui</p>
-            <h2>8</h2>
-        </div>
-
-        <div class="card">
+        <div class="stat-card orange-card">
+            <div class="stat-icon">⏳</div>
             <p>Menunggu Verifikasi</p>
-            <h2>4</h2>
+            <h2 class="counter" data-target="4">0</h2>
+            <span>Perlu diperiksa dosen</span>
         </div>
 
-    </div>
+        <div class="stat-card green-card">
+            <div class="stat-icon">✨</div>
+            <p>Bimbingan Disetujui</p>
+            <h2 class="counter" data-target="8">0</h2>
+            <span>Berhasil disetujui</span>
+        </div>
+
+    </section>
 
     <!-- PROGRESS -->
-    <div class="content">
+    <section class="dashboard-card progress-section">
 
-        <h3>Progres Bimbingan Skripsi</h3>
+        <div class="section-heading">
+            <div>
+                <span class="section-label">YOUR JOURNEY</span>
+                <h3>Progres Bimbingan 🌷</h3>
+            </div>
 
-        <div class="progress-info">
-            <span>8 dari 12 bimbingan disetujui</span>
-            <strong>66,67%</strong>
+            <span class="progress-percentage">66,67%</span>
         </div>
 
-        <div class="progress">
-            <div class="progress-bar"></div>
+        <p>8 dari 12 sesi bimbingan telah disetujui.</p>
+
+        <div class="progress-track">
+            <div class="progress-fill"></div>
         </div>
 
-    </div>
+        <div class="progress-footer">
+            <span>Terus semangat!</span>
+            <span>12 sesi</span>
+        </div>
+
+    </section>
 
     <!-- RIWAYAT -->
-    <div class="content">
+    <section class="dashboard-card history-section">
 
-        <h3>Riwayat Bimbingan Terbaru</h3>
+        <div class="section-heading">
+            <div>
+                <span class="section-label">LATEST ACTIVITY</span>
+                <h3>Riwayat Bimbingan 📝</h3>
+            </div>
 
-        <table>
-            <thead>
-                <tr>
-                    <th>No</th>
-                    <th>Tanggal</th>
-                    <th>Topik Bimbingan</th>
-                    <th>Status</th>
-                </tr>
-            </thead>
+            <a href="#" class="see-all">Lihat Semua →</a>
+        </div>
 
-            <tbody>
-                <tr>
-                    <td>1</td>
-                    <td>02 Desember 2026</td>
-                    <td>Revisi Bab I</td>
-                    <td>
-                        <span class="status approved">Disetujui</span>
-                    </td>
-                </tr>
+        <div class="history-list">
 
-                <tr>
-                    <td>2</td>
-                    <td>04 Desember 2026</td>
-                    <td>Konsultasi Bab II</td>
-                    <td>
-                        <span class="status pending">Menunggu</span>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
+            <div class="history-item">
+                <div class="history-icon">📖</div>
 
-    </div>
+                <div class="history-detail">
+                    <h4>Revisi Bab I</h4>
+                    <p>02 Desember 2026</p>
+                </div>
+
+                <span class="history-status approved">
+                    Disetujui
+                </span>
+            </div>
+
+            <div class="history-item">
+                <div class="history-icon">💬</div>
+
+                <div class="history-detail">
+                    <h4>Konsultasi Bab II</h4>
+                    <p>04 Desember 2026</p>
+                </div>
+
+                <span class="history-status pending">
+                    Menunggu
+                </span>
+            </div>
+
+        </div>
+
+    </section>
 
 @endsection
