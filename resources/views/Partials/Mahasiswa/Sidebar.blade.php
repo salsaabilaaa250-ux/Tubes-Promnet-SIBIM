@@ -12,12 +12,12 @@
     <!-- MENU UTAMA -->
     <p>MENU UTAMA</p>
 
-    <a href="/mahasiswa/dashboard" class="active">
-        <span>▦</span> Dashboard
+    <a href="{{ url('/mahasiswa/dashboard') }}">
+    ▦ Dashboard
     </a>
 
-    <a href="#">
-        <span>🪪</span> Profil Saya
+    <a href="{{ route('mahasiswa.profil') }}">
+    👩🏻‍🎓 Profil Saya
     </a>
     
     <a href="#">
