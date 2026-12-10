@@ -1,0 +1,443 @@
+
+/* =================================
+   LAYOUT UTAMA
+================================= */
+
+.skripsi-main {
+    margin-left: 280px;
+    width: calc(100% - 280px);
+    min-height: 80vh;
+    padding: 40px;
+    box-sizing: border-box;
+}
+
+.skripsi-heading {
+    margin-bottom: 25px;
+}
+
+.skripsi-heading h1 {
+    font-size: 32px;
+    color: #3d1e98;
+    margin-bottom: 10px;
+}
+
+.skripsi-heading p {
+    color: #7454dc;
+}
+
+/* =================================
+   FORM TAMBAH DAN EDIT
+================================= */
+
+.skripsi-card {
+    background: white;
+    padding: 28px;
+    border-radius: 18px;
+    margin-top: 20px;
+    box-shadow: 0 7px 25px rgba(41, 32, 82, 0.07);
+}
+
+.skripsi-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.skripsi-card label {
+    color: #292052;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 8px;
+}
+
+.skripsi-card input,
+.skripsi-card select,
+.skripsi-card textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #e4dff0;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 13px;
+    color: #51496b;
+    background: #fff;
+    outline: none;
+    box-sizing: border-box;
+    transition: .2s;
+}
+
+.skripsi-card input:focus,
+.skripsi-card select:focus,
+.skripsi-card textarea:focus {
+    border-color: #7454dc;
+    box-shadow: 0 0 0 3px rgba(116, 84, 220, .1);
+}
+
+.skripsi-card textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.skripsi-card button {
+    background: #7454dc;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 700;
+    width: fit-content;
+    transition: .2s;
+}
+
+.skripsi-card button:hover {
+    background: #5d3cc5;
+}
+
+.skripsi-card a {
+    color: #7454dc;
+    text-decoration: none;
+}
+
+/* =================================
+   HEADER PENGAJUAN
+================================= */
+
+.pengajuan-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.pengajuan-label {
+    color: #9277e9;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.pengajuan-header h1 {
+    color: #292052;
+    font-size: 32px;
+    margin: 8px 0;
+}
+
+.pengajuan-header p {
+    color: #85809a;
+    font-size: 14px;
+}
+
+.btn-tambah-pengajuan {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #7454dc;
+    color: white !important;
+    padding: 13px 20px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 13px;
+    box-shadow: 0 6px 16px #7454dc35;
+    transition: .2s;
+}
+
+.btn-tambah-pengajuan:hover {
+    background: #5d3cc5;
+    transform: translateY(-2px);
+}
+
+/* =================================
+   NOTIFIKASI
+================================= */
+
+.pengajuan-alert {
+    padding: 15px 18px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.pengajuan-alert.success {
+    background: #e9f9ef;
+    color: #25834b;
+}
+
+.pengajuan-alert.error {
+    background: #fff0f0;
+    color: #c34444;
+}
+
+/* =================================
+   INFO RIWAYAT
+================================= */
+
+.pengajuan-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+    padding: 20px 24px;
+    border-radius: 16px;
+    margin-bottom: 22px;
+    box-shadow: 0 5px 20px #2920520a;
+}
+
+.pengajuan-info > div {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.info-icon {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    background: #f0ebff;
+    border-radius: 13px;
+    font-size: 22px;
+}
+
+.pengajuan-info h3 {
+    color: #292052;
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.pengajuan-info p {
+    color: #9993a9;
+    font-size: 12px;
+}
+
+.jumlah-pengajuan {
+    background: #f0ebff;
+    color: #7454dc;
+    padding: 9px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* =================================
+   CARD PENGAJUAN
+================================= */
+
+.pengajuan-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.pengajuan-card {
+    background: white;
+    padding: 24px;
+    border-radius: 18px;
+    border: 1px solid #eeeaf8;
+    box-shadow: 0 7px 25px #2920520a;
+    transition: .25s;
+}
+
+.pengajuan-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px #7454dc18;
+}
+
+.pengajuan-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.pengajuan-card-icon {
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    background: #f0ebff;
+    border-radius: 13px;
+    font-size: 21px;
+}
+
+.pengajuan-card h3 {
+    color: #292052;
+    font-size: 17px;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.status-badge {
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.status-menunggu {
+    color: #a36b0b;
+    background: #fff3d6;
+}
+
+.status-disetujui {
+    color: #21834b;
+    background: #e4f8eb;
+}
+
+.status-ditolak {
+    color: #c34242;
+    background: #ffebeb;
+}
+
+.status-selesai {
+    color: #5365b5;
+    background: #edf0ff;
+}
+
+/* =================================
+   DETAIL PENGAJUAN
+================================= */
+
+.pengajuan-detail {
+    display: grid;
+    gap: 15px;
+    padding: 17px 0;
+    border-top: 1px solid #f0edf6;
+    border-bottom: 1px solid #f0edf6;
+}
+
+.pengajuan-detail > div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.pengajuan-detail > div > span {
+    font-size: 19px;
+}
+
+.pengajuan-detail small,
+.catatan-pengajuan small {
+    display: block;
+    color: #a29caf;
+    font-size: 11px;
+    margin-bottom: 5px;
+}
+
+.pengajuan-detail p,
+.catatan-pengajuan p {
+    color: #51496b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.catatan-pengajuan {
+    background: #f8f6ff;
+    padding: 13px;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+/* =================================
+   TOMBOL EDIT DAN HAPUS
+================================= */
+
+.pengajuan-card-footer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn-edit-pengajuan,
+.btn-hapus-pengajuan {
+    border: none;
+    border-radius: 9px;
+    padding: 10px 13px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn-edit-pengajuan {
+    background: #f0ebff;
+    color: #7454dc !important;
+}
+
+.btn-hapus-pengajuan {
+    background: #fff0f0;
+    color: #d34d4d;
+}
+
+.pengajuan-card-footer form {
+    margin: 0;
+}
+
+.pengajuan-locked {
+    color: #8b849e;
+    font-size: 12px;
+}
+
+/* =================================
+   BELUM ADA PENGAJUAN
+================================= */
+
+.pengajuan-empty {
+    grid-column: 1 / -1;
+    background: white;
+    padding: 55px 20px;
+    text-align: center;
+    border-radius: 18px;
+    box-shadow: 0 7px 25px #2920520a;
+}
+
+.pengajuan-empty > div {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.pengajuan-empty h3 {
+    color: #292052;
+    margin-bottom: 8px;
+}
+
+.pengajuan-empty p {
+    color: #9993a9;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 700px) {
+    .skripsi-main {
+        margin-left: 0;
+        width: 100%;
+        padding: 25px 18px;
+    }
+
+    .pengajuan-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .pengajuan-header h1 {
+        font-size: 25px;
+    }
+
+    .pengajuan-info {
+        align-items: flex-start;
+        gap: 12px;
+        flex-direction: column;
+    }
+
+    .pengajuan-list {
+        grid-template-columns: 1fr;
+    }
+}
