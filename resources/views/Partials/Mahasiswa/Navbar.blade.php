@@ -1,12 +1,7 @@
 <div class="header">
-
-    <div>
-        <h1>Dashboard Mahasiswa</h1>
-        <p>Selamat datang! Pantau perkembangan bimbingan skripsimu.</p>
-    </div>
+    <div class="header-spacer"></div>
 
     <div class="profile">
-        Mahasiswa
+        <span>Mahasiswa</span>
     </div>
-
 </div>
