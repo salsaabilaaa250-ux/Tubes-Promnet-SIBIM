@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LoginController;
+use App\Http\Controllers\MahasiswaController;
 
 // HALAMAN GUEST
 Route::get('/', function () {
@@ -24,6 +25,15 @@ Route::get('/admin/dashboard', function () {
 Route::get('/mahasiswa/dashboard', function () {
     return view('mahasiswa.dashboard');
 })->middleware('role:mahasiswa');
+
+// PROFIL MAHASISWA
+Route::get('/mahasiswa/profil', [MahasiswaController::class, 'profil'])
+    ->middleware('role:mahasiswa')
+    ->name('mahasiswa.profil');
+
+Route::put('/mahasiswa/profil', [MahasiswaController::class, 'updateProfil'])
+    ->middleware('role:mahasiswa')
+    ->name('mahasiswa.profil.update');
 
 // DASHBOARD DOSEN
 Route::get('/dosen/dashboard', function () {
