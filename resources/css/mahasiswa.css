@@ -6,8 +6,8 @@
 }
 
 body {
-    background: #faf8ff;
-    color: #342d49;
+    background: transparent;
+    color: #3d1e98;
 }
 
 /* SIDEBAR */
@@ -17,27 +17,53 @@ body {
     position: fixed;
     padding: 30px 20px;
     background: #eee7ff;
+    overflow-y: auto;
 }
 
 .logo {
-    font-size: 27px;
-    font-weight: bold;
-    color: #7952c7;
-    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 45px;
 }
 
-.logo span {
-    color: #e6a1c3;
+.logo-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #a78bea, #7952c7);
+    color: white;
+    border-radius: 14px;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo-name {
+    display: block;
+    color: #7952c7;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.logo small {
+    color: #9990ae;
+    font-size: 10px;
 }
 
 .sidebar p {
     font-size: 11px;
-    color: #9990ae;
+    font-weight: bold;
+    color: #562db6;
     margin: 20px 12px 10px;
+    letter-spacing: 1px;
 }
 
 .sidebar a {
-    display: block;
+    display: flex;
+    align-items: center;
+    gap: 12px;
     padding: 13px 15px;
     margin-bottom: 7px;
     border-radius: 10px;
@@ -47,10 +73,17 @@ body {
     transition: 0.3s;
 }
 
+.sidebar a span {
+    width: 22px;
+    text-align: center;
+    font-size: 17px;
+}
+
 .sidebar a:hover,
 .sidebar a.active {
     background: #9471dc;
     color: white;
+    transform: translateX(4px);
 }
 
 /* KONTEN UTAMA */
@@ -69,11 +102,11 @@ body {
 
 .header h1 {
     font-size: 25px;
-    color: #7952c7;
+    color: #4d16ba;
 }
 
 .header p {
-    color: #9992aa;
+    color: #0f0e12;
     margin-top: 7px;
 }
 
@@ -84,19 +117,37 @@ body {
 }
 
 /* BANNER */
-.welcome-section {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 35px;
-    margin-bottom: 25px;
-    border-radius: 20px;
-    color: white;
-    background: linear-gradient(120deg, #9471dc, #c3a7f5);
-    animation: muncul 0.7s ease;
+.welcome-slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center -50px;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+.welcome-section::before {
+    content: "✦";
+    position: absolute;
+    right: 180px;
+    top: 35px;
+    font-size: 35px;
+    color: #ffffff80;
+}
+
+.welcome-section::after {
+    content: "♡";
+    position: absolute;
+    right: 80px;
+    bottom: 25px;
+    font-size: 55px;
+    color: #ffffff50;
 }
 
 .welcome-text {
+    position: relative;
+    z-index: 1;
     max-width: 600px;
 }
 
@@ -106,11 +157,13 @@ body {
 }
 
 .welcome-text h1 {
+    color: white;
     font-size: 30px;
     margin: 15px 0;
 }
 
 .welcome-text p {
+    color: white;
     font-size: 14px;
     margin-bottom: 20px;
 }
@@ -123,9 +176,16 @@ body {
     border-radius: 10px;
     text-decoration: none;
     font-weight: bold;
+    transition: 0.3s;
+}
+
+.welcome-button:hover {
+    transform: translateY(-4px);
 }
 
 .welcome-decoration {
+    position: relative;
+    z-index: 1;
     font-size: 85px;
     animation: melayang 3s infinite ease-in-out;
 }
@@ -135,7 +195,7 @@ body {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
-    margin-bottom: 25px;
+    margin-bottom: 15px;
 }
 
 .stat-card,
@@ -202,7 +262,17 @@ body {
     font-size: 12px;
 }
 
+
 /* PROGRES */
+.progress-section {
+    transition: 0.3s;
+}
+
+.progress-section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px #9471dc20;
+}
+
 .progress-section > p {
     color: #9992aa;
     font-size: 13px;
@@ -212,20 +282,42 @@ body {
 .progress-percentage {
     color: #7952c7;
     font-weight: bold;
+    font-size: 18px;
 }
 
 .progress-track {
-    height: 12px;
+    height: 14px;
     background: #eee7ff;
     border-radius: 20px;
     overflow: hidden;
 }
 
+
 .progress-fill {
+    position: relative;
+    overflow: hidden;
+}
+
+.progress-fill::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
     height: 100%;
-    width: 66.67%;
-    background: #9471dc;
-    animation: isiProgress 1.5s ease;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #ffffff80,
+        transparent
+    );
+    animation: kilau 2s infinite;
+}
+
+@keyframes kilau {
+    to {
+        left: 150%;
+    }
 }
 
 .progress-footer {
@@ -290,6 +382,20 @@ body {
     font-size: 12px;
 }
 
+/* NOTIFIKASI */
+.welcome-notification {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #9471dc;
+    color: white;
+    padding: 15px 22px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px #9471dc40;
+    z-index: 100;
+    animation: muncul 0.5s ease;
+}
+
 /* ANIMASI */
 @keyframes muncul {
     from { opacity: 0; transform: translateY(15px); }
@@ -340,4 +446,76 @@ body {
         flex-wrap: wrap;
         gap: 15px;
     }
+}
+
+
+/* SLIDESHOW BANNER */
+.welcome-section {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    min-height: 260px;
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    padding: 35px;
+    color: white;
+}
+
+.welcome-slides,
+.welcome-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+}
+
+.welcome-slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+.welcome-slide.active {
+    opacity: 1;
+}
+
+.welcome-overlay {
+    background: linear-gradient(
+        90deg,
+        rgba(35, 25, 65, 0.85),
+        rgba(35, 25, 65, 0.2)
+    );
+}
+
+.welcome-text {
+    position: relative;
+    z-index: 1;
+    max-width: 550px;
+}
+
+.welcome-dots {
+    position: absolute;
+    bottom: 18px;
+    right: 25px;
+    display: flex;
+    gap: 8px;
+    z-index: 2;
+}
+
+.welcome-dots button {
+    width: 9px;
+    height: 9px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+}
+
+.welcome-dots button.active {
+    width: 24px;
+    border-radius: 10px;
+    background: white;
 }
