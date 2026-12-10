@@ -4,8 +4,22 @@
 
 @section('content')
 
-    <!-- SAPAAN -->
+    <!-- SLIDESHOW SAPAAN -->
     <section class="welcome-section">
+
+        <div class="welcome-slides">
+            <div class="welcome-slide active"
+                style="background-image: url('{{ asset('Images/Mahasiswa3.jpeg') }}')"></div>
+
+            <div class="welcome-slide"
+                style="background-image: url('{{ asset('Images/Mahasiswa2.jpeg') }}')"></div>
+
+            <div class="welcome-slide"
+                style="background-image: url('{{ asset('Images/Mahasiswa1.jpeg') }}')"></div>
+        </div>
+
+        <div class="welcome-overlay"></div>
+
         <div class="welcome-text">
             <span class="welcome-label">✦ YOUR ACADEMIC SPACE</span>
 
@@ -21,10 +35,14 @@
             </a>
         </div>
 
-        <div class="welcome-decoration">
-            🎓
+        <div class="welcome-dots">
+            <button class="active" data-slide="0"></button>
+            <button data-slide="1"></button>
+            <button data-slide="2"></button>
         </div>
+
     </section>
+
 
     <!-- STATISTIK -->
     <section class="stats-section">
