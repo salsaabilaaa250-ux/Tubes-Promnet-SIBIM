@@ -17,6 +17,10 @@
     </a>
 
     <a href="#">
+        <span>🪪</span> Profil Saya
+    </a>
+    
+    <a href="#">
         <span>📚</span> Data Skripsi
     </a>
 
