@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\MahasiswaController;
+use App\Http\Controllers\Mahasiswa\SkripsiController;
 
 // HALAMAN GUEST
 Route::get('/', function () {
@@ -34,7 +35,13 @@ Route::get('/mahasiswa/profil', [MahasiswaController::class, 'profil'])
 Route::put('/mahasiswa/profil', [MahasiswaController::class, 'updateProfil'])
     ->middleware('role:mahasiswa')
     ->name('mahasiswa.profil.update');
-    
+
+// DATA SKRIPSI MAHASISWA
+Route::middleware('role:mahasiswa')->group(function () {
+    Route::resource('/mahasiswa/skripsi', SkripsiController::class)
+        ->names('mahasiswa.skripsi');
+});
+
 // DASHBOARD DOSEN
 Route::get('/dosen/dashboard', function () {
     return view('dosen.dashboard');
