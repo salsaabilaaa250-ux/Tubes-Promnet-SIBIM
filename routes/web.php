@@ -27,13 +27,13 @@ Route::get('/mahasiswa/dashboard', function () {
 })->middleware('role:mahasiswa');
 
 // PROFIL MAHASISWA
-Route::get('/mahasiswa/profil', [MahasiswaController::class, 'profil'])
+Route::get('/mahasiswa/profil', [MahasiswaController::class, 'Profil'])
     ->middleware('role:mahasiswa')
-    ->name('mahasiswa.profil');
+    ->name('mahasiswa.Profil');
 
-Route::put('/mahasiswa/profil', [MahasiswaController::class, 'updateProfil'])
+Route::put('/mahasiswa/Profil', [MahasiswaController::class, 'updateProfil'])
     ->middleware('role:mahasiswa')
-    ->name('mahasiswa.profil.update');
+    ->name('mahasiswa.Profil.update');
 
 // DASHBOARD DOSEN
 Route::get('/dosen/dashboard', function () {
