@@ -6,10 +6,12 @@
 
     <title>@yield('title') | SIBIM</title>
 
-    @vite('resources/css/Mahasiswa.css')
+    @vite([
+    'resources/css/Mahasiswa.css',
+    'resources/js/Mahasiswa.js'
+])
 </head>
-<body>
-
+    <body style="background: linear-gradient(rgba(245, 240, 255, 0.45), rgba(245, 240, 255, 0.45)), url('{{ asset('Images/dashboardMahasiswa.jpg') }}') center / cover fixed no-repeat;">
     <div class="app-container">
 
         @include('partials.mahasiswa.sidebar')
