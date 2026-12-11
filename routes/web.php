@@ -2,8 +2,11 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LoginController;
-use App\Http\Controllers\MahasiswaController;
+use App\Http\Controllers\Mahasiswa\MahasiswaController;
 use App\Http\Controllers\Mahasiswa\SkripsiController;
+use App\Http\Controllers\Mahasiswa\PengajuanBimbinganController;
+use App\Http\Controllers\Mahasiswa\CatatanBimbinganController;
+use App\Http\Controllers\Mahasiswa\RiwayatBimbinganController;
 
 // HALAMAN GUEST
 Route::get('/', function () {
@@ -41,6 +44,18 @@ Route::middleware('role:mahasiswa')->group(function () {
     Route::resource('/mahasiswa/skripsi', SkripsiController::class)
         ->names('mahasiswa.skripsi');
 });
+
+//pengajuan
+Route::resource('/mahasiswa/pengajuan-bimbingan', PengajuanBimbinganController::class)
+    ->names('mahasiswa.pengajuan-bimbingan');
+
+//catatan bimbingan
+Route::resource('/mahasiswa/catatan-bimbingan', CatatanBimbinganController::class)
+    ->names('mahasiswa.catatan-bimbingan');
+
+//riwayat bimbingan
+Route::get('/mahasiswa/riwayat-bimbingan', [RiwayatBimbinganController::class, 'index'])
+    ->name('mahasiswa.riwayat-bimbingan.index');
 
 // DASHBOARD DOSEN
 Route::get('/dosen/dashboard', function () {

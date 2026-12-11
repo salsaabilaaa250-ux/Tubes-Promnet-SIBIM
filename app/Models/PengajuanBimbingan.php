@@ -21,4 +21,14 @@ class PengajuanBimbingan extends Model
         'catatan_mahasiswa',
         'status_pengajuan'
     ];
+
+    // Relasi ke catatan bimbingan
+    public function catatanBimbingan()
+    {
+        return $this->hasMany(
+            CatatanBimbingan::class,
+            'id_pengajuan',
+            'id_pengajuan'
+        );
+    }
 }

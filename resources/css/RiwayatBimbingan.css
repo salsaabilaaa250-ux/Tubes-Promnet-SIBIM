@@ -1,0 +1,260 @@
+
+/* ==============================
+   RIWAYAT BIMBINGAN
+============================== */
+
+/* LAYOUT UTAMA */
+.skripsi-main {
+    margin-left: 283px;
+    width: calc(100% - 283px);
+    min-height: 100vh;
+    padding: 40px;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+/* HEADER */
+.riwayat-header {
+    margin-bottom: 30px;
+}
+
+.riwayat-label {
+    display: inline-block;
+    color: #7454dc;
+    background: #eee9ff;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+.riwayat-header h1 {
+    color: #20204b;
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.riwayat-header p {
+    color: #88869c;
+    font-size: 14px;
+}
+
+/* SUMMARY */
+.riwayat-summary {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: linear-gradient(120deg, #7454dc, #9a7bf0);
+    padding: 25px;
+    border-radius: 18px;
+    color: white;
+    margin-bottom: 28px;
+    max-width: 350px;
+    box-shadow: 0 10px 25px rgba(116, 84, 220, 0.18);
+    box-sizing: border-box;
+}
+
+.riwayat-summary-icon {
+    width: 55px;
+    height: 55px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+    flex-shrink: 0;
+}
+
+.riwayat-summary span {
+    font-size: 12px;
+    opacity: 0.9;
+}
+
+.riwayat-summary h2 {
+    font-size: 27px;
+    margin-top: 4px;
+}
+
+/* CARD */
+.riwayat-card {
+    width: 100%;
+    background: white;
+    border: 1px solid #eeecf5;
+    border-radius: 18px;
+    padding: 25px;
+    margin-bottom: 22px;
+    box-shadow: 0 5px 20px rgba(32, 32, 75, 0.04);
+    box-sizing: border-box;
+}
+
+.riwayat-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.riwayat-date {
+    color: #9995aa;
+    font-size: 12px;
+}
+
+.riwayat-card-header h3 {
+    color: #20204b;
+    font-size: 18px;
+    margin-top: 9px;
+}
+
+/* STATUS */
+.riwayat-status {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    background: #f0edfa;
+    color: #7454dc;
+}
+
+.riwayat-status.disetujui,
+.riwayat-status.selesai {
+    background: #e5f8ed;
+    color: #278653;
+}
+
+.riwayat-status.ditolak {
+    background: #ffeded;
+    color: #d34d4d;
+}
+
+.riwayat-status.menunggu {
+    background: #fff4dc;
+    color: #bd8524;
+}
+
+/* DETAIL */
+.riwayat-detail {
+    background: #faf9ff;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 20px;
+}
+
+.riwayat-detail p {
+    font-size: 13px;
+    color: #66647c;
+    line-height: 1.8;
+    margin-bottom: 5px;
+}
+
+.riwayat-detail strong {
+    color: #292747;
+}
+
+/* CATATAN */
+.riwayat-catatan h4 {
+    color: #20204b;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.riwayat-catatan-item {
+    border-left: 3px solid #7454dc;
+    background: #faf9ff;
+    border-radius: 0 12px 12px 0;
+    padding: 17px;
+    margin-bottom: 12px;
+}
+
+.riwayat-catatan-item p {
+    color: #66647c;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 5px;
+}
+
+.riwayat-catatan-item strong {
+    color: #292747;
+}
+
+.riwayat-catatan-date {
+    color: #7454dc !important;
+    font-weight: 800;
+    margin-bottom: 8px !important;
+}
+
+.riwayat-empty-catatan {
+    color: #9995aa;
+    font-size: 13px;
+    background: #faf9ff;
+    padding: 18px;
+    border-radius: 12px;
+}
+
+/* EMPTY STATE */
+.riwayat-empty {
+    width: 100%;
+    background: white;
+    border: 1px dashed #d9d3ec;
+    border-radius: 18px;
+    text-align: center;
+    padding: 55px 20px;
+    box-sizing: border-box;
+}
+
+.riwayat-empty div {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.riwayat-empty h3 {
+    color: #20204b;
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.riwayat-empty p {
+    color: #9995aa;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .skripsi-main {
+        margin-left: 283px;
+        width: calc(100% - 283px);
+        padding: 30px 25px;
+    }
+}
+
+@media (max-width: 768px) {
+    .riwayat-header h1 {
+        font-size: 24px;
+    }
+
+    .riwayat-card {
+        padding: 18px;
+    }
+
+    .riwayat-card-header {
+        flex-direction: column;
+    }
+
+    .riwayat-summary {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .skripsi-main {
+        margin-left: 0;
+        width: 100%;
+        padding: 30px 18px;
+    }
+}
