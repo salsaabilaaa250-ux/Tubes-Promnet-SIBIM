@@ -20,19 +20,19 @@
             <span>Dashboard</span>
         </a>
 
-        <a href="#" class="menu-link">
+        <a href="{{ route('dosen.mahasiswa-bimbingan.index') }}" class="menu-link">
             <i data-lucide="users"></i>
             <span>Mahasiswa Bimbingan</span>
             <span class="menu-count">12</span>
         </a>
 
-        <a href="#" class="menu-link">
+        <a href="{{ route('dosen.pengajuan-bimbingan.index') }}" class="menu-link">
             <i data-lucide="file-text"></i>
             <span>Pengajuan Bimbingan</span>
             <span class="menu-count warning-count">4</span>
         </a>
 
-        <a href="#" class="menu-link">
+        <a href="{{ route('dosen.verifikasi-bimbingan.index') }}" class="menu-link">
             <i data-lucide="clipboard-check"></i>
             <span>Verifikasi Bimbingan</span>
         </a>

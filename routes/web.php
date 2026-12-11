@@ -9,6 +9,8 @@ use App\Http\Controllers\Mahasiswa\CatatanBimbinganController;
 use App\Http\Controllers\Mahasiswa\RiwayatBimbinganController;
 use App\Http\Controllers\Mahasiswa\RekapitulasiController;
 use App\Http\Controllers\Dosen\MahasiswaBimbinganController;
+use App\Http\Controllers\Dosen\PengajuanBimbinganController as PengajuanDosenController;
+use App\Http\Controllers\Dosen\VerifikasiBimbinganController;
 
 // HALAMAN GUEST
 Route::get('/', function () {
@@ -71,3 +73,32 @@ Route::get('/dosen/dashboard', function () {
 //mahasiswa bimbingan
 Route::get('/dosen/mahasiswa-bimbingan', [MahasiswaBimbinganController::class, 'index'])
     ->name('dosen.mahasiswa-bimbingan.index');
+
+// PENGAJUAN BIMBINGAN DOSEN
+Route::get('/dosen/pengajuan-bimbingan', [PengajuanDosenController::class, 'index'])
+    ->middleware('role:dosen')
+    ->name('dosen.pengajuan-bimbingan.index');
+
+
+// VERIFIKASI BIMBINGAN
+Route::get('/dosen/verifikasi-bimbingan', [VerifikasiBimbinganController::class, 'index'])
+    ->middleware('role:dosen')
+    ->name('dosen.verifikasi-bimbingan.index');
+
+// UPDATE STATUS VERIFIKASI
+Route::patch(
+    '/dosen/verifikasi-bimbingan/{id}',
+    [VerifikasiBimbinganController::class, 'update']
+)
+    ->middleware('role:dosen')
+    ->name('dosen.verifikasi-bimbingan.update');
+
+// BATALKAN KEPUTUSAN VERIFIKASI
+Route::patch(
+    '/dosen/verifikasi-bimbingan/{id}/batalkan',
+    [VerifikasiBimbinganController::class, 'batalkan']
+)
+    ->middleware('role:dosen')
+    ->name('dosen.verifikasi-bimbingan.batalkan');
+
+    

@@ -1,0 +1,386 @@
+
+/* =====================================
+   VERIFIKASI BIMBINGAN DOSEN
+===================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f7f6fc;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    color: #292c4b;
+}
+
+/* SIDEBAR */
+.sidebar {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 296px !important;
+    height: 100vh !important;
+    min-height: 100vh;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+/* MAIN CONTENT */
+.verifikasi-dosen-main {
+    position: relative !important;
+    top: 0 !important;
+    margin-top: 0 !important;
+    margin-left: 296px !important;
+    width: calc(100% - 296px) !important;
+    min-height: 100vh;
+    padding: 35px 40px 45px !important;
+    background: #f7f6fc;
+    transform: none !important;
+    display: block;
+}
+
+/* HEADER */
+.verifikasi-dosen-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.verifikasi-dosen-label {
+    color: #9476d8;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.verifikasi-dosen-header h1 {
+    margin: 8px 0;
+    font-size: 32px;
+    font-weight: 700;
+    color: #292c4b;
+}
+
+.verifikasi-dosen-header p {
+    margin: 0;
+    color: #85859c;
+    font-size: 14px;
+}
+
+/* SUMMARY */
+.verifikasi-dosen-summary {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: 270px;
+    padding: 23px;
+    margin-bottom: 35px;
+    background: white;
+    border: 1px solid #eeeaf7;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(75, 55, 120, 0.05);
+}
+
+.summary-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    border-radius: 15px;
+    background: #eee8ff;
+    font-size: 25px;
+}
+
+.verifikasi-dosen-summary span {
+    display: block;
+    color: #85859c;
+    font-size: 12px;
+}
+
+.verifikasi-dosen-summary h2 {
+    margin: 5px 0 0;
+    color: #7455bd;
+    font-size: 27px;
+}
+
+/* CONTENT */
+.verifikasi-dosen-content {
+    width: 100%;
+}
+
+.verifikasi-dosen-content-header {
+    margin-bottom: 22px;
+}
+
+.verifikasi-dosen-content-header h2 {
+    margin: 0 0 7px;
+    font-size: 21px;
+    color: #292c4b;
+}
+
+.verifikasi-dosen-content-header p {
+    margin: 0;
+    color: #9291a5;
+    font-size: 13px;
+}
+
+/* LIST */
+.verifikasi-dosen-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 22px;
+}
+
+/* CARD */
+.verifikasi-dosen-card {
+    padding: 24px;
+    background: white;
+    border: 1px solid #eeeaf7;
+    border-radius: 19px;
+    box-shadow: 0 5px 20px rgba(75, 55, 120, 0.045);
+    transition: 0.3s ease;
+}
+
+.verifikasi-dosen-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(75, 55, 120, 0.10);
+}
+
+.verifikasi-dosen-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.verifikasi-dosen-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 45px;
+    height: 45px;
+    border-radius: 13px;
+    background: #f0ebff;
+    font-size: 22px;
+}
+
+/* STATUS */
+.verifikasi-dosen-status {
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.status-menunggu {
+    color: #b7791f;
+    background: #fff4d9;
+}
+
+.status-disetujui {
+    color: #21865b;
+    background: #e2f8ed;
+}
+
+.status-ditolak {
+    color: #c34c5a;
+    background: #ffe8eb;
+}
+
+.status-selesai {
+    color: #6953b5;
+    background: #eee9ff;
+}
+
+/* TOPIK */
+.verifikasi-dosen-card h3 {
+    margin: 0 0 22px;
+    color: #343451;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+/* DETAIL */
+.verifikasi-dosen-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+    padding: 17px 0;
+    border-top: 1px solid #f0edf5;
+    border-bottom: 1px solid #f0edf5;
+}
+
+.verifikasi-dosen-detail > div {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.verifikasi-dosen-detail > div > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background: #f5f1ff;
+    font-size: 17px;
+}
+
+.verifikasi-dosen-detail small,
+.verifikasi-dosen-catatan small {
+    color: #9998aa;
+    font-size: 11px;
+}
+
+.verifikasi-dosen-detail p {
+    margin: 4px 0 0;
+    color: #41415c;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* CATATAN */
+.verifikasi-dosen-catatan {
+    margin-top: 17px;
+    padding: 14px;
+    border-radius: 12px;
+    background: #faf8ff;
+}
+
+.verifikasi-dosen-catatan p {
+    margin: 7px 0 0;
+    color: #696981;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* ACTION BUTTON */
+.verifikasi-dosen-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.verifikasi-dosen-actions button {
+    flex: 1;
+    padding: 11px 15px;
+    border: none;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.btn-tolak {
+    color: #c34c5a;
+    background: #ffe8eb;
+}
+
+.btn-setujui {
+    color: white;
+    background: #9476d8;
+}
+
+/* EMPTY STATE */
+.verifikasi-dosen-empty {
+    grid-column: 1 / -1;
+    padding: 65px 20px;
+    text-align: center;
+    background: white;
+    border: 1px dashed #dcd4ee;
+    border-radius: 18px;
+}
+
+.verifikasi-dosen-empty div {
+    margin-bottom: 15px;
+    font-size: 45px;
+}
+
+.verifikasi-dosen-empty h3 {
+    margin: 0 0 10px;
+    color: #44415f;
+    font-size: 19px;
+}
+
+.verifikasi-dosen-empty p {
+    margin: 0;
+    color: #9998aa;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+@media screen and (max-width: 900px) {
+    .verifikasi-dosen-main {
+        padding: 30px 22px !important;
+    }
+
+    .verifikasi-dosen-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .sidebar {
+        width: 0 !important;
+    }
+
+    .verifikasi-dosen-main {
+        margin-left: 0 !important;
+        width: 100% !important;
+        padding: 25px 16px !important;
+    }
+
+    .verifikasi-dosen-header h1 {
+        font-size: 25px;
+    }
+
+    .verifikasi-dosen-summary {
+        width: 100%;
+    }
+}
+
+
+/* ALERT BERHASIL */
+.verifikasi-dosen-alert {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    background: #e8f6ed;
+    color: #28794b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.verifikasi-dosen-alert span {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+/* TOMBOL BATALKAN KEPUTUSAN */
+.btn-batalkan {
+    width: 100%;
+    padding: 11px 15px;
+    border: none;
+    border-radius: 10px;
+    color: #7455bd;
+    background: #eee8ff;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.btn-batalkan:hover {
+    background: #ded3ff;
+}
