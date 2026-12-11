@@ -47,7 +47,7 @@
             <span>Riwayat Bimbingan</span>
         </a>
 
-        <a href="#" class="menu-link">
+        <a href="{{ route('dosen.rekapitulasi.index') }}" class="menu-link">
             <i data-lucide="chart-no-axes-combined"></i>
             <span>Rekapitulasi</span>
         </a>
