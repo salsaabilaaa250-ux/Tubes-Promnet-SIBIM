@@ -1,0 +1,446 @@
+
+/* =====================================
+   DATA DOSEN ADMIN - SIBIM
+===================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    background: #f7f6fc;
+    color: #292c4b;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+}
+
+/* =====================================
+   LAYOUT UTAMA
+===================================== */
+
+.app-container {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    width: 0;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+.admin-main {
+    width: 100%;
+    max-width: 1250px;
+    min-height: calc(100vh - 70px);
+    margin: 0 auto;
+    padding: 28px 30px;
+    background: #f7f6fc;
+}
+
+/* =====================================
+   JUDUL HALAMAN
+===================================== */
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    margin-bottom: 24px;
+}
+
+.page-heading h1 {
+    margin: 0 0 7px;
+    font-size: 25px;
+    font-weight: 700;
+    color: #292c4b;
+}
+
+.page-heading p {
+    margin: 0;
+    color: #85859a;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* =====================================
+   TOMBOL
+===================================== */
+
+.btn-primary,
+.btn-secondary,
+.btn-detail,
+.btn-edit,
+.btn-delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 15px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.btn-primary {
+    background: #6256a8;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #4e438e;
+}
+
+.btn-secondary {
+    background: #e9e7f2;
+    color: #514b70;
+}
+
+.btn-secondary:hover {
+    background: #dcd9eb;
+}
+
+.btn-detail {
+    background: #e9e7f8;
+    color: #6256a8;
+}
+
+.btn-edit {
+    background: #fff1d9;
+    color: #a56a13;
+}
+
+.btn-delete {
+    background: #ffe5e5;
+    color: #c43d3d;
+}
+
+/* =====================================
+   ALERT
+===================================== */
+
+.alert {
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 9px;
+    margin-bottom: 18px;
+    font-size: 13px;
+}
+
+.alert.success {
+    background: #e5f7ec;
+    color: #237747;
+}
+
+.alert.error {
+    background: #ffe8e8;
+    color: #b83232;
+}
+
+.alert ul {
+    margin-bottom: 0;
+    padding-left: 20px;
+}
+
+/* =====================================
+   CARD
+===================================== */
+
+.table-card,
+.form-card,
+.detail-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 22px;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(40, 35, 80, .05);
+}
+
+/* =====================================
+   TABEL DATA DOSEN
+===================================== */
+
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.table-header h3 {
+    margin: 0;
+    font-size: 16px;
+    color: #302d50;
+}
+
+.table-header span {
+    color: #85859a;
+    font-size: 12px;
+}
+
+.table-responsive {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 13px 12px;
+    border-bottom: 1px solid #eeeef4;
+    text-align: left;
+    font-size: 12px;
+}
+
+th {
+    background: #f8f7fc;
+    color: #77758d;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+td {
+    color: #55536b;
+}
+
+td strong {
+    font-weight: 600;
+}
+
+.action-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.action-group form {
+    margin: 0;
+}
+
+.empty-state {
+    padding: 30px;
+    text-align: center;
+    color: #9290a4;
+}
+
+/* =====================================
+   FORM TAMBAH DAN EDIT
+===================================== */
+
+.form-card h3 {
+    margin: 24px 0 17px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #eeeef4;
+    font-size: 15px;
+    color: #302d50;
+}
+
+.form-card h3:first-child {
+    margin-top: 0;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px 20px;
+    width: 100%;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 7px;
+}
+
+.form-group label {
+    color: #55536b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 13px;
+    border: 1px solid #dedde8;
+    border-radius: 8px;
+    outline: none;
+    font-family: inherit;
+    font-size: 12px;
+    color: #37354e;
+    background: #ffffff;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #6256a8;
+    box-shadow: 0 0 0 3px rgba(98, 86, 168, .10);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+/* =====================================
+   TOMBOL FORM
+===================================== */
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+/* =====================================
+   DETAIL DOSEN
+===================================== */
+
+.detail-profile {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 25px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #eeeef4;
+}
+
+.profile-avatar {
+    flex-shrink: 0;
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: #e9e7f8;
+    color: #6256a8;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.detail-profile h2 {
+    margin: 0 0 5px;
+    font-size: 19px;
+}
+
+.detail-profile p {
+    margin: 0;
+    color: #85859a;
+    font-size: 12px;
+}
+
+.detail-card h3 {
+    margin: 24px 0 17px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #eeeef4;
+    font-size: 15px;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 25px;
+}
+
+.detail-grid div {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 6px;
+}
+
+.detail-grid span {
+    color: #9290a4;
+    font-size: 11px;
+}
+
+.detail-grid strong {
+    color: #39364f;
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 900px) {
+    .admin-main {
+        padding: 22px 20px;
+    }
+
+    .table-card,
+    .form-card,
+    .detail-card {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 600px) {
+    .admin-main {
+        padding: 18px 14px;
+    }
+
+    .page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .form-grid,
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: auto;
+    }
+
+    .table-card,
+    .form-card,
+    .detail-card {
+        padding: 15px;
+    }
+
+    .detail-profile h2 {
+        font-size: 16px;
+    }
+}

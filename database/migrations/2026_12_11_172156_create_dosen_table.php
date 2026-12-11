@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -8,25 +9,42 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('dosen', function (Blueprint $table) {
-            $table->id('id_dosen');
+        Schema::table('dosen', function (Blueprint $table) {
+            $table->renameColumn('nip', 'nomor_identitas');
+        });
 
-            $table->foreignId('id_user')
-                ->unique()
-                ->constrained('users')
-                ->cascadeOnDelete();
+        Schema::table('dosen', function (Blueprint $table) {
+            $table->string('gelar_depan')->nullable();
+            $table->string('gelar_belakang')->nullable();
+            $table->enum('jenis_identitas', [
+                'NIDN', 'NIDK', 'NIP', 'NUP', 'NIK'
+            ])->nullable();
 
-            $table->string('nip')->unique();
-            $table->string('program_studi');
-            $table->string('bidang_keahlian')->nullable();
-            $table->string('no_hp')->nullable();
-
-            $table->timestamps();
+            $table->string('jabatan_fungsional')->nullable();
+            $table->string('jabatan_struktural')->nullable();
+            $table->string('pangkat_golongan')->nullable();
+            $table->text('jadwal_konsultasi')->nullable();
+            $table->string('ruangan')->nullable();
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('dosen');
+        Schema::table('dosen', function (Blueprint $table) {
+            $table->dropColumn([
+                'gelar_depan',
+                'gelar_belakang',
+                'jenis_identitas',
+                'jabatan_fungsional',
+                'jabatan_struktural',
+                'pangkat_golongan',
+                'jadwal_konsultasi',
+                'ruangan',
+            ]);
+        });
+
+        Schema::table('dosen', function (Blueprint $table) {
+            $table->renameColumn('nomor_identitas', 'nip');
+        });
     }
 };
