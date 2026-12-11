@@ -42,7 +42,7 @@
             <span>Catatan Bimbingan</span>
         </a>
         
-        <a href="#" class="menu-link">
+        <a href="{{ route('dosen.riwayat-bimbingan.index') }}" class="menu-link">
             <i data-lucide="history"></i>
             <span>Riwayat Bimbingan</span>
         </a>

@@ -12,6 +12,7 @@ use App\Http\Controllers\Dosen\MahasiswaBimbinganController;
 use App\Http\Controllers\Dosen\PengajuanBimbinganController as PengajuanDosenController;
 use App\Http\Controllers\Dosen\VerifikasiBimbinganController;
 use App\Http\Controllers\Dosen\CatatanBimbinganController as CatatanDosenController;
+use App\Http\Controllers\Dosen\RiwayatBimbinganController as RiwayatDosenController;
 
 // HALAMAN GUEST
 Route::get('/', function () {
@@ -111,3 +112,8 @@ Route::get('/dosen/catatan-bimbingan', [CatatanDosenController::class, 'index'])
 Route::patch('/dosen/catatan-bimbingan/{id}', [CatatanDosenController::class, 'update'])
     ->middleware('role:dosen')
     ->name('dosen.catatan-bimbingan.update');
+
+// RIWAYAT BIMBINGAN DOSEN
+Route::get('/dosen/riwayat-bimbingan', [RiwayatDosenController::class, 'index'])
+    ->middleware('role:dosen')
+    ->name('dosen.riwayat-bimbingan.index');

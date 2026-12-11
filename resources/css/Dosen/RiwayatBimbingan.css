@@ -1,0 +1,393 @@
+
+/* =====================================
+   RIWAYAT BIMBINGAN DOSEN
+===================================== */
+
+/* DASAR */
+.riwayat-dosen-main,
+.riwayat-dosen-main * {
+    box-sizing: border-box;
+}
+
+.riwayat-dosen-main {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    min-height: calc(100vh - 100px);
+    margin: 0;
+    padding: 0 0 30px;
+    display: block;
+    overflow: visible;
+    color: #292c4b;
+}
+
+/* =====================================
+   HEADER
+===================================== */
+
+.riwayat-header {
+    margin-bottom: 28px;
+}
+
+.riwayat-label {
+    display: inline-block;
+    color: #9575cd;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.riwayat-header h1 {
+    margin: 9px 0;
+    color: #292c4b;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.riwayat-header p {
+    margin: 0;
+    color: #88869b;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* =====================================
+   SUMMARY
+===================================== */
+
+.riwayat-summary {
+    width: 100%;
+    max-width: 350px;
+    margin-bottom: 28px;
+    padding: 23px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    border: 1px solid #eeeaf5;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 5px 20px rgba(50, 40, 90, 0.05);
+    transition: 0.3s ease;
+}
+
+.riwayat-summary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 25px rgba(50, 40, 90, 0.08);
+}
+
+.riwayat-summary-icon {
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 15px;
+    background: #eee8fc;
+    color: #8866c5;
+}
+
+.riwayat-summary-icon svg {
+    width: 27px;
+    height: 27px;
+}
+
+.riwayat-summary span {
+    color: #88869b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.riwayat-summary h2 {
+    margin: 4px 0 0;
+    color: #30294e;
+    font-size: 28px;
+    font-weight: 800;
+}
+
+/* =====================================
+   CONTENT
+===================================== */
+
+.riwayat-content {
+    width: 100%;
+    min-width: 0;
+    padding: 27px;
+    border: 1px solid #eeeaf5;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 5px 20px rgba(50, 40, 90, 0.04);
+}
+
+.riwayat-content-header {
+    margin-bottom: 25px;
+}
+
+.riwayat-content-header h2 {
+    margin: 0 0 7px;
+    color: #30294e;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.riwayat-content-header p {
+    margin: 0;
+    color: #9693a5;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* =====================================
+   RIWAYAT LIST
+===================================== */
+
+.riwayat-list {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.riwayat-card {
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid #eeeaf5;
+    border-radius: 17px;
+    background: #fff;
+    transition: 0.25s ease;
+}
+
+.riwayat-card:hover {
+    transform: translateY(-3px);
+    border-color: #ddd2f5;
+    box-shadow: 0 8px 22px rgba(50, 40, 90, 0.07);
+}
+
+.riwayat-card-header {
+    margin-bottom: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.riwayat-card-icon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    background: #f0ebfa;
+    color: #8968c4;
+}
+
+.riwayat-card-icon svg {
+    width: 21px;
+    height: 21px;
+}
+
+.riwayat-status {
+    max-width: 65%;
+    padding: 7px 12px;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.status-belum {
+    color: #bd8527;
+    background: #fff4df;
+}
+
+.status-proses {
+    color: #5676c8;
+    background: #e9efff;
+}
+
+.status-selesai {
+    color: #329764;
+    background: #e3f7ec;
+}
+
+.riwayat-card h3 {
+    margin: 0 0 20px;
+    color: #342d50;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* =====================================
+   INFORMASI MAHASISWA
+===================================== */
+
+.riwayat-info {
+    margin-bottom: 18px;
+    padding: 16px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+    border-radius: 12px;
+    background: #faf9fd;
+}
+
+.riwayat-info small,
+.riwayat-detail small {
+    display: block;
+    margin-bottom: 6px;
+    color: #9995a8;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.riwayat-info p {
+    margin: 0;
+    color: #49455e;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* =====================================
+   DETAIL BIMBINGAN
+===================================== */
+
+.riwayat-detail {
+    margin-top: 15px;
+}
+
+.riwayat-detail p {
+    margin: 0;
+    color: #69667c;
+    font-size: 12px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+.revisi-detail {
+    margin-top: 18px;
+    padding: 15px;
+    border: 1px solid #eee8fa;
+    border-radius: 12px;
+    background: #f8f5ff;
+}
+
+/* =====================================
+   EMPTY STATE
+===================================== */
+
+.riwayat-empty {
+    grid-column: 1 / -1;
+    padding: 65px 20px;
+    color: #9693a5;
+    text-align: center;
+}
+
+.riwayat-empty svg {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 12px;
+    color: #a28bd0;
+}
+
+.riwayat-empty h3 {
+    margin: 0 0 8px;
+    color: #39334f;
+    font-size: 17px;
+}
+
+.riwayat-empty p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* =====================================
+   RESPONSIVE TABLET
+===================================== */
+
+@media (max-width: 1100px) {
+    .riwayat-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================
+   RESPONSIVE MOBILE
+===================================== */
+
+@media (max-width: 600px) {
+    .riwayat-dosen-main {
+        min-height: auto;
+        padding-bottom: 25px;
+    }
+
+    .riwayat-header {
+        margin-bottom: 22px;
+    }
+
+    .riwayat-header h1 {
+        font-size: 25px;
+    }
+
+    .riwayat-header p {
+        font-size: 11px;
+    }
+
+    .riwayat-summary {
+        max-width: 100%;
+        padding: 18px;
+    }
+
+    .riwayat-content {
+        padding: 18px;
+        border-radius: 16px;
+    }
+
+    .riwayat-content-header h2 {
+        font-size: 16px;
+    }
+
+    .riwayat-card {
+        padding: 17px;
+    }
+
+    .riwayat-card h3 {
+        font-size: 15px;
+    }
+
+    .riwayat-info {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+        padding: 13px;
+    }
+}
+
+/* =====================================
+   RESPONSIVE SMALL MOBILE
+===================================== */
+
+@media (max-width: 380px) {
+    .riwayat-info {
+        grid-template-columns: 1fr;
+    }
+
+    .riwayat-content {
+        padding: 14px;
+    }
+
+    .riwayat-card {
+        padding: 14px;
+    }
+
+    .riwayat-summary {
+        gap: 12px;
+    }
+}
