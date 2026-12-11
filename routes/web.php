@@ -14,6 +14,14 @@ use App\Http\Controllers\Dosen\VerifikasiBimbinganController;
 use App\Http\Controllers\Dosen\CatatanBimbinganController as CatatanDosenController;
 use App\Http\Controllers\Dosen\RiwayatBimbinganController as RiwayatDosenController;
 use App\Http\Controllers\Dosen\RekapitulasiController as RekapitulasiDosenController;
+use App\Http\Controllers\Admin\DataMahasiswaController;
+use App\Http\Controllers\Admin\DataDosenController;
+use App\Http\Controllers\Admin\DataSkripsiController;
+use App\Http\Controllers\Admin\PenugasanPembimbingController;
+use App\Http\Controllers\Admin\ManajemenAkunController;
+use App\Http\Controllers\Admin\MonitoringBimbinganController;
+use App\Http\Controllers\Admin\RekapitulasiController as RekapitulasiAdminController;
+use App\Http\Controllers\Admin\InformasiController;
 
 // HALAMAN GUEST
 Route::get('/', function () {
@@ -123,3 +131,47 @@ Route::get('/dosen/riwayat-bimbingan', [RiwayatDosenController::class, 'index'])
 Route::get('/dosen/rekapitulasi', [RekapitulasiDosenController::class, 'index'])
     ->middleware('role:dosen')
     ->name('dosen.rekapitulasi.index');
+
+// ========================================
+// FITUR ADMIN
+// ========================================
+
+Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
+
+    // DASHBOARD
+    Route::get('/dashboard', function () {
+        return view('admin.dashboard');
+    })->name('dashboard');
+
+    // DATA MAHASISWA
+    Route::resource('/mahasiswa', DataMahasiswaController::class)
+        ->names('mahasiswa');
+
+    // DATA DOSEN
+    Route::resource('/dosen', DataDosenController::class)
+        ->names('dosen');
+
+    // DATA SKRIPSI
+    Route::resource('/skripsi', DataSkripsiController::class)
+        ->names('skripsi');
+
+    // PENUGASAN PEMBIMBING
+    Route::resource('/penugasan-pembimbing', PenugasanPembimbingController::class)
+        ->names('penugasan-pembimbing');
+
+    // MANAJEMEN AKUN
+    Route::resource('/manajemen-akun', ManajemenAkunController::class)
+        ->names('manajemen-akun');
+
+    // MONITORING BIMBINGAN
+    Route::get('/monitoring-bimbingan', [MonitoringBimbinganController::class, 'index'])
+        ->name('monitoring-bimbingan.index');
+
+    // REKAPITULASI
+    Route::get('/rekapitulasi', [RekapitulasiAdminController::class, 'index'])
+        ->name('rekapitulasi.index');
+
+    // INFORMASI
+    Route::resource('/informasi', InformasiController::class)
+        ->names('informasi');
+});
