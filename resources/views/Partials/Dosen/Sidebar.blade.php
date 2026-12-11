@@ -37,6 +37,11 @@
             <span>Verifikasi Bimbingan</span>
         </a>
 
+        <a href="{{ route('dosen.catatan-bimbingan.index') }}" class="menu-link">
+            <i data-lucide="notebook-pen"></i>
+            <span>Catatan Bimbingan</span>
+        </a>
+        
         <a href="#" class="menu-link">
             <i data-lucide="history"></i>
             <span>Riwayat Bimbingan</span>

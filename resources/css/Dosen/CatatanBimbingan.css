@@ -1,0 +1,314 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f7f6fc;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    color: #292c4b;
+}
+
+.sidebar {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 296px !important;
+    height: 100vh !important;
+    min-height: 100vh;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+.catatan-dosen-main {
+    position: relative !important;
+    top: 0 !important;
+    margin-top: 0 !important;
+    margin-left: 296px !important;
+    width: calc(100% - 296px) !important;
+    min-height: 100vh;
+    padding: 35px 40px 45px !important;
+    background: #f7f6fc;
+    transform: none !important;
+    display: block;
+}
+
+.catatan-dosen-header {
+    margin-bottom: 25px;
+}
+
+.catatan-dosen-label {
+    color: #9476d8;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.catatan-dosen-header h1 {
+    margin: 9px 0;
+    font-size: 28px;
+    color: #292c4b;
+}
+
+.catatan-dosen-header p {
+    margin: 0;
+    color: #85859b;
+    font-size: 13px;
+}
+
+.catatan-dosen-alert {
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    background: #e8f6ed;
+    color: #28794b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.catatan-dosen-alert.error {
+    background: #ffe8eb;
+    color: #c34c5a;
+}
+
+.catatan-dosen-summary {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px;
+    margin-bottom: 25px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(50, 40, 90, .04);
+}
+
+.summary-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 13px;
+    background: #eee8ff;
+    font-size: 23px;
+}
+
+.catatan-dosen-summary span {
+    color: #85859b;
+    font-size: 12px;
+}
+
+.catatan-dosen-summary h2 {
+    margin: 4px 0 0;
+    font-size: 25px;
+}
+
+.catatan-dosen-content {
+    padding: 25px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(50, 40, 90, .04);
+}
+
+.catatan-dosen-content-header {
+    margin-bottom: 22px;
+}
+
+.catatan-dosen-content-header h2 {
+    margin: 0 0 6px;
+    font-size: 17px;
+}
+
+.catatan-dosen-content-header p {
+    margin: 0;
+    color: #9292a5;
+    font-size: 12px;
+}
+
+.catatan-dosen-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.catatan-dosen-card {
+    padding: 22px;
+    border: 1px solid #eeeaf5;
+    border-radius: 15px;
+    background: #fff;
+}
+
+.catatan-dosen-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.catatan-dosen-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: #f0ebff;
+    font-size: 20px;
+}
+
+.catatan-dosen-status {
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.status-belum {
+    background: #fff0df;
+    color: #c17b2d;
+}
+
+.status-proses {
+    background: #e8efff;
+    color: #5375bd;
+}
+
+.status-selesai {
+    background: #e5f6eb;
+    color: #39865b;
+}
+
+.catatan-dosen-card h3 {
+    margin: 0 0 16px;
+    font-size: 17px;
+}
+
+.catatan-dosen-mahasiswa {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 11px;
+    background: #f8f7fc;
+}
+
+.catatan-dosen-mahasiswa small,
+.catatan-dosen-section small {
+    color: #9292a5;
+    font-size: 10px;
+}
+
+.catatan-dosen-mahasiswa p {
+    margin: 5px 0 0;
+    font-size: 12px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.catatan-dosen-section {
+    padding: 14px;
+    margin-bottom: 12px;
+    border-radius: 11px;
+    background: #f8f7fc;
+}
+
+.catatan-dosen-section p {
+    margin: 8px 0 0;
+    font-size: 12px;
+    line-height: 1.7;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.catatan-dosen-section.revisi {
+    background: #f1edff;
+}
+
+.catatan-dosen-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.catatan-dosen-form label {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.catatan-dosen-form textarea,
+.catatan-dosen-form select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #e7e3ef;
+    border-radius: 10px;
+    outline: none;
+    background: #fff;
+    color: #292c4b;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.catatan-dosen-form textarea {
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.catatan-dosen-form textarea:focus,
+.catatan-dosen-form select:focus {
+    border-color: #9476d8;
+}
+
+.btn-simpan-revisi {
+    padding: 12px;
+    margin-top: 5px;
+    border: none;
+    border-radius: 10px;
+    background: #9476d8;
+    color: white;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn-simpan-revisi:hover {
+    background: #7958c4;
+}
+
+.catatan-dosen-empty {
+    grid-column: 1 / -1;
+    padding: 65px 20px;
+    text-align: center;
+    color: #9292a5;
+}
+
+.catatan-dosen-empty div {
+    font-size: 40px;
+}
+
+.catatan-dosen-empty h3 {
+    color: #292c4b;
+    font-size: 16px;
+}
+
+.catatan-dosen-empty p {
+    font-size: 12px;
+}
+
+@media (max-width: 1000px) {
+    .catatan-dosen-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .catatan-dosen-main {
+        margin-left: 0 !important;
+        width: 100% !important;
+        padding: 25px 18px !important;
+    }
+}
