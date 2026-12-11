@@ -1,3 +1,8 @@
+
+/* ========================================
+   GLOBAL
+======================================== */
+
 * {
     margin: 0;
     padding: 0;
@@ -6,18 +11,24 @@
 }
 
 body {
-    background: transparent;
+    background: #f7f4fc;
     color: #3d1e98;
 }
 
-/* SIDEBAR */
+/* ========================================
+   SIDEBAR
+======================================== */
+
 .sidebar {
     width: 250px;
     height: 100vh;
     position: fixed;
+    top: 0;
+    left: 0;
     padding: 30px 20px;
     background: #eee7ff;
     overflow-y: auto;
+    z-index: 1000;
 }
 
 .logo {
@@ -52,7 +63,7 @@ body {
     font-size: 10px;
 }
 
-.sidebar p {
+.sidebar > p {
     font-size: 11px;
     font-weight: bold;
     color: #562db6;
@@ -60,7 +71,7 @@ body {
     letter-spacing: 1px;
 }
 
-.sidebar a {
+.sidebar > a {
     display: flex;
     align-items: center;
     gap: 12px;
@@ -73,58 +84,123 @@ body {
     transition: 0.3s;
 }
 
-.sidebar a span {
+.sidebar > a span {
     width: 22px;
     text-align: center;
     font-size: 17px;
 }
 
-.sidebar a:hover,
-.sidebar a.active {
+.sidebar > a:hover,
+.sidebar > a.active {
     background: #9471dc;
     color: white;
     transform: translateX(4px);
 }
 
-/* KONTEN UTAMA */
-.main-content {
-    margin-left: 250px;
-    padding: 35px;
+/* LOGOUT */
+.sidebar form {
+    margin-top: 5px;
 }
 
-/* NAVBAR */
-.header {
+.logout-button {
+    width: 100%;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    margin-bottom: 30px;
+    gap: 12px;
+    padding: 13px 15px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: #716587;
+    font-size: 14px;
+    cursor: pointer;
+    text-align: left;
 }
 
-.header h1 {
-    font-size: 25px;
-    color: #4d16ba;
+.logout-button:hover {
+    background: #9471dc;
+    color: white;
 }
 
-.header p {
-    color: #0f0e12;
-    margin-top: 7px;
+/* ========================================
+   NAVBAR MAHASISWA
+======================================== */
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 250px;
+    right: 0;
+    height: 80px;
+    padding: 0 35px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    background: transparent;
+    z-index: 900;
 }
 
 .profile {
-    background: white;
+    background: rgba(255, 255, 255, 0.78);
     padding: 12px 20px;
     border-radius: 12px;
+    color: #3d1e98;
+    font-size: 14px;
 }
 
-/* BANNER */
+/* ========================================
+   KONTEN UTAMA DASHBOARD
+======================================== */
+
+.main-content {
+    margin-left: 250px;
+    padding: 110px 35px 35px;
+    min-height: 100vh;
+}
+
+/* ========================================
+   BANNER
+======================================== */
+
+.welcome-section {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    min-height: 260px;
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    padding: 35px;
+    color: white;
+}
+
+.welcome-slides,
+.welcome-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+}
+
 .welcome-slide {
     position: absolute;
     inset: 0;
     background-size: cover;
-    background-position: center -50px;
+    background-position: center;
     background-repeat: no-repeat;
     opacity: 0;
     transition: opacity 1s ease;
+}
+
+.welcome-slide.active {
+    opacity: 1;
+}
+
+.welcome-overlay {
+    background: linear-gradient(
+        90deg,
+        rgba(35, 25, 65, 0.85),
+        rgba(35, 25, 65, 0.2)
+    );
 }
 
 .welcome-section::before {
@@ -148,7 +224,7 @@ body {
 .welcome-text {
     position: relative;
     z-index: 1;
-    max-width: 600px;
+    max-width: 550px;
 }
 
 .welcome-label {
@@ -190,7 +266,34 @@ body {
     animation: melayang 3s infinite ease-in-out;
 }
 
-/* KARTU STATISTIK */
+.welcome-dots {
+    position: absolute;
+    bottom: 18px;
+    right: 25px;
+    display: flex;
+    gap: 8px;
+    z-index: 2;
+}
+
+.welcome-dots button {
+    width: 9px;
+    height: 9px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+}
+
+.welcome-dots button.active {
+    width: 24px;
+    border-radius: 10px;
+    background: white;
+}
+
+/* ========================================
+   KARTU STATISTIK
+======================================== */
+
 .stats-section {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -234,11 +337,22 @@ body {
     color: #9992aa;
 }
 
-.purple-card h2 { color: #9471dc; }
-.orange-card h2 { color: #efa34d; }
-.green-card h2 { color: #45b88a; }
+.purple-card h2 {
+    color: #9471dc;
+}
 
-/* JUDUL BAGIAN */
+.orange-card h2 {
+    color: #efa34d;
+}
+
+.green-card h2 {
+    color: #45b88a;
+}
+
+/* ========================================
+   JUDUL BAGIAN
+======================================== */
+
 .section-heading {
     display: flex;
     justify-content: space-between;
@@ -262,8 +376,10 @@ body {
     font-size: 12px;
 }
 
+/* ========================================
+   PROGRES
+======================================== */
 
-/* PROGRES */
 .progress-section {
     transition: 0.3s;
 }
@@ -292,7 +408,6 @@ body {
     overflow: hidden;
 }
 
-
 .progress-fill {
     position: relative;
     overflow: hidden;
@@ -314,12 +429,6 @@ body {
     animation: kilau 2s infinite;
 }
 
-@keyframes kilau {
-    to {
-        left: 150%;
-    }
-}
-
 .progress-footer {
     display: flex;
     justify-content: space-between;
@@ -328,7 +437,10 @@ body {
     font-size: 12px;
 }
 
-/* RIWAYAT */
+/* ========================================
+   RIWAYAT
+======================================== */
+
 .history-item {
     display: flex;
     align-items: center;
@@ -374,15 +486,22 @@ body {
     color: #d58c36;
 }
 
-/* FOOTER */
+/* ========================================
+   FOOTER
+======================================== */
+
 .footer {
+    margin-left: 250px;
     padding: 20px;
     text-align: center;
     color: #9992aa;
     font-size: 12px;
 }
 
-/* NOTIFIKASI */
+/* ========================================
+   NOTIFIKASI
+======================================== */
+
 .welcome-notification {
     position: fixed;
     bottom: 25px;
@@ -392,36 +511,75 @@ body {
     padding: 15px 22px;
     border-radius: 12px;
     box-shadow: 0 5px 15px #9471dc40;
-    z-index: 100;
+    z-index: 1100;
     animation: muncul 0.5s ease;
 }
 
-/* ANIMASI */
+/* ========================================
+   ANIMASI
+======================================== */
+
 @keyframes muncul {
-    from { opacity: 0; transform: translateY(15px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 @keyframes melayang {
-    50% { transform: translateY(-12px); }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes kilau {
+    to {
+        left: 150%;
+    }
 }
 
 @keyframes isiProgress {
-    from { width: 0; }
-    to { width: 66.67%; }
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 66.67%;
+    }
 }
 
-/* RESPONSIVE */
+/* ========================================
+   RESPONSIVE
+======================================== */
+
 @media (max-width: 900px) {
     .sidebar {
-        position: relative;
-        width: 100%;
-        height: auto;
+        width: 220px;
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+    }
+
+    .header {
+        left: 220px;
+        padding: 15px 20px;
+    }
+
+    .main-content,
+    .profil-main,
+    .footer {
+        margin-left: 220px;
+        width: calc(100% - 220px);
     }
 
     .main-content {
-        margin-left: 0;
-        padding: 20px;
+        padding: 100px 20px 25px;
     }
 
     .stats-section {
@@ -446,76 +604,4 @@ body {
         flex-wrap: wrap;
         gap: 15px;
     }
-}
-
-
-/* SLIDESHOW BANNER */
-.welcome-section {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-    min-height: 260px;
-    border-radius: 22px;
-    display: flex;
-    align-items: center;
-    padding: 35px;
-    color: white;
-}
-
-.welcome-slides,
-.welcome-overlay {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-}
-
-.welcome-slide {
-    position: absolute;
-    inset: 0;
-    background-size: cover;
-    background-position: center;
-    opacity: 0;
-    transition: opacity 1s ease;
-}
-
-.welcome-slide.active {
-    opacity: 1;
-}
-
-.welcome-overlay {
-    background: linear-gradient(
-        90deg,
-        rgba(35, 25, 65, 0.85),
-        rgba(35, 25, 65, 0.2)
-    );
-}
-
-.welcome-text {
-    position: relative;
-    z-index: 1;
-    max-width: 550px;
-}
-
-.welcome-dots {
-    position: absolute;
-    bottom: 18px;
-    right: 25px;
-    display: flex;
-    gap: 8px;
-    z-index: 2;
-}
-
-.welcome-dots button {
-    width: 9px;
-    height: 9px;
-    border: none;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.5);
-    cursor: pointer;
-}
-
-.welcome-dots button.active {
-    width: 24px;
-    border-radius: 10px;
-    background: white;
 }
