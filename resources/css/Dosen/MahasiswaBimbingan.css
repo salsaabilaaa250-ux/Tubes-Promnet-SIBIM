@@ -1,0 +1,283 @@
+
+/* ==============================
+   MAHASISWA BIMBINGAN
+============================== */
+
+/* SIDEBAR FIX */
+.sidebar {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    width: 296px;
+    height: 100vh;
+    min-height: 100vh;
+    overflow-y: auto;
+    z-index: 1000;
+    box-sizing: border-box;
+}
+
+/* LAYOUT UTAMA */
+.bimbingan-main {
+    position: relative !important;
+    top: 0 !important;
+    margin-top: 0 !important;
+    margin-left: 296px !important;
+    width: calc(100% - 296px) !important;
+    min-height: 100vh;
+    padding: 25px 40px 45px !important;
+    box-sizing: border-box;
+    background: #f7f6fc;
+    transform: none !important;
+}
+
+/* HEADER */
+.bimbingan-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+.bimbingan-label {
+    display: inline-block;
+    padding: 7px 13px;
+    background: #eee9ff;
+    color: #7454dc;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.bimbingan-heading h1 {
+    color: #20204b;
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 9px;
+}
+
+.bimbingan-heading p {
+    color: #85849a;
+    font-size: 14px;
+}
+
+/* TOTAL CARD */
+.bimbingan-total {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: white;
+    padding: 20px 25px;
+    border-radius: 17px;
+    border: 1px solid #eeecf6;
+    box-shadow: 0 5px 20px rgba(40, 35, 80, 0.04);
+    min-width: 190px;
+    box-sizing: border-box;
+}
+
+.bimbingan-total > span {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #eee9ff;
+    border-radius: 14px;
+    font-size: 23px;
+    flex-shrink: 0;
+}
+
+.bimbingan-total p {
+    color: #89889d;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.bimbingan-total h2 {
+    color: #20204b;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+/* CONTENT */
+.bimbingan-content {
+    background: white;
+    border: 1px solid #eeecf6;
+    border-radius: 20px;
+    padding: 27px;
+    box-shadow: 0 5px 20px rgba(40, 35, 80, 0.04);
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.bimbingan-content-heading {
+    margin-bottom: 25px;
+}
+
+.bimbingan-content-heading h2 {
+    color: #20204b;
+    font-size: 19px;
+    font-weight: 800;
+    margin-bottom: 7px;
+}
+
+.bimbingan-content-heading p {
+    color: #9290a4;
+    font-size: 13px;
+}
+
+/* TABLE */
+.bimbingan-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.bimbingan-table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+.bimbingan-table thead {
+    background: #f7f5fd;
+}
+
+.bimbingan-table th {
+    color: #77758d;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: left;
+    padding: 16px 14px;
+}
+
+.bimbingan-table td {
+    color: #55546b;
+    font-size: 13px;
+    padding: 17px 14px;
+    border-bottom: 1px solid #f0eef6;
+}
+
+.bimbingan-table tbody tr:hover {
+    background: #fbfaff;
+}
+
+.bimbingan-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* STUDENT NAME */
+.bimbingan-name {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.bimbingan-name strong {
+    color: #29284e;
+    font-weight: 700;
+}
+
+.bimbingan-avatar {
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: #eee9ff;
+    color: #7454dc;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+/* STATUS */
+.status-mahasiswa {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.status-aktif {
+    background: #e4f8ec;
+    color: #239653;
+}
+
+.status-cuti {
+    background: #fff3d9;
+    color: #b47b15;
+}
+
+.status-nonaktif {
+    background: #ffe8e8;
+    color: #d14c4c;
+}
+
+.status-lulus {
+    background: #e9eaff;
+    color: #6254c9;
+}
+
+/* EMPTY STATE */
+.bimbingan-empty {
+    text-align: center;
+    padding: 65px 20px;
+    background: #fbfaff;
+    border: 1px dashed #dcd5f2;
+    border-radius: 16px;
+}
+
+.empty-icon {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.bimbingan-empty h3 {
+    color: #20204b;
+    font-size: 18px;
+    margin-bottom: 9px;
+}
+
+.bimbingan-empty p {
+    color: #9290a4;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1000px) {
+    .bimbingan-main {
+        padding: 35px 25px !important;
+    }
+
+    .bimbingan-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 600px) {
+    .sidebar {
+        width: 250px;
+    }
+
+    .bimbingan-main {
+        width: 100% !important;
+        margin-left: 0 !important;
+        padding: 80px 17px 30px !important;
+    }
+
+    .bimbingan-heading h1 {
+        font-size: 24px;
+    }
+
+    .bimbingan-content {
+        padding: 17px;
+    }
+
+    .bimbingan-total {
+        width: 100%;
+    }
+}
