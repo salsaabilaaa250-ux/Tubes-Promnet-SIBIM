@@ -8,6 +8,7 @@ use App\Http\Controllers\Mahasiswa\PengajuanBimbinganController;
 use App\Http\Controllers\Mahasiswa\CatatanBimbinganController;
 use App\Http\Controllers\Mahasiswa\RiwayatBimbinganController;
 use App\Http\Controllers\Mahasiswa\RekapitulasiController;
+use App\Http\Controllers\Dosen\MahasiswaBimbinganController;
 
 // HALAMAN GUEST
 Route::get('/', function () {
@@ -66,3 +67,7 @@ Route::get('/mahasiswa/rekapitulasi', [RekapitulasiController::class, 'index'])
 Route::get('/dosen/dashboard', function () {
     return view('dosen.dashboard');
 })->middleware('role:dosen');
+
+//mahasiswa bimbingan
+Route::get('/dosen/mahasiswa-bimbingan', [MahasiswaBimbinganController::class, 'index'])
+    ->name('dosen.mahasiswa-bimbingan.index');
