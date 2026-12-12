@@ -1,52 +1,52 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    background: #f7f4fc;
-    color: #302747;
-    font-family: 'DM Sans', 'Segoe UI', sans-serif;
-}
-
 .profil-main {
-    margin-left: 260px;
-    padding: 110px 40px 50px;
+    margin-left: 250px;
+    padding: 30px 35px 35px;
     min-height: 100vh;
+    background: transparent;
 }
 
+/* JUDUL ATAS  */
 .profil-heading {
     margin-bottom: 28px;
 }
 
 .profil-heading span {
-    color: #7454dc;
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
+    color: #540b65;
     font-size: 11px;
     font-weight: 800;
-    letter-spacing: 2px;
+    letter-spacing: 1.5px;
 }
 
 .profil-heading h1 {
     font-size: 30px;
-    margin: 8px 0;
-    color: #20204b;
+    margin: 10px 0 6px;
+    color: #ffffff;
+    text-shadow: 0 2px 10px rgba(25, 15, 55, 0.4);
 }
 
-.profil-heading p,
-.section-description {
-    color: #888;
+.profil-heading p {
+    color: rgba(255, 255, 255, 0.9);
     font-size: 14px;
+    text-shadow: 0 1px 6px rgba(25, 15, 55, 0.35);
 }
 
+/* CARD (SEMI-TRANSPARAN GLASSMORPHISM) */
 .profil-card {
-    background: white;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.65);
     padding: 28px;
     border-radius: 18px;
     margin-bottom: 24px;
-    box-shadow: 0 5px 25px rgba(40, 30, 80, 0.05);
+    box-shadow: 0 5px 25px rgba(40, 30, 80, 0.08);
 }
 
+/* IDENTITAS */
 .profil-identity {
     display: flex;
     align-items: center;
@@ -56,6 +56,7 @@ body {
 .profil-avatar {
     width: 80px;
     height: 80px;
+    flex-shrink: 0;
     border-radius: 22px;
     background: linear-gradient(135deg, #7454dc, #a58af5);
     color: white;
@@ -72,7 +73,7 @@ body {
 }
 
 .profil-identity p {
-    color: #888;
+    color: #716587;
     margin-bottom: 10px;
 }
 
@@ -86,18 +87,22 @@ body {
     font-weight: bold;
 }
 
+/* INFORMASI */
 .profil-card h3 {
     color: #20204b;
     margin-bottom: 7px;
 }
 
 .section-description {
+    color: #888;
+    font-size: 14px;
     margin-bottom: 25px;
 }
 
+/* GRID FORM */
 .profil-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 22px;
     margin-top: 24px;
 }
@@ -111,6 +116,7 @@ body {
 .form-group label {
     font-size: 13px;
     font-weight: 700;
+    color: #302747;
 }
 
 .form-group input,
@@ -122,17 +128,19 @@ body {
     outline: none;
     font-size: 13px;
     color: #302747;
-    background: white;
+    background: rgba(255, 255, 255, 0.95);
 }
 
 .form-group input:focus,
 .form-group textarea:focus {
     border-color: #7454dc;
+    box-shadow: 0 0 0 3px #7454dc15;
 }
 
 .form-group input:disabled {
     background: #f5f3f9;
     color: #888;
+    cursor: not-allowed;
 }
 
 .form-group textarea {
@@ -143,6 +151,7 @@ body {
     grid-column: span 2;
 }
 
+/* TOMBOL */
 .profil-actions {
     display: flex;
     justify-content: flex-end;
@@ -156,6 +165,7 @@ body {
     border-radius: 9px;
     font-weight: bold;
     cursor: pointer;
+    transition: 0.2s;
 }
 
 .btn-reset {
@@ -163,11 +173,21 @@ body {
     color: #6c617e;
 }
 
+.btn-reset:hover {
+    background: #e5dff0;
+}
+
 .btn-save {
     background: #7454dc;
     color: white;
 }
 
+.btn-save:hover {
+    background: #5e3dc5;
+    transform: translateY(-2px);
+}
+
+/* ALERT */
 .alert-success,
 .alert-error {
     padding: 14px 18px;
@@ -185,14 +205,14 @@ body {
     color: #d94343;
 }
 
+/* RESPONSIVE */
 @media (max-width: 900px) {
     .profil-main {
-        margin-left: 0;
-        padding: 100px 20px 35px;
+        margin-left: 220px;
+        width: calc(100% - 220px);
+        padding: 25px 20px 35px;
     }
-}
 
-@media (max-width: 600px) {
     .profil-grid {
         grid-template-columns: 1fr;
     }
@@ -200,12 +220,39 @@ body {
     .full-width {
         grid-column: span 1;
     }
+}
 
-    .profil-identity {
-        align-items: flex-start;
+@media (max-width: 600px) {
+    .profil-main {
+        margin-left: 0;
+        width: 100%;
+        padding: 25px 15px 25px;
+    }
+
+    .profil-heading h1 {
+        font-size: 25px;
     }
 
     .profil-card {
         padding: 20px;
+    }
+
+    .profil-identity {
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .profil-avatar {
+        width: 60px;
+        height: 60px;
+        font-size: 27px;
+    }
+
+    .profil-actions {
+        flex-direction: column-reverse;
+    }
+
+    .profil-actions button {
+        width: 100%;
     }
 }

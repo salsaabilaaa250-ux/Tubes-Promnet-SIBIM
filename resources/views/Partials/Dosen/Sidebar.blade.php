@@ -15,17 +15,19 @@
 
     <nav class="sidebar-menu">
 
-        <a href="/dosen/dashboard" class="menu-link active">
+        <a href="{{ route('admin.dashboard') }}"
+           class="menu-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
             <i data-lucide="layout-dashboard"></i>
             <span>Dashboard</span>
         </a>
 
-        <a href="{{ route('dosen.mahasiswa-bimbingan.index') }}" class="menu-link">
-            <i data-lucide="users"></i>
-            <span>Mahasiswa Bimbingan</span>
-            <span class="menu-count">12</span>
-        </a>
 
+        <a href="{{ route('admin.mahasiswa.index') }}"
+           class="menu-link {{ request()->routeIs('admin.mahasiswa.*') ? 'active' : '' }}">
+            <i data-lucide="users"></i>
+            <span>Data Mahasiswa</span>
+        </a>
+        
         <a href="{{ route('dosen.pengajuan-bimbingan.index') }}" class="menu-link">
             <i data-lucide="file-text"></i>
             <span>Pengajuan Bimbingan</span>

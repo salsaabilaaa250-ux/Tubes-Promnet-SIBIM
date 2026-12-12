@@ -26,8 +26,8 @@
 
         <div class="profil-heading">
             <span>AKUN MAHASISWA</span>
-            <h1>Profil Saya</h1>
-            <p>Kelola informasi pribadi dan data akademik kamu.</p>
+            <h1>IDENTITAS MAHASISWA</h1>
+            <p>Perbarui informasi kontak dan detail profil akademikmu di sini.</p>
         </div>
 
         {{-- PESAN BERHASIL --}}

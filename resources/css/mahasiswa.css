@@ -1,8 +1,3 @@
-
-/* ========================================
-   GLOBAL
-======================================== */
-
 * {
     margin: 0;
     padding: 0;
@@ -15,10 +10,7 @@ body {
     color: #3d1e98;
 }
 
-/* ========================================
-   SIDEBAR
-======================================== */
-
+/* SIDEBAR */
 .sidebar {
     width: 250px;
     height: 100vh;
@@ -115,6 +107,7 @@ body {
     font-size: 14px;
     cursor: pointer;
     text-align: left;
+    transition: 0.3s;
 }
 
 .logout-button:hover {
@@ -122,56 +115,40 @@ body {
     color: white;
 }
 
-/* ========================================
-   NAVBAR MAHASISWA
-======================================== */
 
-.header {
-    position: fixed;
-    top: 0;
-    left: 250px;
-    right: 0;
-    height: 80px;
-    padding: 0 35px;
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    background: transparent;
-    z-index: 900;
-}
-
-.profile {
-    background: rgba(255, 255, 255, 0.78);
-    padding: 12px 20px;
-    border-radius: 12px;
-    color: #3d1e98;
-    font-size: 14px;
-}
-
-/* ========================================
-   KONTEN UTAMA DASHBOARD
-======================================== */
-
+/* KONTEN UTAMA DASHBOARD */
 .main-content {
     margin-left: 250px;
-    padding: 110px 35px 35px;
+    padding: 30px 35px 35px;
     min-height: 100vh;
 }
 
-/* ========================================
-   BANNER
-======================================== */
-
+/* BANNER */
 .welcome-section {
     position: relative;
     overflow: hidden;
     isolation: isolate;
-    min-height: 260px;
+    min-height: 360px;
     border-radius: 22px;
     display: flex;
-    align-items: center;
-    padding: 35px;
+    align-items: flex-end; /* Menurunkan seluruh teks ke bagian bawah banner */
+    justify-content: space-between;
+    padding: 36px 40px;
+    margin-bottom: 24px;
     color: white;
+}
+
+.welcome-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    /* Gradien gelap diarahkan dari bawah ke atas agar teks di bawah tetap terbaca jelas */
+    background: linear-gradient(
+        0deg,
+        rgba(28, 20, 56, 0.90) 0%,
+        rgba(28, 20, 56, 0.45) 55%,
+        rgba(28, 20, 56, 0.15) 100%
+    );
 }
 
 .welcome-slides,
@@ -193,14 +170,6 @@ body {
 
 .welcome-slide.active {
     opacity: 1;
-}
-
-.welcome-overlay {
-    background: linear-gradient(
-        90deg,
-        rgba(35, 25, 65, 0.85),
-        rgba(35, 25, 65, 0.2)
-    );
 }
 
 .welcome-section::before {
@@ -235,7 +204,7 @@ body {
 .welcome-text h1 {
     color: white;
     font-size: 30px;
-    margin: 15px 0;
+    margin: 12px 0;
 }
 
 .welcome-text p {
@@ -290,15 +259,12 @@ body {
     background: white;
 }
 
-/* ========================================
-   KARTU STATISTIK
-======================================== */
-
+/* KARTU STATISTIK */
 .stats-section {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
-    margin-bottom: 15px;
+    margin-bottom: 22px;
 }
 
 .stat-card,
@@ -349,6 +315,7 @@ body {
     color: #45b88a;
 }
 
+
 /* ========================================
    JUDUL BAGIAN
 ======================================== */
@@ -376,11 +343,10 @@ body {
     font-size: 12px;
 }
 
-/* ========================================
-   PROGRES
-======================================== */
 
+/* PROGRES */
 .progress-section {
+    margin-bottom: 22px;
     transition: 0.3s;
 }
 
@@ -437,10 +403,7 @@ body {
     font-size: 12px;
 }
 
-/* ========================================
-   RIWAYAT
-======================================== */
-
+/* RIWAYAT */
 .history-item {
     display: flex;
     align-items: center;
@@ -486,22 +449,17 @@ body {
     color: #d58c36;
 }
 
-/* ========================================
-   FOOTER
-======================================== */
-
+/* FOOTER */
 .footer {
-    margin-left: 250px;
-    padding: 20px;
+    margin-top: 30px;
+    padding: 15px 0 5px;
     text-align: center;
-    color: #9992aa;
+    color: #5b4d7a;
     font-size: 12px;
 }
 
-/* ========================================
-   NOTIFIKASI
-======================================== */
 
+/* NOTIFIKASI */
 .welcome-notification {
     position: fixed;
     bottom: 25px;
@@ -515,10 +473,8 @@ body {
     animation: muncul 0.5s ease;
 }
 
-/* ========================================
-   ANIMASI
-======================================== */
 
+/* ANIMASI */
 @keyframes muncul {
     from {
         opacity: 0;
@@ -553,10 +509,7 @@ body {
     }
 }
 
-/* ========================================
-   RESPONSIVE
-======================================== */
-
+/* RESPONSIVE */
 @media (max-width: 900px) {
     .sidebar {
         width: 220px;
@@ -566,20 +519,11 @@ body {
         height: 100vh;
     }
 
-    .header {
-        left: 220px;
-        padding: 15px 20px;
-    }
-
     .main-content,
-    .profil-main,
-    .footer {
+    .profil-main {
         margin-left: 220px;
         width: calc(100% - 220px);
-    }
-
-    .main-content {
-        padding: 100px 20px 25px;
+        padding: 25px 20px;
     }
 
     .stats-section {
@@ -589,7 +533,8 @@ body {
 
 @media (max-width: 600px) {
     .welcome-section {
-        padding: 20px;
+        min-height: 260px;
+        padding: 25px 20px;
     }
 
     .welcome-decoration {
@@ -598,10 +543,5 @@ body {
 
     .welcome-text h1 {
         font-size: 23px;
-    }
-
-    .header {
-        flex-wrap: wrap;
-        gap: 15px;
     }
 }
