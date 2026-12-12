@@ -32,8 +32,8 @@
                 </span>
 
                 <h1>
-                    Your Thesis Journey,
-                    <span>Made Clear.</span>
+                    Dari Judul Hingga ACC,
+                    <span>Semua Terpantau Rapi.</span>
                 </h1>
 
                 <p>
