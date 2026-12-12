@@ -18,8 +18,6 @@
 
         <main class="main-content">
 
-            @include('partials.mahasiswa.navbar')
-
             @yield('content')
 
             @include('partials.mahasiswa.footer')

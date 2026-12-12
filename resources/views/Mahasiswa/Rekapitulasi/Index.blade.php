@@ -12,10 +12,8 @@
         'resources/js/Mahasiswa.js'
     ])
 </head>
-
+    <body style="background: linear-gradient(rgba(245, 240, 255, 0.45), rgba(245, 240, 255, 0.45)), url('{{ asset('Images/dashboardMahasiswa.jpg') }}') center / cover fixed no-repeat;">
 <body>
-
-    @include('Partials.Mahasiswa.Navbar')
     @include('Partials.Mahasiswa.Sidebar')
 
     <main class="main-content rekap-main">
