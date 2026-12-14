@@ -1,10 +1,10 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LoginController;
 
 // MAHASISWA
+use App\Http\Controllers\Mahasiswa\DashboardController as DashboardMahasiswaController;
 use App\Http\Controllers\Mahasiswa\MahasiswaController;
 use App\Http\Controllers\Mahasiswa\SkripsiController;
 use App\Http\Controllers\Mahasiswa\PengajuanBimbinganController;
@@ -13,6 +13,7 @@ use App\Http\Controllers\Mahasiswa\RiwayatBimbinganController;
 use App\Http\Controllers\Mahasiswa\RekapitulasiController;
 
 // DOSEN
+use App\Http\Controllers\Dosen\DashboardController as DashboardDosenController;
 use App\Http\Controllers\Dosen\MahasiswaBimbinganController;
 use App\Http\Controllers\Dosen\PengajuanBimbinganController as PengajuanDosenController;
 use App\Http\Controllers\Dosen\VerifikasiBimbinganController;
@@ -21,6 +22,7 @@ use App\Http\Controllers\Dosen\RiwayatBimbinganController as RiwayatDosenControl
 use App\Http\Controllers\Dosen\RekapitulasiController as RekapitulasiDosenController;
 
 // ADMIN
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DataMahasiswaController;
 use App\Http\Controllers\Admin\DataDosenController;
 use App\Http\Controllers\Admin\DataSkripsiController;
@@ -64,9 +66,8 @@ Route::middleware('role:mahasiswa')
     ->group(function () {
 
         // DASHBOARD
-        Route::get('/dashboard', function () {
-            return view('mahasiswa.dashboard');
-        })->name('dashboard');
+        Route::get('/dashboard', [DashboardMahasiswaController::class, 'index'])
+            ->name('dashboard');
 
         // PROFIL
         Route::get('/profil', [MahasiswaController::class, 'profil'])
@@ -107,9 +108,8 @@ Route::middleware('role:dosen')
     ->group(function () {
 
         // DASHBOARD
-        Route::get('/dashboard', function () {
-            return view('dosen.dashboard');
-        })->name('dashboard');
+        Route::get('/dashboard', [DashboardDosenController::class, 'index'])
+            ->name('dashboard');
 
         // MAHASISWA BIMBINGAN
         Route::get('/mahasiswa-bimbingan', [MahasiswaBimbinganController::class, 'index'])
@@ -156,9 +156,8 @@ Route::middleware('role:admin')
     ->group(function () {
 
         // DASHBOARD
-        Route::get('/dashboard', function () {
-            return view('admin.dashboard');
-        })->name('dashboard');
+        Route::get('/dashboard', [DashboardController::class, 'index'])
+            ->name('dashboard');
 
         // DATA MAHASISWA
         Route::resource('/mahasiswa', DataMahasiswaController::class)
@@ -176,10 +175,6 @@ Route::middleware('role:admin')
         Route::resource('/penugasan-pembimbing', PenugasanPembimbingController::class)
             ->names('penugasan-pembimbing');
 
-        // MANAJEMEN AKUN
-        Route::resource('/manajemen-akun', ManajemenAkunController::class)
-            ->names('manajemen-akun');
-
         // MONITORING BIMBINGAN
         Route::get('/monitoring-bimbingan', [MonitoringBimbinganController::class, 'index'])
             ->name('monitoring-bimbingan.index');
@@ -187,8 +182,4 @@ Route::middleware('role:admin')
         // REKAPITULASI
         Route::get('/rekapitulasi', [RekapitulasiAdminController::class, 'index'])
             ->name('rekapitulasi.index');
-
-        // INFORMASI
-        Route::resource('/informasi', InformasiController::class)
-            ->names('informasi');
     });
