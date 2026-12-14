@@ -1,4 +1,3 @@
-
 /* =====================================
    PENGAJUAN BIMBINGAN DOSEN
 ===================================== */
@@ -7,36 +6,28 @@
     box-sizing: border-box;
 }
 
-body {
-    margin: 0;
-    background: #f7f6fc;
-    font-family: 'Poppins', 'Segoe UI', sans-serif;
-    color: #292c4b;
-}
-
-/* SIDEBAR */
+/* SIDEBAR FIXED SEBELAH KIRI */
 .sidebar {
     position: fixed !important;
     top: 0 !important;
     left: 0 !important;
-    width: 296px !important;
+    width: 265px !important;
     height: 100vh !important;
     min-height: 100vh;
     overflow-y: auto;
     z-index: 1000;
 }
 
-/* MAIN CONTENT */
+/* MAIN CONTENT NAIK SEJAJAR DI SEBELAH KANAN SIDEBAR */
 .pengajuan-dosen-main {
     position: relative !important;
     top: 0 !important;
     margin-top: 0 !important;
-    margin-left: 296px !important;
-    width: calc(100% - 296px) !important;
+    margin-left: 265px !important;
+    width: calc(100% - 265px) !important;
     min-height: 100vh;
-    padding: 35px 40px 45px !important;
+    padding: 25px 36px 40px !important;
     background: #f7f6fc;
-    transform: none !important;
     display: block;
 }
 
@@ -45,65 +36,81 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 30px;
+    gap: 20px;
+    margin-bottom: 24px;
 }
 
 .pengajuan-dosen-label {
-    color: #9476d8;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 2px;
+    display: inline-block;
+    padding: 6px 13px;
+    background: #eee8ff;
+    color: #7454dc;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    margin-bottom: 8px;
 }
 
 .pengajuan-dosen-header h1 {
-    margin: 8px 0;
-    font-size: 32px;
-    font-weight: 700;
-    color: #292c4b;
+    margin: 0 0 6px;
+    font-size: clamp(24px, 3vw, 31px);
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    color: #20204b;
 }
 
 .pengajuan-dosen-header p {
     margin: 0;
-    color: #85859c;
-    font-size: 14px;
+    color: #88869d;
+    font-size: 13px;
 }
 
 /* SUMMARY */
 .pengajuan-dosen-summary {
     display: flex;
     align-items: center;
-    gap: 20px;
-    width: 270px;
-    padding: 23px;
-    margin-bottom: 35px;
-    background: white;
-    border: 1px solid #eeeaf7;
+    gap: 18px;
+    width: 260px;
+    padding: 18px 22px;
+    margin-bottom: 28px;
+    background: #ffffff;
+    border: 1px solid rgba(220, 220, 240, 0.55);
     border-radius: 18px;
-    box-shadow: 0 5px 20px rgba(75, 55, 120, 0.05);
+    box-shadow: 0 5px 20px rgba(40, 40, 80, 0.04);
+    transition: 0.3s ease;
+}
+
+.pengajuan-dosen-summary:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(116, 84, 220, 0.12);
 }
 
 .summary-icon {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 55px;
-    height: 55px;
+    width: 48px;
+    height: 48px;
     flex-shrink: 0;
-    border-radius: 15px;
-    background: #eee8ff;
-    font-size: 25px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #eee8ff, #e3d9ff);
+    font-size: 22px;
 }
 
 .pengajuan-dosen-summary span {
     display: block;
     color: #85859c;
-    font-size: 12px;
+    font-size: 11px;
+    font-weight: 600;
 }
 
 .pengajuan-dosen-summary h2 {
-    margin: 5px 0 0;
+    margin: 4px 0 0;
     color: #7455bd;
-    font-size: 27px;
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1;
 }
 
 /* CONTENT */
@@ -112,40 +119,41 @@ body {
 }
 
 .pengajuan-dosen-content-header {
-    margin-bottom: 22px;
+    margin-bottom: 18px;
 }
 
 .pengajuan-dosen-content-header h2 {
-    margin: 0 0 7px;
-    font-size: 21px;
-    color: #292c4b;
+    margin: 0 0 5px;
+    font-size: 18px;
+    font-weight: 800;
+    color: #20204b;
 }
 
 .pengajuan-dosen-content-header p {
     margin: 0;
     color: #9291a5;
-    font-size: 13px;
+    font-size: 12px;
 }
 
 /* LIST */
 .pengajuan-dosen-list {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 22px;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 20px;
 }
 
 /* CARD */
 .pengajuan-dosen-card {
-    padding: 24px;
-    background: white;
-    border: 1px solid #eeeaf7;
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid rgba(220, 220, 240, 0.55);
     border-radius: 19px;
-    box-shadow: 0 5px 20px rgba(75, 55, 120, 0.045);
+    box-shadow: 0 5px 20px rgba(40, 40, 80, 0.04);
     transition: 0.3s ease;
 }
 
 .pengajuan-dosen-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-4px);
     box-shadow: 0 12px 28px rgba(75, 55, 120, 0.10);
 }
 
@@ -153,26 +161,26 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
 }
 
 .pengajuan-dosen-icon {
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 45px;
-    height: 45px;
+    width: 44px;
+    height: 44px;
     border-radius: 13px;
     background: #f0ebff;
-    font-size: 22px;
+    font-size: 21px;
 }
 
 /* STATUS */
 .pengajuan-dosen-status {
-    padding: 7px 13px;
+    padding: 6px 12px;
     border-radius: 20px;
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 800;
 }
 
 .status-menunggu {
@@ -197,9 +205,10 @@ body {
 
 /* TOPIK */
 .pengajuan-dosen-card h3 {
-    margin: 0 0 22px;
-    color: #343451;
-    font-size: 18px;
+    margin: 0 0 18px;
+    color: #20204b;
+    font-size: 17px;
+    font-weight: 800;
     line-height: 1.5;
 }
 
@@ -207,8 +216,8 @@ body {
 .pengajuan-dosen-detail {
     display: flex;
     flex-direction: column;
-    gap: 17px;
-    padding: 17px 0;
+    gap: 14px;
+    padding: 15px 0;
     border-top: 1px solid #f0edf5;
     border-bottom: 1px solid #f0edf5;
 }
@@ -216,19 +225,19 @@ body {
 .pengajuan-dosen-detail > div {
     display: flex;
     align-items: center;
-    gap: 13px;
+    gap: 12px;
 }
 
 .pengajuan-dosen-detail > div > span {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 38px;
-    height: 38px;
+    width: 36px;
+    height: 36px;
     flex-shrink: 0;
-    border-radius: 11px;
+    border-radius: 10px;
     background: #f5f1ff;
-    font-size: 17px;
+    font-size: 16px;
 }
 
 .pengajuan-dosen-detail small,
@@ -238,7 +247,7 @@ body {
 }
 
 .pengajuan-dosen-detail p {
-    margin: 4px 0 0;
+    margin: 3px 0 0;
     color: #41415c;
     font-size: 13px;
     font-weight: 600;
@@ -246,14 +255,14 @@ body {
 
 /* CATATAN */
 .pengajuan-dosen-catatan {
-    margin-top: 17px;
-    padding: 14px;
+    margin-top: 15px;
+    padding: 13px;
     border-radius: 12px;
     background: #faf8ff;
 }
 
 .pengajuan-dosen-catatan p {
-    margin: 7px 0 0;
+    margin: 6px 0 0;
     color: #696981;
     font-size: 12px;
     line-height: 1.6;
@@ -265,8 +274,8 @@ body {
     justify-content: space-between;
     align-items: center;
     gap: 10px;
-    margin-top: 20px;
-    padding-top: 15px;
+    margin-top: 16px;
+    padding-top: 14px;
     border-top: 1px solid #f0edf5;
     color: #8b82ad;
     font-size: 11px;
@@ -275,22 +284,23 @@ body {
 /* EMPTY STATE */
 .pengajuan-dosen-empty {
     grid-column: 1 / -1;
-    padding: 65px 20px;
+    padding: 60px 20px;
     text-align: center;
-    background: white;
+    background: #ffffff;
     border: 1px dashed #dcd4ee;
     border-radius: 18px;
 }
 
 .pengajuan-dosen-empty div {
-    margin-bottom: 15px;
-    font-size: 45px;
+    margin-bottom: 14px;
+    font-size: 44px;
 }
 
 .pengajuan-dosen-empty h3 {
-    margin: 0 0 10px;
-    color: #44415f;
-    font-size: 19px;
+    margin: 0 0 8px;
+    color: #20204b;
+    font-size: 18px;
+    font-weight: 800;
 }
 
 .pengajuan-dosen-empty p {
@@ -301,10 +311,6 @@ body {
 
 /* RESPONSIVE */
 @media screen and (max-width: 900px) {
-    .pengajuan-dosen-main {
-        padding: 30px 22px !important;
-    }
-
     .pengajuan-dosen-list {
         grid-template-columns: 1fr;
     }
@@ -322,7 +328,7 @@ body {
     }
 
     .pengajuan-dosen-header h1 {
-        font-size: 25px;
+        font-size: 24px;
     }
 
     .pengajuan-dosen-summary {

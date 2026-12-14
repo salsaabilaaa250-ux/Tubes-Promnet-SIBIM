@@ -312,3 +312,67 @@ body {
         padding: 25px 18px !important;
     }
 }
+
+
+/* FORM CATATAN DOSEN */
+.catatan-dosen-form {
+    margin-top: 25px;
+    padding: 24px;
+    background: #f8f7ff;
+    border: 1px solid #e5e0fa;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.catatan-dosen-form label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: #29264b;
+    margin-top: 8px;
+}
+
+.catatan-dosen-form textarea,
+.catatan-dosen-form select {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #ded9ef;
+    border-radius: 10px;
+    background: #fff;
+    color: #333;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.catatan-dosen-form textarea {
+    min-height: 110px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.catatan-dosen-form textarea:focus,
+.catatan-dosen-form select:focus {
+    border-color: #7454dc;
+    box-shadow: 0 0 0 3px rgba(116, 84, 220, 0.1);
+}
+
+.btn-simpan-revisi {
+    margin-top: 10px;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #7454dc;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-simpan-revisi:hover {
+    background: #5e40c5;
+    transform: translateY(-2px);
+}
