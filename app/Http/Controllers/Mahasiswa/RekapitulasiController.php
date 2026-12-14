@@ -17,6 +17,11 @@ class RekapitulasiController extends Controller
 
         abort_if(!$mahasiswa, 403);
 
+        // Mengambil ID pengajuan milik mahasiswa
+        $idPengajuan = DB::table('pengajuan_bimbingan')
+            ->where('id_mahasiswa', $mahasiswa->id_mahasiswa)
+            ->select('id_pengajuan');
+
         // Menghitung pengajuan berdasarkan status
         $pengajuan = DB::table('pengajuan_bimbingan')
             ->where('id_mahasiswa', $mahasiswa->id_mahasiswa);
@@ -35,16 +40,13 @@ class RekapitulasiController extends Controller
             ->where('status_pengajuan', 'Ditolak')
             ->count();
 
-        $selesai = (clone $pengajuan)
-            ->where('status_pengajuan', 'Selesai')
+        // Menghitung revisi berdasarkan status tindak lanjut
+        $selesai = DB::table('catatan_bimbingan')
+            ->whereIn('id_pengajuan', $idPengajuan)
+            ->where('status_tindak_lanjut', 'Selesai')
             ->count();
 
-        // Mengambil ID pengajuan milik mahasiswa
-        $idPengajuan = DB::table('pengajuan_bimbingan')
-            ->where('id_mahasiswa', $mahasiswa->id_mahasiswa)
-            ->select('id_pengajuan');
-
-        // Menghitung catatan bimbingan
+        // Menghitung total catatan bimbingan
         $totalCatatan = DB::table('catatan_bimbingan')
             ->whereIn('id_pengajuan', $idPengajuan)
             ->count();

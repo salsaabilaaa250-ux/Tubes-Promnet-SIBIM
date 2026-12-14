@@ -12,8 +12,9 @@
         'resources/js/Mahasiswa.js'
     ])
 </head>
-    <body style="background: linear-gradient(rgba(245, 240, 255, 0.45), rgba(245, 240, 255, 0.45)), url('{{ asset('Images/dashboardMahasiswa.jpg') }}') center / cover fixed no-repeat;">
-<body>
+
+<body style="background: linear-gradient(rgba(245, 240, 255, 0.45), rgba(245, 240, 255, 0.45)), url('{{ asset('Images/dashboardMahasiswa.jpg') }}') center / cover fixed no-repeat;">
+
     @include('Partials.Mahasiswa.Sidebar')
 
     <main class="main-content rekap-main">
@@ -60,12 +61,6 @@
                     <h3>{{ $ditolak }}</h3>
                 </div>
 
-                <div class="rekap-card">
-                    <span class="rekap-icon">🎉</span>
-                    <p>Selesai</p>
-                    <h3>{{ $selesai }}</h3>
-                </div>
-
             </div>
         </section>
 
@@ -109,6 +104,7 @@
                     <h2>Aktivitas Pengajuan Bulanan</h2>
                     <p>Jumlah pengajuan bimbingan selama tahun {{ date('Y') }}</p>
                 </div>
+
                 <span class="rekap-chart-icon">📈</span>
             </div>
 
