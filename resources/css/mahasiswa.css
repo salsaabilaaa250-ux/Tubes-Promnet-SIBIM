@@ -84,7 +84,7 @@ body {
 
 .sidebar > a:hover,
 .sidebar > a.active {
-    background: #9471dc;
+    background: #7856bb;
     color: white;
     transform: translateX(4px);
 }

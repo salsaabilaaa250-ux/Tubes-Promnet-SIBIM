@@ -1,9 +1,8 @@
-
 /* =====================================
    DATA DOSEN ADMIN - SIBIM
 ===================================== */
 
-* {
+*, *::before, *::after {
     box-sizing: border-box;
 }
 
@@ -34,47 +33,147 @@ body {
 }
 
 .main-content {
-    flex: 1;
+    flex: 1 1 auto;
     min-width: 0;
-    width: 0;
-    max-width: 100%;
+    margin-left: 265px;
+    width: calc(100% - 265px);
+    max-width: none;
     overflow-x: hidden;
 }
 
 .admin-main {
     width: 100%;
-    max-width: 1250px;
-    min-height: calc(100vh - 70px);
-    margin: 0 auto;
-    padding: 28px 30px;
+    max-width: none;
+    min-height: 100vh;
+    margin: 0;
+    padding: 16px 18px 32px;
     background: #f7f6fc;
 }
 
-/* =====================================
-   JUDUL HALAMAN
-===================================== */
+/* =========================================
+   HEADER CARD DATA DOSEN
+========================================= */
 
-.page-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
+.dosen-heading-card {
+    position: relative;
+    overflow: hidden;
+
     width: 100%;
-    margin-bottom: 24px;
+    max-width: none;
+    margin: 0 0 22px 0;
+
+    min-height: 168px;
+    padding: 34px 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+
+    background: linear-gradient(
+        120deg,
+        #352052 0%,
+        #6740ad 55%,
+        #895ed6 100%
+    );
+
+    border-radius: 22px;
+    box-shadow: 0 14px 35px rgba(75, 48, 125, 0.16);
 }
 
-.page-heading h1 {
-    margin: 0 0 7px;
-    font-size: 25px;
+/* DEKORASI LINGKARAN */
+
+.dosen-heading-card::before,
+.dosen-heading-card::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.dosen-heading-card::before {
+    width: 240px;
+    height: 240px;
+    top: -135px;
+    right: 160px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.dosen-heading-card::after {
+    width: 160px;
+    height: 160px;
+    bottom: -105px;
+    right: 75px;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+/* KONTEN HEADER */
+
+.dosen-heading-content {
+    position: relative;
+    z-index: 1;
+}
+
+.dosen-heading-label {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: #e3d7ff;
+    font-size: 11px;
     font-weight: 700;
-    color: #292c4b;
+    letter-spacing: 2px;
 }
 
-.page-heading p {
+.dosen-heading-content h1 {
+    margin: 0 0 10px;
+    color: #ffffff;
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.dosen-heading-content p {
     margin: 0;
-    color: #85859a;
-    font-size: 13px;
+    color: rgba(255, 255, 255, 0.86);
+    font-size: 14px;
     line-height: 1.6;
+}
+
+/* TOMBOL TAMBAH DOSEN */
+
+.dosen-add-button {
+    position: relative;
+    z-index: 2;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 14px 24px;
+
+    color: #5b3ec0;
+    background: #ffffff;
+
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+
+    white-space: nowrap;
+    flex-shrink: 0;
+    box-shadow: 0 6px 18px rgba(25, 15, 48, 0.14);
+    transition: all 0.25s ease;
+}
+
+.dosen-add-button span {
+    font-size: 20px;
+    line-height: 1;
+}
+
+.dosen-add-button:hover {
+    background: #f5f1ff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(25, 15, 48, 0.18);
 }
 
 /* =====================================
@@ -91,10 +190,10 @@ body {
     justify-content: center;
     white-space: nowrap;
     border: none;
-    border-radius: 8px;
-    padding: 10px 15px;
+    border-radius: 10px;
+    padding: 10px 16px;
     font-family: inherit;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
     text-decoration: none;
     cursor: pointer;
@@ -120,18 +219,18 @@ body {
 }
 
 .btn-detail {
-    background: #e9e7f8;
-    color: #6256a8;
+    background: #ece9ff;
+    color: #6b52d6;
 }
 
 .btn-edit {
-    background: #fff1d9;
-    color: #a56a13;
+    background: #fff2d6;
+    color: #b07419;
 }
 
 .btn-delete {
-    background: #ffe5e5;
-    color: #c43d3d;
+    background: #ffe6e6;
+    color: #cf4646;
 }
 
 /* =====================================
@@ -141,7 +240,7 @@ body {
 .alert {
     width: 100%;
     padding: 13px 16px;
-    border-radius: 9px;
+    border-radius: 10px;
     margin-bottom: 18px;
     font-size: 13px;
 }
@@ -162,7 +261,7 @@ body {
 }
 
 /* =====================================
-   CARD
+   CARD TABEL, FORM & DETAIL
 ===================================== */
 
 .table-card,
@@ -171,10 +270,10 @@ body {
     width: 100%;
     max-width: 100%;
     min-width: 0;
-    padding: 22px;
+    padding: 28px 32px;
     background: #ffffff;
-    border-radius: 14px;
-    box-shadow: 0 4px 18px rgba(40, 35, 80, .05);
+    border-radius: 20px;
+    box-shadow: 0 5px 22px rgba(40, 35, 80, .05);
 }
 
 /* =====================================
@@ -186,18 +285,19 @@ body {
     justify-content: space-between;
     align-items: center;
     gap: 15px;
-    margin-bottom: 18px;
+    margin-bottom: 20px;
 }
 
 .table-header h3 {
-    margin: 0;
-    font-size: 16px;
-    color: #302d50;
+    margin: 0 0 4px;
+    font-size: 18px;
+    font-weight: 800;
+    color: #20204b;
 }
 
 .table-header span {
     color: #85859a;
-    font-size: 12px;
+    font-size: 13px;
 }
 
 .table-responsive {
@@ -208,16 +308,16 @@ body {
 
 table {
     width: 100%;
-    min-width: 850px;
+    min-width: 880px;
     border-collapse: collapse;
 }
 
 th,
 td {
-    padding: 13px 12px;
+    padding: 15px 16px;
     border-bottom: 1px solid #eeeef4;
     text-align: left;
-    font-size: 12px;
+    font-size: 13px;
 }
 
 th {
@@ -232,13 +332,14 @@ td {
 }
 
 td strong {
-    font-weight: 600;
+    font-weight: 700;
+    color: #29284e;
 }
 
 .action-group {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
 }
 
 .action-group form {
@@ -246,7 +347,7 @@ td strong {
 }
 
 .empty-state {
-    padding: 30px;
+    padding: 36px;
     text-align: center;
     color: #9290a4;
 }
@@ -259,7 +360,7 @@ td strong {
     margin: 24px 0 17px;
     padding-bottom: 12px;
     border-bottom: 1px solid #eeeef4;
-    font-size: 15px;
+    font-size: 16px;
     color: #302d50;
 }
 
@@ -270,7 +371,7 @@ td strong {
 .form-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 17px 20px;
+    gap: 18px 22px;
     width: 100%;
 }
 
@@ -278,12 +379,12 @@ td strong {
     display: flex;
     flex-direction: column;
     min-width: 0;
-    gap: 7px;
+    gap: 8px;
 }
 
 .form-group label {
     color: #55536b;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
 }
 
@@ -292,12 +393,12 @@ td strong {
 .form-group textarea {
     width: 100%;
     min-width: 0;
-    padding: 11px 13px;
+    padding: 12px 14px;
     border: 1px solid #dedde8;
-    border-radius: 8px;
+    border-radius: 10px;
     outline: none;
     font-family: inherit;
-    font-size: 12px;
+    font-size: 13px;
     color: #37354e;
     background: #ffffff;
 }
@@ -344,34 +445,34 @@ td strong {
 
 .profile-avatar {
     flex-shrink: 0;
-    width: 55px;
-    height: 55px;
+    width: 58px;
+    height: 58px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 14px;
+    border-radius: 15px;
     background: #e9e7f8;
     color: #6256a8;
-    font-size: 23px;
+    font-size: 24px;
     font-weight: 700;
 }
 
 .detail-profile h2 {
     margin: 0 0 5px;
-    font-size: 19px;
+    font-size: 20px;
 }
 
 .detail-profile p {
     margin: 0;
     color: #85859a;
-    font-size: 12px;
+    font-size: 13px;
 }
 
 .detail-card h3 {
     margin: 24px 0 17px;
     padding-bottom: 12px;
     border-bottom: 1px solid #eeeef4;
-    font-size: 15px;
+    font-size: 16px;
 }
 
 .detail-grid {
@@ -389,7 +490,7 @@ td strong {
 
 .detail-grid span {
     color: #9290a4;
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .detail-grid strong {
@@ -403,26 +504,49 @@ td strong {
    RESPONSIVE
 ===================================== */
 
+@media (max-width: 1100px) {
+    .admin-main {
+        padding: 16px;
+    }
+}
+
 @media (max-width: 900px) {
     .admin-main {
-        padding: 22px 20px;
+        padding: 14px 14px 28px;
     }
 
     .table-card,
     .form-card,
     .detail-card {
-        padding: 18px;
+        padding: 20px;
     }
 }
 
-@media (max-width: 600px) {
-    .admin-main {
-        padding: 18px 14px;
+@media (max-width: 768px) {
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+        min-width: 0;
     }
 
-    .page-heading {
+    .admin-main {
+        padding: 14px;
+    }
+
+    .dosen-heading-card {
+        width: 100%;
+        margin: 0 0 20px;
+        padding: 24px;
         align-items: flex-start;
         flex-direction: column;
+    }
+
+    .dosen-heading-content h1 {
+        font-size: 26px;
+    }
+
+    .dosen-add-button {
+        width: 100%;
     }
 
     .form-grid,
@@ -437,10 +561,14 @@ td strong {
     .table-card,
     .form-card,
     .detail-card {
-        padding: 15px;
+        padding: 16px;
     }
 
     .detail-profile h2 {
-        font-size: 16px;
+        font-size: 17px;
+    }
+
+    .form-actions {
+        flex-wrap: wrap;
     }
 }

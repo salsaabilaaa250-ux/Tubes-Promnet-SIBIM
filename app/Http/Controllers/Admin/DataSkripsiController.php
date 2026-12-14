@@ -1,4 +1,3 @@
-
 <?php
 
 namespace App\Http\Controllers\Admin;
@@ -10,6 +9,7 @@ use Illuminate\Support\Facades\Storage;
 
 class DataSkripsiController extends Controller
 {
+    // MENAMPILKAN DATA SKRIPSI
     public function index()
     {
         $skripsi = DB::table('skripsi')
@@ -17,7 +17,7 @@ class DataSkripsiController extends Controller
             ->join('users', 'mahasiswa.id_user', '=', 'users.id')
             ->select(
                 'skripsi.*',
-                'users.name',
+                'users.name as nama_mahasiswa',
                 'mahasiswa.nim',
                 'mahasiswa.program_studi'
             )
@@ -27,6 +27,7 @@ class DataSkripsiController extends Controller
         return view('Admin.Skripsi.Index', compact('skripsi'));
     }
 
+    // FORM TAMBAH SKRIPSI
     public function create()
     {
         $mahasiswa = DB::table('mahasiswa')
@@ -43,23 +44,22 @@ class DataSkripsiController extends Controller
         return view('Admin.Skripsi.Create', compact('mahasiswa'));
     }
 
+    // SIMPAN DATA SKRIPSI
     public function store(Request $request)
     {
         $request->validate([
             'id_mahasiswa' => 'required|exists:mahasiswa,id_mahasiswa',
             'judul_skripsi' => 'required|string|max:255',
-            'bidang_penelitian' => 'required|string|max:255',
+            'bidang_penelitian' => 'nullable|string|max:255',
             'deskripsi' => 'nullable|string',
             'file_proposal' => 'nullable|file|mimes:pdf,doc,docx|max:5120',
-            'status_verifikasi' => 'required|string|max:100',
             'tanggal_pengajuan' => 'required|date',
         ]);
 
         $file = null;
 
         if ($request->hasFile('file_proposal')) {
-            $file = $request->file('file_proposal')
-                ->store('proposal', 'public');
+            $file = $request->file('file_proposal')->store('proposal', 'public');
         }
 
         DB::table('skripsi')->insert([
@@ -68,7 +68,7 @@ class DataSkripsiController extends Controller
             'bidang_penelitian' => $request->bidang_penelitian,
             'deskripsi' => $request->deskripsi,
             'file_proposal' => $file,
-            'status_verifikasi' => $request->status_verifikasi,
+            'status_verifikasi' => 'Menunggu Verifikasi',
             'tanggal_pengajuan' => $request->tanggal_pengajuan,
             'created_at' => now(),
             'updated_at' => now(),
@@ -78,6 +78,7 @@ class DataSkripsiController extends Controller
             ->with('success', 'Data skripsi berhasil ditambahkan!');
     }
 
+    // DETAIL SKRIPSI
     public function show(string $id)
     {
         $skripsi = DB::table('skripsi')
@@ -85,7 +86,7 @@ class DataSkripsiController extends Controller
             ->join('users', 'mahasiswa.id_user', '=', 'users.id')
             ->select(
                 'skripsi.*',
-                'users.name',
+                'users.name as nama_mahasiswa',
                 'users.email',
                 'mahasiswa.nim',
                 'mahasiswa.program_studi',
@@ -99,6 +100,7 @@ class DataSkripsiController extends Controller
         return view('Admin.Skripsi.Show', compact('skripsi'));
     }
 
+    // FORM EDIT SKRIPSI
     public function edit(string $id)
     {
         $skripsi = DB::table('skripsi')
@@ -121,15 +123,16 @@ class DataSkripsiController extends Controller
         return view('Admin.Skripsi.Edit', compact('skripsi', 'mahasiswa'));
     }
 
+    // UPDATE DATA SKRIPSI
     public function update(Request $request, string $id)
     {
         $request->validate([
             'id_mahasiswa' => 'required|exists:mahasiswa,id_mahasiswa',
             'judul_skripsi' => 'required|string|max:255',
-            'bidang_penelitian' => 'required|string|max:255',
+            'bidang_penelitian' => 'nullable|string|max:255',
             'deskripsi' => 'nullable|string',
             'file_proposal' => 'nullable|file|mimes:pdf,doc,docx|max:5120',
-            'status_verifikasi' => 'required|string|max:100',
+            'status_verifikasi' => 'required|in:Menunggu Verifikasi,Disetujui,Ditolak',
             'tanggal_pengajuan' => 'required|date',
         ]);
 
@@ -142,12 +145,11 @@ class DataSkripsiController extends Controller
         $file = $skripsi->file_proposal;
 
         if ($request->hasFile('file_proposal')) {
-            if ($file && Storage::disk('public')->exists($file)) {
+            if ($file) {
                 Storage::disk('public')->delete($file);
             }
 
-            $file = $request->file('file_proposal')
-                ->store('proposal', 'public');
+            $file = $request->file('file_proposal')->store('proposal', 'public');
         }
 
         DB::table('skripsi')
@@ -167,6 +169,7 @@ class DataSkripsiController extends Controller
             ->with('success', 'Data skripsi berhasil diperbarui!');
     }
 
+    // HAPUS DATA SKRIPSI
     public function destroy(string $id)
     {
         $skripsi = DB::table('skripsi')
@@ -175,8 +178,7 @@ class DataSkripsiController extends Controller
 
         abort_if(!$skripsi, 404);
 
-        if ($skripsi->file_proposal &&
-            Storage::disk('public')->exists($skripsi->file_proposal)) {
+        if ($skripsi->file_proposal) {
             Storage::disk('public')->delete($skripsi->file_proposal);
         }
 

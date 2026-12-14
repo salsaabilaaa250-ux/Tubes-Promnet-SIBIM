@@ -19,7 +19,10 @@ class CatatanBimbingan extends Model
         'bab_dibahas',
         'hasil_bimbingan',
         'revisi',
-        'status_tindak_lanjut'
+        'hasil_revisi',
+        'status_tindak_lanjut',
+        'status_verifikasi',
+        'hasil_verifikasi'
     ];
 
     public function pengajuan()

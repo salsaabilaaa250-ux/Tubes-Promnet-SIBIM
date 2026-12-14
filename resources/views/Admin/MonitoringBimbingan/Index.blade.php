@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -16,6 +17,7 @@
 
         <main class="admin-main">
 
+            {{-- HEADER HALAMAN --}}
             <div class="page-heading">
                 <div>
                     <h1>Monitoring Bimbingan</h1>
@@ -23,28 +25,48 @@
                 </div>
             </div>
 
+            {{-- STATISTIK MONITORING --}}
             <div class="monitoring-stats">
+
                 <div class="monitoring-stat">
-                    <span>Total Pengajuan</span>
-                    <h2>{{ $monitoring->count() }}</h2>
+                    <div class="monitoring-stat-icon icon-total">📋</div>
+                    <div class="monitoring-stat-info">
+                        <span>Total Pengajuan</span>
+                        <h2>{{ $monitoring->count() }}</h2>
+                        <small>Seluruh pengajuan bimbingan</small>
+                    </div>
                 </div>
 
                 <div class="monitoring-stat">
-                    <span>Menunggu</span>
-                    <h2>{{ $monitoring->where('status_pengajuan', 'Menunggu')->count() }}</h2>
+                    <div class="monitoring-stat-icon icon-waiting">⏳</div>
+                    <div class="monitoring-stat-info">
+                        <span>Menunggu</span>
+                        <h2>{{ $monitoring->where('status_pengajuan', 'Menunggu')->count() }}</h2>
+                        <small>Menunggu proses persetujuan</small>
+                    </div>
                 </div>
 
                 <div class="monitoring-stat">
-                    <span>Disetujui</span>
-                    <h2>{{ $monitoring->where('status_pengajuan', 'Disetujui')->count() }}</h2>
+                    <div class="monitoring-stat-icon icon-approved">✅</div>
+                    <div class="monitoring-stat-info">
+                        <span>Disetujui</span>
+                        <h2>{{ $monitoring->where('status_pengajuan', 'Disetujui')->count() }}</h2>
+                        <small>Pengajuan telah disetujui</small>
+                    </div>
                 </div>
 
                 <div class="monitoring-stat">
-                    <span>Selesai</span>
-                    <h2>{{ $monitoring->where('status_pengajuan', 'Selesai')->count() }}</h2>
+                    <div class="monitoring-stat-icon icon-completed">🎓</div>
+                    <div class="monitoring-stat-info">
+                        <span>Selesai</span>
+                        <h2>{{ $monitoring->where('status_pengajuan', 'Selesai')->count() }}</h2>
+                        <small>Bimbingan telah diselesaikan</small>
+                    </div>
                 </div>
+
             </div>
 
+            {{-- DAFTAR MONITORING --}}
             <div class="monitoring-card">
                 <div class="monitoring-card-heading">
                     <div>
@@ -81,9 +103,7 @@
 
                                     <td>{{ $item->topik_bimbingan }}</td>
 
-                                    <td>
-                                        {{ $item->jumlah_bimbingan }} kali
-                                    </td>
+                                    <td>{{ $item->jumlah_bimbingan }} kali</td>
 
                                     <td>
                                         <span class="monitoring-status">

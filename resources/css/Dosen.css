@@ -1,8 +1,7 @@
-
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 /* =========================================
-   1. DASAR
+1. DASAR
 ========================================= */
 
 :root {
@@ -17,7 +16,9 @@
     --white: #ffffff;
 }
 
-* {
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -55,7 +56,7 @@ button {
 }
 
 /* =========================================
-   2. SIDEBAR
+2. SIDEBAR
 ========================================= */
 
 .sidebar {
@@ -152,9 +153,16 @@ button {
 }
 
 .menu-link i,
-.menu-link svg {
+.menu-link svg,
+.sidebar-emoji {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     width: 19px;
     height: 19px;
+    min-width: 19px;
+    font-size: 16px;
+    line-height: 1;
     flex-shrink: 0;
 }
 
@@ -249,7 +257,7 @@ button {
 }
 
 /* =========================================
-   3. KONTEN UTAMA
+3. KONTEN UTAMA
 ========================================= */
 
 .main-content {
@@ -257,41 +265,73 @@ button {
     width: calc(100% - 265px);
     min-width: 0;
     min-height: 100vh;
-    padding: 27px 36px 20px;
-    overflow: hidden;
+    padding: 24px 34px 24px;
+    overflow-x: hidden;
     background: var(--background);
 }
 
 /* =========================================
-   4. NAVBAR
+4. NAVBAR UNGU (SAMA SEPERTI ADMIN)
 ========================================= */
 
 .topbar {
     width: 100%;
-    min-height: 48px;
-    margin-bottom: 34px;
+    min-height: 76px;
+    margin-bottom: 18px;
+    padding: 14px 24px;
     display: flex;
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
     gap: 20px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    color: #ffffff;
+    background: linear-gradient(105deg, #2b225d 0%, #5639b8 55%, #7c58e6 100%);
+    box-shadow: 0 10px 26px rgba(63, 41, 138, 0.16);
+}
+
+.topbar::before,
+.topbar::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.07);
+    pointer-events: none;
+}
+
+.topbar::before {
+    width: 190px;
+    height: 190px;
+    top: -95px;
+    right: 170px;
+}
+
+.topbar::after {
+    width: 130px;
+    height: 130px;
+    bottom: -75px;
+    right: 45px;
 }
 
 .topbar-left {
     display: flex;
     align-items: center;
     min-width: 0;
+    position: relative;
+    z-index: 2;
 }
 
 .breadcrumb {
-    color: var(--muted);
-    font-size: 11px;
-    font-weight: 600;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 13px;
+    font-weight: 700;
 }
 
 .breadcrumb span {
     margin: 0 8px;
-    color: #c7c4d9;
+    color: rgba(255, 255, 255, 0.55);
 }
 
 .topbar-right {
@@ -299,44 +339,35 @@ button {
     flex-direction: row;
     align-items: center;
     justify-content: flex-end;
-    gap: 23px;
+    gap: 14px;
     margin-left: auto;
+    position: relative;
+    z-index: 2;
 }
 
 .date-info {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 8px;
-    color: #77778e;
-    font-size: 11px;
-    white-space: nowrap;
-}
-
-.date-info i,
-.date-info svg {
-    width: 16px;
-    height: 16px;
-    color: var(--purple);
+    display: none;
 }
 
 .notification-btn {
-    width: 40px;
-    height: 40px;
-    min-width: 40px;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
     display: grid;
     place-items: center;
     position: relative;
-    border-radius: 13px;
-    color: #555473;
-    background: white;
-    box-shadow: 0 3px 15px rgba(30,30,70,.05);
-    transition: .3s;
+    border-radius: 14px;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: none;
+    transition: 0.25s ease;
 }
 
 .notification-btn:hover {
-    color: var(--purple);
-    transform: translateY(-3px);
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.22);
+    transform: translateY(-2px);
 }
 
 .notification-btn i,
@@ -349,48 +380,54 @@ button {
     width: 8px;
     height: 8px;
     position: absolute;
-    top: 8px;
-    right: 8px;
-    border: 2px solid white;
+    top: 9px;
+    right: 9px;
+    border: 2px solid #5639b8;
     border-radius: 50%;
-    background: #ff796d;
+    background: #ff7a6e;
 }
 
 .profile {
     display: flex;
     flex-direction: row;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
+    padding: 6px 14px 6px 7px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.18);
     white-space: nowrap;
 }
 
 .profile-avatar {
-    width: 40px;
-    height: 40px;
-    min-width: 40px;
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
     display: grid;
     place-items: center;
-    border-radius: 14px;
-    color: white;
+    border-radius: 12px;
+    color: #5639b8;
+    font-size: 15px;
     font-weight: 800;
-    background: linear-gradient(135deg, #ffb38a, #f179a1);
+    background: #ffffff;
+    box-shadow: none;
 }
 
 .profile-info h4 {
-    margin-bottom: 4px;
-    font-size: 12px;
+    margin-bottom: 2px;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
 }
 
 .profile-info span {
-    color: var(--muted);
-    font-size: 10px;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 11px;
 }
 
 .profile > i,
 .profile > svg {
-    width: 15px;
-    height: 15px;
-    color: #9292a9;
+    display: none;
 }
 
 .mobile-brand {
@@ -398,88 +435,92 @@ button {
 }
 
 /* =========================================
-   5. JUDUL HALAMAN
+5. BANNER JUDUL HALAMAN (SAMA SEPERTI ADMIN)
 ========================================= */
 
 .page-heading {
     width: 100%;
     margin-bottom: 24px;
+    padding: 26px 30px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     position: relative;
     overflow: hidden;
+    border-radius: 22px;
+    color: #ffffff;
+    background: linear-gradient(105deg, #2d2361 0%, #5b3ec0 55%, #825eea 100%);
+    box-shadow: 0 12px 28px rgba(63, 41, 138, 0.16);
 }
 
-.welcome-label {
-    margin-bottom: 11px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--purple);
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: 1.8px;
-}
-
-.live-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #42c79a;
-    box-shadow: 0 0 0 4px rgba(66,199,154,.13);
-}
-
-.page-heading h1 {
-    color: #292849;
-    font-size: clamp(24px, 3vw, 32px);
-    font-weight: 800;
-    letter-spacing: -1.5px;
-    line-height: 1.3;
-}
-
-.page-heading h1 span {
-    color: #7956df;
-}
-
-.page-heading p {
-    margin-top: 9px;
-    color: #9392a7;
-    font-size: 12px;
-    line-height: 1.7;
-}
-
-.heading-decoration {
-    width: 170px;
-    height: 170px;
+.page-heading::before,
+.page-heading::after {
+    content: "";
     position: absolute;
-    top: -65px;
-    right: 30px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.07);
     pointer-events: none;
 }
 
-.heading-orb {
-    width: 105px;
-    height: 105px;
-    position: absolute;
-    top: 0;
-    right: 0;
-    border-radius: 40% 60% 60% 40%;
-    background: linear-gradient(135deg, #e9e1ff, #f5e6ff);
-    animation: float 6s ease-in-out infinite;
+.page-heading::before {
+    width: 220px;
+    height: 220px;
+    top: -110px;
+    right: 150px;
 }
 
-.second-orb {
-    width: 55px;
-    height: 55px;
-    top: 75px;
-    right: 90px;
-    background: linear-gradient(135deg, #ffe1ce, #ffc9d8);
-    animation-delay: 1s;
+.page-heading::after {
+    width: 150px;
+    height: 150px;
+    bottom: -85px;
+    right: 30px;
+}
+
+.page-heading > div:first-child {
+    position: relative;
+    z-index: 2;
+}
+
+.welcome-label {
+    margin-bottom: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #d8c8ff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.live-dot {
+    display: none;
+}
+
+.page-heading h1 {
+    color: #ffffff;
+    font-size: clamp(24px, 2.8vw, 32px);
+    font-weight: 800;
+    letter-spacing: -0.6px;
+    line-height: 1.25;
+}
+
+.page-heading h1 span {
+    color: #ffffff;
+}
+
+.page-heading p {
+    margin-top: 8px;
+    color: rgba(255, 255, 255, 0.86);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.heading-decoration {
+    display: none;
 }
 
 /* =========================================
-   6. HERO BANNER
+6. HERO BANNER
 ========================================= */
 
 .hero-slider {
@@ -549,7 +590,7 @@ button {
 }
 
 /* =========================================
-   7. KARTU STATISTIK
+7. KARTU STATISTIK
 ========================================= */
 
 .stats-grid {
@@ -684,7 +725,7 @@ button {
 }
 
 /* =========================================
-   8. TABEL DAN RINGKASAN
+8. TABEL DAN RINGKASAN
 ========================================= */
 
 .dashboard-grid {
@@ -881,7 +922,7 @@ button {
 }
 
 /* =========================================
-   9. RINGKASAN PROGRES
+9. RINGKASAN PROGRES
 ========================================= */
 
 .overview-icon {
@@ -979,7 +1020,7 @@ button {
 }
 
 /* =========================================
-   10. INFORMASI AKADEMIK
+10. INFORMASI AKADEMIK
 ========================================= */
 
 .information-banner {
@@ -1049,7 +1090,7 @@ button {
 }
 
 /* =========================================
-   11. FOOTER
+11. FOOTER
 ========================================= */
 
 .footer {
@@ -1070,7 +1111,7 @@ button {
 }
 
 /* =========================================
-   12. ANIMASI
+12. ANIMASI
 ========================================= */
 
 @keyframes float {
@@ -1113,7 +1154,7 @@ button {
 }
 
 /* =========================================
-   13. RESPONSIVE TABLET
+13. RESPONSIVE TABLET
 ========================================= */
 
 @media (max-width: 1200px) {
@@ -1173,7 +1214,7 @@ button {
 }
 
 /* =========================================
-   14. RESPONSIVE HP
+14. RESPONSIVE HP
 ========================================= */
 
 @media (max-width: 600px) {
@@ -1191,7 +1232,7 @@ button {
     }
 
     .topbar {
-        margin-bottom: 26px;
+        margin-bottom: 20px;
     }
 
     .mobile-brand {
@@ -1211,6 +1252,10 @@ button {
     .profile-avatar {
         width: 37px;
         height: 37px;
+    }
+
+    .page-heading {
+        padding: 20px;
     }
 
     .page-heading h1 {
@@ -1315,7 +1360,7 @@ button {
 }
 
 /* =========================================
-   15. AKSESIBILITAS
+15. AKSESIBILITAS
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1328,3 +1373,21 @@ button {
         transition-duration: .01ms !important;
     }
 }
+
+/* =========================================
+   DASHBOARD DOSEN - PENGAJUAN FULL WIDTH
+========================================= */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100%;
+    gap: 19px;
+}
+
+.dashboard-grid > .content-card {
+    width: 100%;
+    min-width: 0;
+    grid-column: 1 / -1;
+}
+

@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 
@@ -12,8 +13,9 @@
         'resources/js/Mahasiswa.js'
     ])
 </head>
-    <body style="background: linear-gradient(rgba(245, 240, 255, 0.45), rgba(245, 240, 255, 0.45)), url('{{ asset('Images/dashboardMahasiswa.jpg') }}') center / cover fixed no-repeat;">
-<body>
+
+<body style="background: linear-gradient(rgba(245, 240, 255, 0.45), rgba(245, 240, 255, 0.45)), url('{{ asset('Images/dashboardMahasiswa.jpg') }}') center / cover fixed no-repeat;">
+
     @include('Partials.Mahasiswa.Sidebar')
 
     <main class="skripsi-main">
@@ -22,13 +24,8 @@
             <div>
                 <span class="catatan-label">ACADEMIC COMPANION</span>
                 <h1>Catatan Bimbingan</h1>
-                <p>Dokumentasikan hasil konsultasi dan pantau perkembangan skripsimu.</p>
+                <p>Baca arahan dosen dan laporkan perkembangan revisi skripsimu.</p>
             </div>
-
-            <a href="{{ route('mahasiswa.catatan-bimbingan.create') }}"
-               class="btn-tambah-catatan">
-                ＋ Tambah Catatan
-            </a>
         </div>
 
         @if(session('success'))
@@ -43,12 +40,18 @@
             </div>
         @endif
 
+        @if($errors->any())
+            <div class="catatan-alert error">
+                {{ $errors->first() }}
+            </div>
+        @endif
+
         <div class="catatan-info">
             <div>
                 <span class="catatan-info-icon">📖</span>
                 <div>
                     <h3>Riwayat Konsultasi</h3>
-                    <p>Semua hasil bimbingan skripsimu tersimpan di sini.</p>
+                    <p>Hasil konsultasi dan arahan revisi dari dosen pembimbingmu.</p>
                 </div>
             </div>
 
@@ -82,35 +85,62 @@
                         {{ \Carbon\Carbon::parse($item->tanggal_bimbingan)->format('d F Y') }}
                     </div>
 
+                    {{-- HASIL KONSULTASI --}}
                     <div class="catatan-section">
-                        <small>Hasil Bimbingan</small>
-                        <p>{{ $item->hasil_bimbingan }}</p>
+                        <small>📘 Hasil Konsultasi dari Dosen</small>
+                        <p>{{ $item->hasil_bimbingan ?: 'Belum ada hasil konsultasi.' }}</p>
                     </div>
 
-                    @if($item->revisi)
-                        <div class="catatan-section revisi-box">
-                            <small>Catatan Revisi</small>
-                            <p>{{ $item->revisi }}</p>
-                        </div>
-                    @endif
+                    {{-- ARAHAN REVISI --}}
+                    <div class="catatan-section revisi-box">
+                        <small>📌 Arahan Revisi dari Dosen</small>
+                        <p>{{ $item->revisi ?: 'Belum ada arahan revisi dari dosen.' }}</p>
+                    </div>
 
+                    {{-- HASIL REVISI MAHASISWA --}}
+                    <div class="catatan-section">
+                        <small>✍️ Hasil Perbaikan Mahasiswa</small>
+                        <p>{{ $item->hasil_revisi ?: 'Kamu belum mengirimkan hasil perbaikan.' }}</p>
+                    </div>
+
+                    {{-- STATUS PEMERIKSAAN REVISI --}}
+                    <div class="catatan-section revisi-box">
+                        <small>📋 Status Pemeriksaan Revisi</small>
+
+                        <p>
+                            <span class="tindak-lanjut
+                                @if($item->status_revisi == 'Disetujui') status-selesai
+                                @elseif($item->status_revisi == 'Perlu Perbaikan') status-proses
+                                @else status-belum
+                                @endif">
+                                {{ $item->status_revisi ?? 'Menunggu Pemeriksaan' }}
+                            </span>
+                        </p>
+                    </div>
+
+                    {{-- TANGGAPAN DOSEN --}}
+                    <div class="catatan-section">
+                        <small>💬 Tanggapan Dosen</small>
+                        <p>{{ $item->tanggapan_revisi ?: 'Dosen belum memberikan tanggapan terhadap hasil revisimu.' }}</p>
+                    </div>
+
+                    {{-- TOMBOL AKSI --}}
                     <div class="catatan-card-footer">
 
-                        <a href="{{ route('mahasiswa.catatan-bimbingan.edit', $item->id_catatan) }}"
-                           class="btn-edit-catatan">
-                            ✏️ Edit
-                        </a>
+                        @if($item->status_revisi != 'Disetujui')
 
-                        <form action="{{ route('mahasiswa.catatan-bimbingan.destroy', $item->id_catatan) }}"
-                              method="POST"
-                              onsubmit="return confirm('Yakin ingin menghapus catatan ini?')">
-                            @csrf
-                            @method('DELETE')
+                            <a href="{{ route('mahasiswa.catatan-bimbingan.edit', $item->id_catatan) }}"
+                               class="btn-edit-catatan">
+                                ✏️ {{ $item->hasil_revisi ? 'Perbarui Hasil Revisi' : 'Kirim Hasil Revisi' }}
+                            </a>
 
-                            <button type="submit" class="btn-hapus-catatan">
-                                🗑 Hapus
-                            </button>
-                        </form>
+                        @else
+
+                            <span class="tindak-lanjut status-selesai">
+                                ✓ Revisi Telah Disetujui
+                            </span>
+
+                        @endif
 
                     </div>
 
@@ -121,7 +151,7 @@
                 <div class="catatan-empty">
                     <div>📚</div>
                     <h3>Belum Ada Catatan Bimbingan</h3>
-                    <p>Catatan hasil konsultasi skripsimu akan muncul di halaman ini.</p>
+                    <p>Catatan konsultasi akan muncul setelah dosen pembimbing mengisinya.</p>
                 </div>
 
             @endforelse

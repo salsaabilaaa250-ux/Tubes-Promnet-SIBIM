@@ -62,7 +62,9 @@ class PenugasanPembimbingController extends Controller
 
         if ($sudahAda) {
             return back()->withInput()
-                ->withErrors(['jenis_pembimbing' => 'Mahasiswa sudah memiliki penugasan untuk jenis pembimbing ini.']);
+                ->withErrors([
+                    'jenis_pembimbing' => 'Mahasiswa sudah memiliki penugasan untuk jenis pembimbing ini.'
+                ]);
         }
 
         DB::table('penugasan_pembimbing')->insert([
@@ -145,7 +147,9 @@ class PenugasanPembimbingController extends Controller
 
         if ($sudahAda) {
             return back()->withInput()
-                ->withErrors(['jenis_pembimbing' => 'Mahasiswa sudah memiliki penugasan untuk jenis pembimbing ini.']);
+                ->withErrors([
+                    'jenis_pembimbing' => 'Mahasiswa sudah memiliki penugasan untuk jenis pembimbing ini.'
+                ]);
         }
 
         DB::table('penugasan_pembimbing')

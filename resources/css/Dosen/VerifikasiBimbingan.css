@@ -14,99 +14,170 @@ body {
     color: #292c4b;
 }
 
-/* SIDEBAR */
+/* =====================================
+   SIDEBAR
+===================================== */
+
 .sidebar {
     position: fixed !important;
     top: 0 !important;
     left: 0 !important;
-    width: 296px !important;
+    width: 265px !important;
     height: 100vh !important;
     min-height: 100vh;
     overflow-y: auto;
     z-index: 1000;
 }
 
-/* MAIN CONTENT */
+/* =====================================
+   MAIN CONTENT
+===================================== */
+
 .verifikasi-dosen-main {
     position: relative !important;
     top: 0 !important;
-    margin-top: 0 !important;
-    margin-left: 296px !important;
-    width: calc(100% - 296px) !important;
+    margin: 0 0 0 265px !important;
+    width: calc(100% - 265px) !important;
     min-height: 100vh;
-    padding: 35px 40px 45px !important;
+    padding: 25px 36px 40px !important;
     background: #f7f6fc;
     transform: none !important;
     display: block;
 }
 
-/* HEADER */
+/* =====================================
+   HEADER UNGU
+===================================== */
+
 .verifikasi-dosen-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 25px;
+    width: 100%;
+    padding: 30px 36px;
     margin-bottom: 30px;
+    border-radius: 24px;
+    background: linear-gradient(120deg, #352052, #895ed6);
+    box-shadow: 0 12px 30px rgba(91, 60, 150, 0.15);
 }
+
+.verifikasi-dosen-heading {
+    flex: 1;
+    min-width: 0;
+}
+
+/* LABEL HEADER */
 
 .verifikasi-dosen-label {
-    color: #9476d8;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 2px;
+    display: inline-block;
+    padding: 7px 15px;
+    margin-bottom: 12px;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.20);
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
 }
 
+/* JUDUL HEADER */
+
 .verifikasi-dosen-header h1 {
-    margin: 8px 0;
-    font-size: 32px;
-    font-weight: 700;
-    color: #292c4b;
+    margin: 0 0 8px;
+    color: #ffffff;
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    line-height: 1.3;
 }
 
 .verifikasi-dosen-header p {
     margin: 0;
-    color: #85859c;
-    font-size: 14px;
+    color: #e9ddff;
+    font-size: 13px;
+    line-height: 1.6;
 }
 
-/* SUMMARY */
+/* =====================================
+   SUMMARY PENGAJUAN MENUNGGU
+===================================== */
+
 .verifikasi-dosen-summary {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 16px;
     width: 270px;
-    padding: 23px;
-    margin-bottom: 35px;
-    background: white;
-    border: 1px solid #eeeaf7;
-    border-radius: 18px;
-    box-shadow: 0 5px 20px rgba(75, 55, 120, 0.05);
+    flex-shrink: 0;
+    padding: 20px;
+    margin: 0;
+    background: #ffffff;
+    border: 1px solid rgba(220, 220, 240, 0.55);
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(30, 20, 60, 0.10);
+    transition: 0.3s ease;
+}
+
+.verifikasi-dosen-summary:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(116, 84, 220, 0.15);
 }
 
 .summary-icon {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 55px;
-    height: 55px;
+    width: 54px;
+    height: 54px;
     flex-shrink: 0;
     border-radius: 15px;
-    background: #eee8ff;
-    font-size: 25px;
+    background: linear-gradient(135deg, #eee8ff, #e3d9ff);
+    font-size: 23px;
 }
 
 .verifikasi-dosen-summary span {
     display: block;
-    color: #85859c;
+    color: #85809b;
     font-size: 12px;
+    font-weight: 600;
 }
 
 .verifikasi-dosen-summary h2 {
     margin: 5px 0 0;
     color: #7455bd;
-    font-size: 27px;
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1;
 }
 
-/* CONTENT */
+/* =====================================
+   ALERT BERHASIL
+===================================== */
+
+.verifikasi-dosen-alert {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    border: 1px solid #d3eee1;
+    border-radius: 12px;
+    background: #e8f6ed;
+    color: #28794b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.verifikasi-dosen-alert span {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+/* =====================================
+   CONTENT
+===================================== */
+
 .verifikasi-dosen-content {
     width: 100%;
 }
@@ -116,28 +187,39 @@ body {
 }
 
 .verifikasi-dosen-content-header h2 {
-    margin: 0 0 7px;
-    font-size: 21px;
-    color: #292c4b;
+    margin: 0 0 6px;
+    color: #20204b;
+    font-size: 20px;
+    font-weight: 800;
 }
 
 .verifikasi-dosen-content-header p {
     margin: 0;
     color: #9291a5;
-    font-size: 13px;
+    font-size: 12px;
+    line-height: 1.6;
 }
 
-/* LIST */
+/* =====================================
+   LIST PENGAJUAN
+===================================== */
+
 .verifikasi-dosen-list {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 22px;
+    align-items: stretch;
 }
 
-/* CARD */
+/* =====================================
+   CARD PENGAJUAN
+===================================== */
+
 .verifikasi-dosen-card {
+    display: flex;
+    flex-direction: column;
     padding: 24px;
-    background: white;
+    background: #ffffff;
     border: 1px solid #eeeaf7;
     border-radius: 19px;
     box-shadow: 0 5px 20px rgba(75, 55, 120, 0.045);
@@ -149,10 +231,13 @@ body {
     box-shadow: 0 12px 28px rgba(75, 55, 120, 0.10);
 }
 
+/* BAGIAN ATAS CARD */
+
 .verifikasi-dosen-card-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 12px;
     margin-bottom: 18px;
 }
 
@@ -162,17 +247,23 @@ body {
     align-items: center;
     width: 45px;
     height: 45px;
+    flex-shrink: 0;
     border-radius: 13px;
     background: #f0ebff;
     font-size: 22px;
 }
 
-/* STATUS */
+/* =====================================
+   STATUS PENGAJUAN
+===================================== */
+
 .verifikasi-dosen-status {
+    display: inline-block;
     padding: 7px 13px;
     border-radius: 20px;
     font-size: 11px;
     font-weight: 700;
+    white-space: nowrap;
 }
 
 .status-menunggu {
@@ -195,19 +286,27 @@ body {
     background: #eee9ff;
 }
 
-/* TOPIK */
+/* =====================================
+   TOPIK BIMBINGAN
+===================================== */
+
 .verifikasi-dosen-card h3 {
-    margin: 0 0 22px;
+    margin: 0 0 20px;
     color: #343451;
-    font-size: 18px;
+    font-size: 17px;
+    font-weight: 700;
     line-height: 1.5;
+    overflow-wrap: anywhere;
 }
 
-/* DETAIL */
+/* =====================================
+   DETAIL MAHASISWA
+===================================== */
+
 .verifikasi-dosen-detail {
     display: flex;
     flex-direction: column;
-    gap: 17px;
+    gap: 16px;
     padding: 17px 0;
     border-top: 1px solid #f0edf5;
     border-bottom: 1px solid #f0edf5;
@@ -242,12 +341,17 @@ body {
     color: #41415c;
     font-size: 13px;
     font-weight: 600;
+    line-height: 1.5;
 }
 
-/* CATATAN */
+/* =====================================
+   CATATAN MAHASISWA
+===================================== */
+
 .verifikasi-dosen-catatan {
     margin-top: 17px;
     padding: 14px;
+    border: 1px solid #f0eafd;
     border-radius: 12px;
     background: #faf8ff;
 }
@@ -257,43 +361,93 @@ body {
     color: #696981;
     font-size: 12px;
     line-height: 1.6;
+    overflow-wrap: anywhere;
 }
 
-/* ACTION BUTTON */
+/* =====================================
+   TOMBOL AKSI
+===================================== */
+
 .verifikasi-dosen-actions {
     display: flex;
-    gap: 12px;
-    margin-top: 20px;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 20px;
+}
+
+.verifikasi-dosen-actions form {
+    flex: 1;
+    margin: 0;
 }
 
 .verifikasi-dosen-actions button {
-    flex: 1;
+    width: 100%;
     padding: 11px 15px;
     border: none;
     border-radius: 10px;
     font-family: inherit;
     font-size: 12px;
-    font-weight: 600;
-    cursor: not-allowed;
-    opacity: 0.6;
+    font-weight: 700;
+    cursor: pointer;
+    opacity: 1;
+    transition: 0.3s ease;
 }
+
+/* TOMBOL TOLAK */
 
 .btn-tolak {
     color: #c34c5a;
     background: #ffe8eb;
 }
 
-.btn-setujui {
-    color: white;
-    background: #9476d8;
+.btn-tolak:hover {
+    background: #fbd5db;
+    transform: translateY(-2px);
 }
 
-/* EMPTY STATE */
+/* TOMBOL SETUJUI */
+
+.btn-setujui {
+    color: #ffffff;
+    background: linear-gradient(135deg, #7655df, #9878f4);
+    box-shadow: 0 4px 12px rgba(118, 85, 223, 0.18);
+}
+
+.btn-setujui:hover {
+    background: linear-gradient(135deg, #6544cb, #8562e8);
+    transform: translateY(-2px);
+}
+
+/* TOMBOL BATALKAN */
+
+.btn-batalkan {
+    width: 100%;
+    padding: 11px 15px;
+    border: none;
+    border-radius: 10px;
+    color: #7455bd;
+    background: #eee8ff;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.btn-batalkan:hover {
+    background: #ded3ff;
+    transform: translateY(-2px);
+}
+
+/* =====================================
+   EMPTY STATE
+===================================== */
+
 .verifikasi-dosen-empty {
     grid-column: 1 / -1;
     padding: 65px 20px;
     text-align: center;
-    background: white;
+    background: #ffffff;
     border: 1px dashed #dcd4ee;
     border-radius: 18px;
 }
@@ -313,18 +467,57 @@ body {
     margin: 0;
     color: #9998aa;
     font-size: 13px;
+    line-height: 1.6;
 }
 
-/* RESPONSIVE */
+/* =====================================
+   HILANGKAN NAVBAR ATAS
+===================================== */
+
+body:has(.verifikasi-dosen-main) .navbar,
+body:has(.verifikasi-dosen-main) .topbar,
+body:has(.verifikasi-dosen-main) .top-navbar,
+body:has(.verifikasi-dosen-main) .header-navbar {
+    display: none !important;
+}
+
+/* =====================================
+   ACTIVE SIDEBAR
+===================================== */
+
+.sidebar a[href*="verifikasi-bimbingan"] {
+    background: linear-gradient(135deg, #7655df, #9878f4) !important;
+    color: #ffffff !important;
+    border-radius: 12px !important;
+    box-shadow: 0 5px 15px rgba(118, 85, 223, 0.25);
+}
+
+.sidebar a[href*="verifikasi-bimbingan"] i,
+.sidebar a[href*="verifikasi-bimbingan"] span {
+    color: #ffffff !important;
+}
+
+/* =====================================
+   RESPONSIVE TABLET
+===================================== */
+
 @media screen and (max-width: 900px) {
     .verifikasi-dosen-main {
-        padding: 30px 22px !important;
+        padding: 25px 24px 35px !important;
+    }
+
+    .verifikasi-dosen-header {
+        padding: 25px;
     }
 
     .verifikasi-dosen-list {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     }
 }
+
+/* =====================================
+   RESPONSIVE MOBILE
+===================================== */
 
 @media screen and (max-width: 600px) {
     .sidebar {
@@ -334,53 +527,33 @@ body {
     .verifikasi-dosen-main {
         margin-left: 0 !important;
         width: 100% !important;
-        padding: 25px 16px !important;
+        padding: 20px 16px 30px !important;
+    }
+
+    .verifikasi-dosen-header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 24px 20px;
+        border-radius: 20px;
     }
 
     .verifikasi-dosen-header h1 {
-        font-size: 25px;
+        font-size: 24px;
     }
 
     .verifikasi-dosen-summary {
         width: 100%;
     }
-}
 
+    .verifikasi-dosen-list {
+        grid-template-columns: 1fr;
+    }
 
-/* ALERT BERHASIL */
-.verifikasi-dosen-alert {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 14px 18px;
-    margin-bottom: 20px;
-    border-radius: 12px;
-    background: #e8f6ed;
-    color: #28794b;
-    font-size: 13px;
-    font-weight: 600;
-}
+    .verifikasi-dosen-card {
+        padding: 20px;
+    }
 
-.verifikasi-dosen-alert span {
-    font-size: 17px;
-    font-weight: 700;
-}
-
-/* TOMBOL BATALKAN KEPUTUSAN */
-.btn-batalkan {
-    width: 100%;
-    padding: 11px 15px;
-    border: none;
-    border-radius: 10px;
-    color: #7455bd;
-    background: #eee8ff;
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: .3s ease;
-}
-
-.btn-batalkan:hover {
-    background: #ded3ff;
+    .verifikasi-dosen-actions {
+        flex-direction: column;
+    }
 }

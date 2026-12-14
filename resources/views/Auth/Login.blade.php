@@ -9,7 +9,7 @@
 </head>
 <body>
 
-    <div class="login-container" style="background: linear-gradient(rgba(20, 15, 65, 0.35), rgba(20, 15, 65, 0.45)), url('{{ asset('Images/BGLogin.jpg') }}') center / cover no-repeat;">
+    <div class="login-container" style="background: linear-gradient(135deg, rgba(33, 27, 70, 0.75), rgba(86, 51, 173, 0.72)), url('{{ asset('images/BGLogin.jpg') }}') center / cover no-repeat;">
 
         <!-- LOGO -->
         <div class="brand">
@@ -25,7 +25,6 @@
         <div class="login-box">
 
             <div class="login-heading">
-                <div class="login-icon">✦</div>
                 <h2>Selamat Datang!</h2>
                 <p>Silakan masuk ke akun SIBIM Anda.</p>
             </div>
@@ -85,7 +84,8 @@
         </div>
 
         <div class="page-footer">
-            © 2026 SIBIM. All rights reserved.
+             © 2026 <strong>SIBIM</strong>
+                · Sistem Informasi Bimbingan Skripsi
         </div>
 
     </div>

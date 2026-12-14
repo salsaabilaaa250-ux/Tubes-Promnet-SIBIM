@@ -1,0 +1,510 @@
+/* =====================================
+   VERIFIKASI SKRIPSI DOSEN
+===================================== */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+/* =====================================
+   SIDEBAR
+===================================== */
+
+.sidebar {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 265px !important;
+    height: 100vh !important;
+    min-height: 100vh;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+/* =====================================
+   MAIN CONTENT
+===================================== */
+
+.verifikasi-skripsi-main {
+    position: relative !important;
+    top: 0 !important;
+    margin: 0 0 0 265px !important;
+    width: calc(100% - 265px) !important;
+    min-width: 0 !important;
+    min-height: 100vh;
+    padding: 25px 28px 40px !important;
+    background: #f7f6fc;
+    color: #252842;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    display: block;
+    overflow-x: hidden;
+}
+
+/* =====================================
+   HEADER UNGU
+===================================== */
+
+.verifikasi-skripsi-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    width: 100%;
+    padding: 28px 32px;
+    margin-bottom: 26px;
+    border-radius: 24px;
+    background: linear-gradient(120deg, #352052, #895ed6);
+    box-shadow: 0 12px 30px rgba(91, 60, 150, 0.15);
+}
+
+.verifikasi-skripsi-heading {
+    flex: 1;
+    min-width: 0;
+}
+
+/* LABEL */
+
+.verifikasi-skripsi-label {
+    display: inline-block;
+    padding: 7px 15px;
+    margin-bottom: 12px;
+    background: rgba(255, 255, 255, 0.20);
+    color: #ffffff;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+/* JUDUL */
+
+.verifikasi-skripsi-header h1 {
+    margin: 0 0 8px;
+    color: #ffffff;
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    line-height: 1.25;
+}
+
+.verifikasi-skripsi-header p {
+    margin: 0;
+    color: #e9ddff;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* =====================================
+   SUMMARY TOTAL PENGAJUAN
+===================================== */
+
+.verifikasi-skripsi-summary {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 265px;
+    flex-shrink: 0;
+    padding: 20px;
+    margin: 0;
+    background: #ffffff;
+    border: 1px solid rgba(220, 220, 240, 0.55);
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(30, 20, 60, 0.10);
+    transition: 0.3s ease;
+}
+
+.verifikasi-skripsi-summary:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(116, 84, 220, 0.15);
+}
+
+.verifikasi-summary-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #eee8ff, #e3d9ff);
+    font-size: 23px;
+}
+
+.verifikasi-skripsi-summary span {
+    display: block;
+    color: #85809b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.verifikasi-skripsi-summary h2 {
+    margin: 5px 0 0;
+    color: #7455bd;
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+/* =====================================
+   ALERT BERHASIL
+===================================== */
+
+.verifikasi-skripsi-alert {
+    padding: 13px 18px;
+    margin-bottom: 20px;
+    border: 1px solid #d3eee1;
+    border-radius: 12px;
+    background: #e6f6ee;
+    color: #268a5c;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* =====================================
+   CARD UTAMA
+===================================== */
+
+.verifikasi-skripsi-card {
+    width: 100%;
+    padding: 22px 24px;
+    background: #ffffff;
+    border: 1px solid rgba(220, 220, 240, 0.55);
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(40, 40, 80, 0.04);
+}
+
+.verifikasi-skripsi-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.verifikasi-skripsi-card-header h2 {
+    margin: 0 0 5px;
+    font-size: 18px;
+    font-weight: 800;
+    color: #20204b;
+}
+
+.verifikasi-skripsi-card-header p {
+    margin: 0;
+    color: #9291a5;
+    font-size: 12px;
+}
+
+.verifikasi-skripsi-card-header > span {
+    padding: 7px 13px;
+    border-radius: 20px;
+    background: #eee8ff;
+    color: #7454dc;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* =====================================
+   TABEL
+===================================== */
+
+.verifikasi-skripsi-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 10px;
+}
+
+.verifikasi-skripsi-table {
+    width: 100%;
+    min-width: 920px;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.verifikasi-skripsi-table th {
+    padding: 13px 10px;
+    background: #f5f2fc;
+    color: #77738e;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: left;
+    border: none;
+    white-space: nowrap;
+}
+
+.verifikasi-skripsi-table th:first-child {
+    border-top-left-radius: 8px;
+    border-bottom-left-radius: 8px;
+}
+
+.verifikasi-skripsi-table th:last-child {
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+.verifikasi-skripsi-table td {
+    padding: 15px 10px;
+    border-bottom: 1px solid #f1eff6;
+    color: #555870;
+    font-size: 13px;
+    line-height: 1.55;
+    vertical-align: middle;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+}
+
+/* LEBAR KOLOM */
+
+.verifikasi-skripsi-table th:nth-child(1),
+.verifikasi-skripsi-table td:nth-child(1) {
+    width: 4%;
+}
+
+.verifikasi-skripsi-table th:nth-child(2),
+.verifikasi-skripsi-table td:nth-child(2) {
+    width: 13%;
+}
+
+.verifikasi-skripsi-table th:nth-child(3),
+.verifikasi-skripsi-table td:nth-child(3) {
+    width: 18%;
+}
+
+.verifikasi-skripsi-table th:nth-child(4),
+.verifikasi-skripsi-table td:nth-child(4) {
+    width: 11%;
+}
+
+.verifikasi-skripsi-table th:nth-child(5),
+.verifikasi-skripsi-table td:nth-child(5) {
+    width: 24%;
+}
+
+.verifikasi-skripsi-table th:nth-child(6),
+.verifikasi-skripsi-table td:nth-child(6) {
+    width: 11%;
+}
+
+.verifikasi-skripsi-table th:nth-child(7),
+.verifikasi-skripsi-table td:nth-child(7) {
+    width: 9%;
+}
+
+.verifikasi-skripsi-table th:nth-child(8),
+.verifikasi-skripsi-table td:nth-child(8) {
+    width: 10%;
+}
+
+.verifikasi-skripsi-table tbody tr:hover td {
+    background: #faf9fd;
+}
+
+.verifikasi-skripsi-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.verifikasi-skripsi-table strong {
+    display: block;
+    color: #262943;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.verifikasi-skripsi-table small {
+    display: block;
+    margin-top: 3px;
+    color: #8c8fa5;
+    font-size: 12px;
+    line-height: 1.35;
+}
+
+/* =====================================
+   STATUS
+===================================== */
+
+.skripsi-status {
+    display: inline-block;
+    padding: 7px 11px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.skripsi-menunggu {
+    background: #fdf3dc;
+    color: #c28b22;
+}
+
+.skripsi-disetujui {
+    background: #e6f6ee;
+    color: #268a5c;
+}
+
+.skripsi-ditolak {
+    background: #fbe7ea;
+    color: #c94a58;
+}
+
+/* =====================================
+   TOMBOL PROPOSAL
+===================================== */
+
+.btn-proposal {
+    display: inline-block;
+    padding: 8px 11px;
+    border-radius: 10px;
+    background: #ece8fc;
+    color: #6549b8;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition: 0.2s ease;
+}
+
+.btn-proposal:hover {
+    background: #dfd8fa;
+}
+
+/* =====================================
+   TOMBOL AKSI
+===================================== */
+
+.verifikasi-skripsi-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.verifikasi-skripsi-actions form {
+    margin: 0;
+}
+
+.verifikasi-skripsi-actions button {
+    padding: 8px 11px;
+    border: none;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.btn-skripsi-setujui {
+    background: #e6f6ee;
+    color: #268a5c;
+}
+
+.btn-skripsi-setujui:hover {
+    background: #d3eee1;
+}
+
+.btn-skripsi-tolak {
+    background: #fbe7ea;
+    color: #c94a58;
+}
+
+.btn-skripsi-tolak:hover {
+    background: #f6d3d9;
+}
+
+/* =====================================
+   EMPTY STATE
+===================================== */
+
+.verifikasi-skripsi-empty {
+    padding: 48px 20px !important;
+    text-align: center !important;
+    color: #8c8fa5 !important;
+    font-size: 13px;
+}
+
+/* =====================================
+   HAPUS NAVBAR ATAS
+===================================== */
+
+body:has(.verifikasi-skripsi-main) .navbar,
+body:has(.verifikasi-skripsi-main) .topbar,
+body:has(.verifikasi-skripsi-main) .top-navbar,
+body:has(.verifikasi-skripsi-main) .header-navbar {
+    display: none !important;
+}
+
+/* =====================================
+   HIGHLIGHT MENU SIDEBAR
+===================================== */
+
+.sidebar a[href*="verifikasi-skripsi"] {
+    background: linear-gradient(135deg, #7655df, #9878f4) !important;
+    color: #ffffff !important;
+    border-radius: 12px !important;
+    box-shadow: 0 5px 15px rgba(118, 85, 223, 0.25);
+}
+
+.sidebar a[href*="verifikasi-skripsi"] i,
+.sidebar a[href*="verifikasi-skripsi"] span {
+    color: #ffffff !important;
+}
+
+/* =====================================
+   RESPONSIVE TABLET
+===================================== */
+
+@media screen and (max-width: 900px) {
+    .verifikasi-skripsi-main {
+        padding: 25px 20px 35px !important;
+    }
+
+    .verifikasi-skripsi-header {
+        padding: 24px;
+    }
+}
+
+/* =====================================
+   RESPONSIVE MOBILE
+===================================== */
+
+@media screen and (max-width: 600px) {
+    .sidebar {
+        width: 0 !important;
+    }
+
+    .verifikasi-skripsi-main {
+        margin-left: 0 !important;
+        width: 100% !important;
+        padding: 22px 16px 30px !important;
+    }
+
+    .verifikasi-skripsi-header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 22px 20px;
+        border-radius: 20px;
+    }
+
+    .verifikasi-skripsi-header h1 {
+        font-size: 24px;
+    }
+
+    .verifikasi-skripsi-summary {
+        width: 100%;
+    }
+
+    .verifikasi-skripsi-card {
+        padding: 18px 16px;
+        border-radius: 16px;
+    }
+
+    .verifikasi-skripsi-card-header {
+        align-items: flex-start;
+    }
+}

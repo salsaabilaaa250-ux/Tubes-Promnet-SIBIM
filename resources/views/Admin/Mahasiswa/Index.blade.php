@@ -1,5 +1,7 @@
 
 <!DOCTYPE html>
+<html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -27,17 +29,26 @@
 
             <main class="admin-main">
 
-                {{-- JUDUL HALAMAN --}}
-                <div class="page-heading">
-                    <div>
-                        <span class="eyebrow">MANAJEMEN DATA</span>
+                {{-- HEADER UNGU DATA MAHASISWA --}}
+                <div class="mahasiswa-heading-card">
+
+                    <div class="mahasiswa-heading-content">
+                        <span class="mahasiswa-heading-label">
+                            MANAJEMEN DATA
+                        </span>
+
                         <h1>Data Mahasiswa</h1>
-                        <p>Kelola seluruh data mahasiswa yang terdaftar di SIBIM.</p>
+
+                        <p>
+                            Kelola seluruh data mahasiswa yang terdaftar di SIBIM.
+                        </p>
                     </div>
 
-                    <a href="{{ route('admin.mahasiswa.create') }}" class="btn-primary">
-                        + Tambah Mahasiswa
+                    <a href="{{ route('admin.mahasiswa.create') }}"
+                       class="mahasiswa-add-button">
+                        <span>+</span> Tambah Mahasiswa
                     </a>
+
                 </div>
 
                 {{-- NOTIFIKASI --}}

@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 
@@ -19,14 +20,40 @@
 
     <main class="verifikasi-dosen-main">
 
-        <div class="verifikasi-dosen-header">
-            <div>
-                <span class="verifikasi-dosen-label">ACADEMIC COMPANION</span>
-                <h1>Verifikasi Bimbingan</h1>
-                <p>Periksa dan berikan keputusan terhadap pengajuan bimbingan mahasiswa.</p>
-            </div>
-        </div>
+        <!-- HEADER UNGU -->
+        <section class="verifikasi-dosen-header">
 
+            <div class="verifikasi-dosen-heading">
+
+                <span class="verifikasi-dosen-label">
+                    ACADEMIC COMPANION
+                </span>
+
+                <h1>Verifikasi Bimbingan</h1>
+
+                <p>
+                    Periksa dan berikan keputusan terhadap pengajuan bimbingan mahasiswa.
+                </p>
+
+            </div>
+
+            <!-- TOTAL PENGAJUAN MENUNGGU -->
+            <div class="verifikasi-dosen-summary">
+
+                <div class="summary-icon">📋</div>
+
+                <div>
+                    <span>Pengajuan Menunggu</span>
+                    <h2>
+                        {{ $pengajuan->where('status_pengajuan', 'Menunggu')->count() }}
+                    </h2>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- NOTIFIKASI -->
         @if(session('success'))
             <div class="verifikasi-dosen-alert">
                 <span>✓</span>
@@ -34,21 +61,18 @@
             </div>
         @endif
 
-        <div class="verifikasi-dosen-summary">
-            <div class="summary-icon">📋</div>
-            <div>
-                <span>Pengajuan Menunggu</span>
-                <h2>{{ $pengajuan->where('status_pengajuan', 'Menunggu')->count() }}</h2>
-            </div>
-        </div>
-
+        <!-- DAFTAR PENGAJUAN -->
         <div class="verifikasi-dosen-content">
 
             <div class="verifikasi-dosen-content-header">
+
                 <div>
                     <h2>Daftar Pengajuan Mahasiswa</h2>
-                    <p>Periksa pengajuan dan tentukan keputusan bimbingan.</p>
+                    <p>
+                        Periksa pengajuan dan tentukan keputusan bimbingan.
+                    </p>
                 </div>
+
             </div>
 
             <div class="verifikasi-dosen-list">
@@ -57,7 +81,9 @@
 
                     <div class="verifikasi-dosen-card">
 
+                        <!-- BAGIAN ATAS CARD -->
                         <div class="verifikasi-dosen-card-top">
+
                             <div class="verifikasi-dosen-icon">📚</div>
 
                             <span class="verifikasi-dosen-status
@@ -66,16 +92,22 @@
                                 @elseif($item->status_pengajuan == 'Ditolak') status-ditolak
                                 @else status-selesai
                                 @endif">
+
                                 {{ $item->status_pengajuan }}
+
                             </span>
+
                         </div>
 
+                        <!-- TOPIK BIMBINGAN -->
                         <h3>{{ $item->topik_bimbingan }}</h3>
 
+                        <!-- DETAIL MAHASISWA -->
                         <div class="verifikasi-dosen-detail">
 
                             <div>
                                 <span>👨‍🎓</span>
+
                                 <div>
                                     <small>Nama Mahasiswa</small>
                                     <p>{{ $item->nama_mahasiswa }}</p>
@@ -84,6 +116,7 @@
 
                             <div>
                                 <span>🪪</span>
+
                                 <div>
                                     <small>NIM</small>
                                     <p>{{ $item->nim }}</p>
@@ -92,6 +125,7 @@
 
                             <div>
                                 <span>📅</span>
+
                                 <div>
                                     <small>Tanggal Bimbingan</small>
                                     <p>
@@ -102,18 +136,22 @@
 
                         </div>
 
+                        <!-- CATATAN MAHASISWA -->
                         @if($item->catatan_mahasiswa)
+
                             <div class="verifikasi-dosen-catatan">
                                 <small>Catatan Mahasiswa</small>
                                 <p>{{ $item->catatan_mahasiswa }}</p>
                             </div>
+
                         @endif
 
-                        {{-- Tombol untuk pengajuan yang masih menunggu --}}
+                        <!-- AKSI PENGAJUAN -->
                         @if($item->status_pengajuan == 'Menunggu')
 
                             <div class="verifikasi-dosen-actions">
 
+                                <!-- TOLAK -->
                                 <form
                                     action="{{ route('dosen.verifikasi-bimbingan.update', $item->id_pengajuan) }}"
                                     method="POST"
@@ -122,13 +160,18 @@
                                     @csrf
                                     @method('PATCH')
 
-                                    <input type="hidden" name="status_pengajuan" value="Ditolak">
+                                    <input
+                                        type="hidden"
+                                        name="status_pengajuan"
+                                        value="Ditolak">
 
                                     <button type="submit" class="btn-tolak">
                                         Tolak
                                     </button>
+
                                 </form>
 
+                                <!-- SETUJUI -->
                                 <form
                                     action="{{ route('dosen.verifikasi-bimbingan.update', $item->id_pengajuan) }}"
                                     method="POST"
@@ -137,18 +180,22 @@
                                     @csrf
                                     @method('PATCH')
 
-                                    <input type="hidden" name="status_pengajuan" value="Disetujui">
+                                    <input
+                                        type="hidden"
+                                        name="status_pengajuan"
+                                        value="Disetujui">
 
                                     <button type="submit" class="btn-setujui">
                                         Setujui
                                     </button>
+
                                 </form>
 
                             </div>
 
-                        {{-- Tombol untuk keputusan yang sudah diberikan --}}
                         @elseif(in_array($item->status_pengajuan, ['Disetujui', 'Ditolak']))
 
+                            <!-- BATALKAN KEPUTUSAN -->
                             <div class="verifikasi-dosen-actions">
 
                                 <form
@@ -162,6 +209,7 @@
                                     <button type="submit" class="btn-batalkan">
                                         Batalkan Keputusan
                                     </button>
+
                                 </form>
 
                             </div>
@@ -172,15 +220,23 @@
 
                 @empty
 
+                    <!-- EMPTY STATE -->
                     <div class="verifikasi-dosen-empty">
+
                         <div>📭</div>
+
                         <h3>Belum Ada Pengajuan</h3>
-                        <p>Belum ada pengajuan bimbingan yang perlu diverifikasi.</p>
+
+                        <p>
+                            Belum ada pengajuan bimbingan yang perlu diverifikasi.
+                        </p>
+
                     </div>
 
                 @endforelse
 
             </div>
+
         </div>
 
     </main>

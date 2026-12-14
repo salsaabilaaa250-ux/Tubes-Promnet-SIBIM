@@ -1,61 +1,148 @@
 
-/* =====================================
-   REKAPITULASI BIMBINGAN DOSEN
-===================================== */
+/* =========================================
+   REKAPITULASI BIMBINGAN DOSEN - SIBIM
+========================================= */
 
+/* DASAR */
+.rekap-main,
+.rekap-main * {
+    box-sizing: border-box;
+}
+
+body:has(.rekap-main) {
+    margin: 0;
+    background: #f7f6fc;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+}
+
+/* SIDEBAR */
+body:has(.rekap-main) .sidebar {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    width: 265px !important;
+    height: 100vh;
+    z-index: 1000;
+}
+
+/* SEMBUNYIKAN NAVBAR ATAS */
+body:has(.rekap-main) .navbar,
+body:has(.rekap-main) .topbar,
+body:has(.rekap-main) .top-navbar,
+body:has(.rekap-main) .header-navbar {
+    display: none !important;
+}
+
+/* AREA UTAMA */
 .rekap-main {
+    position: relative;
+    width: calc(100% - 265px);
     min-width: 0;
-    padding-bottom: 40px;
+    min-height: 100vh;
+    margin-left: 265px;
+    padding: 30px 36px 45px;
     color: #292c4b;
 }
 
-/* HEADING */
+/* =========================================
+   HEADER
+========================================= */
 
 .rekap-heading {
+    position: relative;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 20px;
+    gap: 25px;
+    min-height: 205px;
     margin-bottom: 28px;
+    padding: 35px 38px;
+    overflow: hidden;
+    border-radius: 23px;
+    background: linear-gradient(120deg, #352052, #895ed6);
+    box-shadow: 0 12px 30px rgba(75, 48, 120, 0.15);
+}
+
+.rekap-heading::before {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    top: -135px;
+    right: 150px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.rekap-heading::after {
+    content: "";
+    position: absolute;
+    width: 210px;
+    height: 210px;
+    right: -65px;
+    bottom: -125px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.rekap-heading-text {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
 }
 
 .rekap-label {
-    display: inline-block;
-    color: #9471dc;
-    font-size: 11px;
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 14px;
+    padding: 7px 13px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #eee5ff;
+    font-size: 10px;
     font-weight: 700;
     letter-spacing: 2px;
-    margin-bottom: 9px;
 }
 
 .rekap-heading h1 {
-    margin: 0 0 8px;
-    font-size: 27px;
+    margin: 0 0 10px;
+    color: #ffffff;
+    font-size: 29px;
     font-weight: 700;
-    color: #292c4b;
+    line-height: 1.35;
 }
 
 .rekap-heading p {
+    max-width: 500px;
     margin: 0;
-    color: #85859a;
+    color: rgba(255, 255, 255, 0.78);
     font-size: 13px;
+    line-height: 1.7;
 }
 
+/* TANGGAL */
 .rekap-date {
+    position: relative;
+    z-index: 1;
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 12px 17px;
-    background: white;
-    border: 1px solid #eeeaf7;
-    border-radius: 12px;
-    color: #68647c;
+    gap: 11px;
+    flex-shrink: 0;
+    padding: 15px 19px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.13);
+    color: #ffffff;
     font-size: 12px;
     font-weight: 600;
     white-space: nowrap;
+    backdrop-filter: blur(8px);
 }
 
-/* STATISTIK */
+/* =========================================
+   STATISTIK
+========================================= */
 
 .rekap-statistik {
     display: grid;
@@ -70,9 +157,9 @@
     gap: 13px;
     min-width: 0;
     padding: 20px 16px;
-    background: white;
     border: 1px solid #efedf5;
     border-radius: 17px;
+    background: #ffffff;
     box-shadow: 0 5px 18px rgba(55, 42, 91, 0.04);
     transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
@@ -132,13 +219,16 @@
     font-size: 10px;
 }
 
-/* KONTEN TABEL */
+/* =========================================
+   KONTEN TABEL
+========================================= */
 
 .rekap-content {
+    min-width: 0;
     padding: 25px;
-    background: white;
     border: 1px solid #efedf5;
     border-radius: 18px;
+    background: #ffffff;
     box-shadow: 0 5px 20px rgba(55, 42, 91, 0.04);
 }
 
@@ -154,6 +244,7 @@
     margin: 0 0 7px;
     color: #292c4b;
     font-size: 18px;
+    font-weight: 700;
 }
 
 .rekap-content-heading p {
@@ -164,25 +255,30 @@
 
 .rekap-total-badge {
     padding: 9px 14px;
+    border-radius: 20px;
     background: #f1edff;
     color: #8062c7;
-    border-radius: 20px;
     font-size: 11px;
     font-weight: 700;
     white-space: nowrap;
 }
 
-/* TABLE */
+/* =========================================
+   TABEL
+========================================= */
 
 .rekap-table-wrapper {
     width: 100%;
     overflow-x: auto;
+    border: 1px solid #f0eef5;
+    border-radius: 12px;
 }
 
 .rekap-table {
     width: 100%;
     min-width: 1050px;
-    border-collapse: collapse;
+    border-collapse: separate;
+    border-spacing: 0;
     text-align: left;
 }
 
@@ -191,7 +287,8 @@
 }
 
 .rekap-table th {
-    padding: 15px 13px;
+    padding: 16px 13px;
+    border-bottom: 1px solid #eeebf5;
     color: #77758c;
     font-size: 11px;
     font-weight: 700;
@@ -218,7 +315,24 @@
     border-bottom: none;
 }
 
-/* NAMA MAHASISWA */
+/* SCROLLBAR TABEL */
+.rekap-table-wrapper::-webkit-scrollbar {
+    height: 7px;
+}
+
+.rekap-table-wrapper::-webkit-scrollbar-track {
+    background: #f5f3fa;
+    border-radius: 10px;
+}
+
+.rekap-table-wrapper::-webkit-scrollbar-thumb {
+    background: #c7b6ed;
+    border-radius: 10px;
+}
+
+/* =========================================
+   NAMA MAHASISWA
+========================================= */
 
 .rekap-name {
     display: flex;
@@ -229,6 +343,7 @@
 .rekap-name strong {
     color: #38364f;
     font-size: 11px;
+    font-weight: 600;
 }
 
 .rekap-avatar {
@@ -245,7 +360,9 @@
     font-weight: 700;
 }
 
-/* STATUS */
+/* =========================================
+   STATUS
+========================================= */
 
 .rekap-count {
     display: inline-flex;
@@ -288,7 +405,9 @@
     font-style: italic;
 }
 
-/* EMPTY STATE */
+/* =========================================
+   EMPTY STATE
+========================================= */
 
 .rekap-empty {
     padding: 55px 20px;
@@ -310,24 +429,68 @@
     margin: 0;
     color: #9694a5;
     font-size: 12px;
+    line-height: 1.7;
 }
 
-/* RESPONSIVE */
+/* =========================================
+   FOOTER
+========================================= */
 
-@media (max-width: 1250px) {
+body:has(.rekap-main) footer {
+    margin-left: 265px;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1400px) {
     .rekap-statistik {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
 
-@media (max-width: 850px) {
+@media (max-width: 1100px) {
+    .rekap-main {
+        padding: 25px 24px 40px;
+    }
+
     .rekap-heading {
-        align-items: flex-start;
-        flex-direction: column;
+        padding: 30px;
+    }
+
+    .rekap-heading h1 {
+        font-size: 25px;
     }
 
     .rekap-statistik {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 850px) {
+    .rekap-main {
+        width: 100%;
+        margin-left: 0;
+        padding: 22px 18px 35px;
+    }
+
+    body:has(.rekap-main) .sidebar {
+        display: none;
+    }
+
+    body:has(.rekap-main) footer {
+        margin-left: 0;
+    }
+
+    .rekap-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .rekap-date {
+        align-self: flex-start;
     }
 
     .rekap-content {
@@ -336,16 +499,44 @@
 }
 
 @media (max-width: 520px) {
-    .rekap-statistik {
-        grid-template-columns: 1fr;
+    .rekap-main {
+        padding: 16px 13px 30px;
+    }
+
+    .rekap-heading {
+        min-height: auto;
+        padding: 25px 22px;
+        border-radius: 17px;
     }
 
     .rekap-heading h1 {
         font-size: 22px;
     }
 
+    .rekap-heading p {
+        font-size: 12px;
+    }
+
+    .rekap-statistik {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .rekap-card {
+        padding: 17px;
+    }
+
+    .rekap-content {
+        padding: 16px;
+        border-radius: 15px;
+    }
+
     .rekap-content-heading {
         align-items: flex-start;
         flex-direction: column;
+    }
+
+    .rekap-content-heading h2 {
+        font-size: 16px;
     }
 }

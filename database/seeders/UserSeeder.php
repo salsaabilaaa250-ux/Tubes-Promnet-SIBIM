@@ -29,7 +29,7 @@ class UserSeeder extends Seeder
             ],
             [
                 'name' => 'Mahasiswa Bimbingan',
-                'email' => 'mahasiswaBimbinganPilkom@Student.Upi.Edu',
+                'email' => 'Salsabila@Student.Upi.Edu',
                 'password' => Hash::make('mahasiswaDibimbing'),
                 'role' => 'mahasiswa',
                 'created_at' => now(),

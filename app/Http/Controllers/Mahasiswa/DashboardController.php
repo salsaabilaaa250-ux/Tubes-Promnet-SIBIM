@@ -14,49 +14,50 @@ class DashboardController extends Controller
             ->where('id_user', Auth::id())
             ->first();
 
+        // Pastikan akun login terhubung dengan data mahasiswa
+        abort_if(!$mahasiswa, 403, 'Data mahasiswa tidak ditemukan.');
+
         $namaMahasiswa = Auth::user()->name;
 
-        $totalBimbingan = 0;
-        $menungguVerifikasi = 0;
-        $bimbinganDisetujui = 0;
-        $progress = 0;
-        $bimbinganTerbaru = collect();
+        // Mengambil seluruh catatan bimbingan milik mahasiswa
+        $catatan = DB::table('catatan_bimbingan')
+            ->join(
+                'pengajuan_bimbingan',
+                'catatan_bimbingan.id_pengajuan',
+                '=',
+                'pengajuan_bimbingan.id_pengajuan'
+            )
+            ->where(
+                'pengajuan_bimbingan.id_mahasiswa',
+                $mahasiswa->id_mahasiswa
+            );
 
-        if ($mahasiswa) {
+        // TOTAL BIMBINGAN
+        $totalBimbingan = (clone $catatan)->count();
 
-            // TOTAL CATATAN BIMBINGAN
-            $totalBimbingan = DB::table('catatan_bimbingan')
-                ->join('pengajuan_bimbingan', 'catatan_bimbingan.id_pengajuan', '=', 'pengajuan_bimbingan.id_pengajuan')
-                ->where('pengajuan_bimbingan.id_mahasiswa', $mahasiswa->id_mahasiswa)
-                ->count();
+        // MENUNGGU VERIFIKASI DOSEN
+        $menungguVerifikasi = (clone $catatan)
+            ->where('catatan_bimbingan.status_verifikasi', 'Menunggu')
+            ->whereNotNull('catatan_bimbingan.hasil_revisi')
+            ->where('catatan_bimbingan.hasil_revisi', '<>', '')
+            ->count();
 
-            // MENUNGGU VERIFIKASI DOSEN
-            $menungguVerifikasi = DB::table('catatan_bimbingan')
-                ->join('pengajuan_bimbingan', 'catatan_bimbingan.id_pengajuan', '=', 'pengajuan_bimbingan.id_pengajuan')
-                ->where('pengajuan_bimbingan.id_mahasiswa', $mahasiswa->id_mahasiswa)
-                ->where('catatan_bimbingan.status_verifikasi', 'Menunggu')
-                ->count();
+        // BIMBINGAN DISETUJUI
+        $bimbinganDisetujui = (clone $catatan)
+            ->where('catatan_bimbingan.status_verifikasi', 'Disetujui')
+            ->count();
 
-            // BIMBINGAN DISETUJUI
-            $bimbinganDisetujui = DB::table('catatan_bimbingan')
-                ->join('pengajuan_bimbingan', 'catatan_bimbingan.id_pengajuan', '=', 'pengajuan_bimbingan.id_pengajuan')
-                ->where('pengajuan_bimbingan.id_mahasiswa', $mahasiswa->id_mahasiswa)
-                ->where('catatan_bimbingan.status_verifikasi', 'Disetujui')
-                ->count();
+        // PROGRESS BIMBINGAN
+        $progress = $totalBimbingan > 0
+            ? round(($bimbinganDisetujui / $totalBimbingan) * 100, 2)
+            : 0;
 
-            // PROGRESS BIMBINGAN
-            $progress = $totalBimbingan > 0
-                ? round(($bimbinganDisetujui / $totalBimbingan) * 100, 2)
-                : 0;
-
-            // RIWAYAT BIMBINGAN TERBARU
-            $bimbinganTerbaru = DB::table('catatan_bimbingan')
-                ->join('pengajuan_bimbingan', 'catatan_bimbingan.id_pengajuan', '=', 'pengajuan_bimbingan.id_pengajuan')
-                ->where('pengajuan_bimbingan.id_mahasiswa', $mahasiswa->id_mahasiswa)
-                ->orderByDesc('catatan_bimbingan.tanggal_bimbingan')
-                ->limit(5)
-                ->get();
-        }
+        // RIWAYAT BIMBINGAN TERBARU
+        $bimbinganTerbaru = (clone $catatan)
+            ->orderByDesc('catatan_bimbingan.tanggal_bimbingan')
+            ->limit(5)
+            ->select('catatan_bimbingan.*')
+            ->get();
 
         return view('mahasiswa.dashboard', compact(
             'namaMahasiswa',

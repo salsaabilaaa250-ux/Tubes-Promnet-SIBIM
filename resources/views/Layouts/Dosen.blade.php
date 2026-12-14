@@ -12,6 +12,8 @@
         'resources/css/Dosen.css',
         'resources/js/Dosen.js'
     ])
+
+    @stack('styles')
 </head>
 <body>
 
@@ -31,5 +33,10 @@
 
     </div>
 
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            if (window.lucide) lucide.createIcons();
+        });
+    </script>
 </body>
 </html>

@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 
@@ -19,23 +20,32 @@
 
     <main class="pengajuan-dosen-main">
 
-        <!-- HEADER -->
-        <div class="pengajuan-dosen-header">
-            <div>
-                <span class="pengajuan-dosen-label">ACADEMIC COMPANION</span>
-                <h1>Pengajuan Bimbingan</h1>
-                <p>Lihat daftar pengajuan bimbingan dari mahasiswa yang kamu bimbing.</p>
-            </div>
-        </div>
+        <!-- HEADER UNGU -->
+        <section class="pengajuan-dosen-header">
 
-        <!-- JUMLAH PENGAJUAN -->
-        <div class="pengajuan-dosen-summary">
-            <div class="summary-icon">📝</div>
-            <div>
-                <span>Total Pengajuan Masuk</span>
-                <h2>{{ $pengajuan->count() }}</h2>
+            <div class="pengajuan-dosen-heading">
+                <span class="pengajuan-dosen-label">ACADEMIC COMPANION</span>
+
+                <h1>Pengajuan Bimbingan</h1>
+
+                <p>
+                    Lihat daftar pengajuan bimbingan dari mahasiswa yang kamu bimbing.
+                </p>
             </div>
-        </div>
+
+            <!-- TOTAL PENGAJUAN -->
+            <div class="pengajuan-dosen-summary">
+
+                <div class="summary-icon">📝</div>
+
+                <div>
+                    <span>Total Pengajuan Masuk</span>
+                    <h2>{{ $pengajuan->count() }}</h2>
+                </div>
+
+            </div>
+
+        </section>
 
         <!-- DAFTAR PENGAJUAN -->
         <div class="pengajuan-dosen-content">
@@ -54,6 +64,7 @@
                     <div class="pengajuan-dosen-card">
 
                         <div class="pengajuan-dosen-card-top">
+
                             <div class="pengajuan-dosen-icon">📚</div>
 
                             <span class="pengajuan-dosen-status
@@ -64,6 +75,7 @@
                                 @endif">
                                 {{ $item->status_pengajuan }}
                             </span>
+
                         </div>
 
                         <h3>{{ $item->topik_bimbingan }}</h3>
@@ -82,7 +94,9 @@
                                 <span>📅</span>
                                 <div>
                                     <small>Tanggal Bimbingan</small>
-                                    <p>{{ \Carbon\Carbon::parse($item->tanggal_bimbingan)->format('d-m-Y') }}</p>
+                                    <p>
+                                        {{ \Carbon\Carbon::parse($item->tanggal_bimbingan)->format('d-m-Y') }}
+                                    </p>
                                 </div>
                             </div>
 
@@ -107,7 +121,9 @@
                     <div class="pengajuan-dosen-empty">
                         <div>📭</div>
                         <h3>Belum Ada Pengajuan</h3>
-                        <p>Belum ada mahasiswa yang mengajukan bimbingan kepada kamu.</p>
+                        <p>
+                            Belum ada mahasiswa yang mengajukan bimbingan kepada kamu.
+                        </p>
                     </div>
 
                 @endforelse

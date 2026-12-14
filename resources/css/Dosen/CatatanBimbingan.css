@@ -1,4 +1,8 @@
 
+/* =========================================
+   CATATAN BIMBINGAN DOSEN - SIBIM
+========================================= */
+
 * {
     box-sizing: border-box;
 }
@@ -10,56 +14,145 @@ body {
     color: #292c4b;
 }
 
+/* =========================================
+   SIDEBAR
+========================================= */
+
 .sidebar {
     position: fixed !important;
     top: 0 !important;
     left: 0 !important;
-    width: 296px !important;
+    width: 265px !important;
     height: 100vh !important;
     min-height: 100vh;
     overflow-y: auto;
     z-index: 1000;
 }
 
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
 .catatan-dosen-main {
     position: relative !important;
     top: 0 !important;
-    margin-top: 0 !important;
-    margin-left: 296px !important;
-    width: calc(100% - 296px) !important;
+    margin: 0 0 0 265px !important;
+    width: calc(100% - 265px) !important;
     min-height: 100vh;
-    padding: 35px 40px 45px !important;
+    padding: 30px 36px 45px !important;
     background: #f7f6fc;
     transform: none !important;
     display: block;
 }
 
+/* HILANGKAN NAVBAR ATAS */
+
+body:has(.catatan-dosen-main) .navbar,
+body:has(.catatan-dosen-main) .topbar,
+body:has(.catatan-dosen-main) .top-navbar,
+body:has(.catatan-dosen-main) .header-navbar {
+    display: none !important;
+}
+
+/* =========================================
+   HEADER UNGU
+========================================= */
+
 .catatan-dosen-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    padding: 30px 36px;
     margin-bottom: 25px;
+    border-radius: 22px;
+    background: linear-gradient(120deg, #352052, #895ed6);
+    box-shadow: 0 10px 25px rgba(70, 43, 112, 0.13);
+}
+
+.catatan-dosen-heading {
+    flex: 1;
+    min-width: 0;
 }
 
 .catatan-dosen-label {
-    color: #9476d8;
-    font-size: 11px;
+    display: inline-block;
+    padding: 7px 13px;
+    margin-bottom: 13px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #eee5ff;
+    font-size: 10px;
     font-weight: 700;
     letter-spacing: 2px;
 }
 
-.catatan-dosen-header h1 {
-    margin: 9px 0;
-    font-size: 28px;
-    color: #292c4b;
+.catatan-dosen-heading h1 {
+    margin: 0 0 9px;
+    color: #ffffff;
+    font-size: 27px;
+    font-weight: 700;
 }
 
-.catatan-dosen-header p {
+.catatan-dosen-heading p {
     margin: 0;
-    color: #85859b;
-    font-size: 13px;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 12px;
+    line-height: 1.7;
 }
+
+/* =========================================
+   SUMMARY CARD
+========================================= */
+
+.catatan-dosen-summary {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-shrink: 0;
+    min-width: 245px;
+    padding: 20px 23px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 8px 20px rgba(35, 20, 65, 0.12);
+}
+
+.summary-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 13px;
+    background: #f0ebff;
+    font-size: 22px;
+}
+
+.catatan-dosen-summary span {
+    display: block;
+    color: #85859b;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.catatan-dosen-summary h2 {
+    margin: 5px 0 0;
+    color: #352052;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+/* =========================================
+   ALERT
+========================================= */
 
 .catatan-dosen-alert {
     padding: 14px 18px;
     margin-bottom: 20px;
+    border: 1px solid #ccebd7;
     border-radius: 12px;
     background: #e8f6ed;
     color: #28794b;
@@ -68,100 +161,99 @@ body {
 }
 
 .catatan-dosen-alert.error {
+    border-color: #ffd0d6;
     background: #ffe8eb;
     color: #c34c5a;
 }
 
-.catatan-dosen-summary {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 22px;
-    margin-bottom: 25px;
-    background: white;
-    border-radius: 16px;
-    box-shadow: 0 5px 20px rgba(50, 40, 90, .04);
-}
-
-.summary-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 50px;
-    height: 50px;
-    border-radius: 13px;
-    background: #eee8ff;
-    font-size: 23px;
-}
-
-.catatan-dosen-summary span {
-    color: #85859b;
-    font-size: 12px;
-}
-
-.catatan-dosen-summary h2 {
-    margin: 4px 0 0;
-    font-size: 25px;
-}
+/* =========================================
+   CONTENT CONTAINER
+========================================= */
 
 .catatan-dosen-content {
-    padding: 25px;
-    background: white;
-    border-radius: 18px;
-    box-shadow: 0 5px 20px rgba(50, 40, 90, .04);
+    padding: 27px;
+    border: 1px solid #eeebf5;
+    border-radius: 20px;
+    background: #ffffff;
+    box-shadow: 0 5px 20px rgba(50, 40, 90, 0.04);
 }
 
 .catatan-dosen-content-header {
-    margin-bottom: 22px;
+    margin-bottom: 23px;
 }
 
 .catatan-dosen-content-header h2 {
-    margin: 0 0 6px;
-    font-size: 17px;
+    margin: 0 0 7px;
+    color: #292c4b;
+    font-size: 18px;
+    font-weight: 700;
 }
 
 .catatan-dosen-content-header p {
     margin: 0;
     color: #9292a5;
     font-size: 12px;
+    line-height: 1.7;
 }
+
+/* =========================================
+   LIST CATATAN
+========================================= */
 
 .catatan-dosen-list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
+    gap: 22px;
+    align-items: start;
 }
 
+/* =========================================
+   CARD CATATAN
+========================================= */
+
 .catatan-dosen-card {
-    padding: 22px;
+    min-width: 0;
+    padding: 23px;
     border: 1px solid #eeeaf5;
-    border-radius: 15px;
-    background: #fff;
+    border-radius: 17px;
+    background: #ffffff;
+    box-shadow: 0 4px 15px rgba(50, 40, 90, 0.035);
+    transition: 0.25s ease;
+}
+
+.catatan-dosen-card:hover {
+    border-color: #dcd1f5;
+    box-shadow: 0 9px 24px rgba(80, 55, 130, 0.08);
+    transform: translateY(-3px);
 }
 
 .catatan-dosen-card-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 15px;
+    gap: 12px;
+    margin-bottom: 17px;
 }
 
 .catatan-dosen-icon {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 42px;
-    height: 42px;
-    border-radius: 12px;
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    border-radius: 13px;
     background: #f0ebff;
     font-size: 20px;
 }
 
 .catatan-dosen-status {
-    padding: 7px 11px;
+    display: inline-block;
+    padding: 7px 12px;
     border-radius: 20px;
     font-size: 10px;
     font-weight: 600;
+    text-align: center;
 }
 
 .status-belum {
@@ -179,200 +271,300 @@ body {
     color: #39865b;
 }
 
-.catatan-dosen-card h3 {
-    margin: 0 0 16px;
+.catatan-dosen-card > h3 {
+    margin: 0 0 17px;
+    color: #352052;
     font-size: 17px;
+    font-weight: 700;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
 }
+
+/* =========================================
+   INFORMASI MAHASISWA
+========================================= */
 
 .catatan-dosen-mahasiswa {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 13px;
-    padding: 15px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    padding: 16px;
     margin-bottom: 15px;
-    border-radius: 11px;
+    border: 1px solid #f0edf7;
+    border-radius: 12px;
     background: #f8f7fc;
+}
+
+.catatan-dosen-mahasiswa > div:last-child {
+    grid-column: 1 / -1;
 }
 
 .catatan-dosen-mahasiswa small,
 .catatan-dosen-section small {
+    display: block;
     color: #9292a5;
     font-size: 10px;
+    font-weight: 600;
 }
 
 .catatan-dosen-mahasiswa p {
-    margin: 5px 0 0;
+    margin: 6px 0 0;
+    color: #35334f;
     font-size: 12px;
     font-weight: 600;
+    line-height: 1.6;
     overflow-wrap: anywhere;
 }
 
+/* =========================================
+   DETAIL CATATAN
+========================================= */
+
 .catatan-dosen-section {
-    padding: 14px;
+    padding: 15px;
     margin-bottom: 12px;
-    border-radius: 11px;
+    border: 1px solid #f0edf7;
+    border-radius: 12px;
     background: #f8f7fc;
 }
 
 .catatan-dosen-section p {
     margin: 8px 0 0;
+    color: #45445d;
     font-size: 12px;
-    line-height: 1.7;
+    line-height: 1.8;
     white-space: pre-line;
     overflow-wrap: anywhere;
 }
 
 .catatan-dosen-section.revisi {
-    background: #f1edff;
+    border-color: #e8e0ff;
+    background: #f4f0ff;
 }
+
+.catatan-dosen-section.hasil-revisi {
+    border-color: #dfeafa;
+    background: #f1f6ff;
+}
+
+/* =========================================
+   FORM CATATAN DOSEN
+========================================= */
 
 .catatan-dosen-form {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    margin-top: 18px;
+    gap: 11px;
+    padding: 23px;
+    margin-top: 23px;
+    border: 1px solid #e5e0fa;
+    border-radius: 16px;
+    background: #f8f7ff;
+}
+
+.catatan-dosen-form h3 {
+    margin: 0 0 7px;
+    color: #352052;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.5;
 }
 
 .catatan-dosen-form label {
+    display: block;
+    margin-top: 5px;
+    color: #393650;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .catatan-dosen-form textarea,
 .catatan-dosen-form select {
     width: 100%;
-    padding: 12px;
-    border: 1px solid #e7e3ef;
+    padding: 12px 14px;
+    border: 1px solid #ded9ef;
     border-radius: 10px;
     outline: none;
-    background: #fff;
-    color: #292c4b;
+    background: #ffffff;
+    color: #35334f;
     font-family: inherit;
     font-size: 12px;
+    transition: 0.2s ease;
 }
 
 .catatan-dosen-form textarea {
+    min-height: 105px;
     resize: vertical;
-    line-height: 1.6;
+    line-height: 1.7;
+}
+
+.catatan-dosen-form textarea::placeholder {
+    color: #aaa7b9;
 }
 
 .catatan-dosen-form textarea:focus,
 .catatan-dosen-form select:focus {
     border-color: #9476d8;
+    box-shadow: 0 0 0 3px rgba(148, 118, 216, 0.12);
 }
 
+.catatan-dosen-form select {
+    cursor: pointer;
+}
+
+.form-divider {
+    width: 100%;
+    height: 1px;
+    margin: 13px 0;
+    background: #e5e0f0;
+}
+
+/* =========================================
+   BUTTON SIMPAN
+========================================= */
+
 .btn-simpan-revisi {
-    padding: 12px;
-    margin-top: 5px;
+    width: 100%;
+    padding: 13px 18px;
+    margin-top: 9px;
     border: none;
-    border-radius: 10px;
-    background: #9476d8;
-    color: white;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #7655df, #9878f4);
+    color: #ffffff;
     font-family: inherit;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
-    transition: .3s;
+    box-shadow: 0 5px 13px rgba(118, 85, 223, 0.2);
+    transition: 0.25s ease;
 }
 
 .btn-simpan-revisi:hover {
-    background: #7958c4;
+    background: linear-gradient(135deg, #6242c9, #805ee0);
+    box-shadow: 0 7px 17px rgba(118, 85, 223, 0.28);
+    transform: translateY(-2px);
 }
+
+/* =========================================
+   EMPTY STATE
+========================================= */
 
 .catatan-dosen-empty {
     grid-column: 1 / -1;
     padding: 65px 20px;
+    border: 1px dashed #ded7ef;
+    border-radius: 15px;
+    background: #fbfaff;
     text-align: center;
     color: #9292a5;
 }
 
 .catatan-dosen-empty div {
-    font-size: 40px;
+    margin-bottom: 12px;
+    font-size: 42px;
 }
 
 .catatan-dosen-empty h3 {
-    color: #292c4b;
+    margin: 0 0 8px;
+    color: #352052;
     font-size: 16px;
 }
 
 .catatan-dosen-empty p {
+    margin: 0;
     font-size: 12px;
+    line-height: 1.7;
 }
 
-@media (max-width: 1000px) {
+/* =========================================
+   SIDEBAR ACTIVE MENU
+========================================= */
+
+.sidebar a[href*="catatan-bimbingan"] {
+    background: linear-gradient(135deg, #7655df, #9878f4) !important;
+    color: #ffffff !important;
+    border-radius: 12px !important;
+    box-shadow: 0 5px 15px rgba(118, 85, 223, 0.25);
+}
+
+.sidebar a[href*="catatan-bimbingan"] i,
+.sidebar a[href*="catatan-bimbingan"] span {
+    color: #ffffff !important;
+}
+
+/* =========================================
+   RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+    .catatan-dosen-main {
+        padding: 27px 25px 40px !important;
+    }
+
+    .catatan-dosen-header {
+        padding: 27px;
+    }
+
     .catatan-dosen-list {
         grid-template-columns: 1fr;
     }
 }
 
+/* =========================================
+   RESPONSIVE MOBILE
+========================================= */
+
 @media (max-width: 768px) {
     .catatan-dosen-main {
         margin-left: 0 !important;
         width: 100% !important;
-        padding: 25px 18px !important;
+        padding: 22px 17px 35px !important;
+    }
+
+    .catatan-dosen-header {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 25px 22px;
+        gap: 22px;
+        border-radius: 17px;
+    }
+
+    .catatan-dosen-heading h1 {
+        font-size: 23px;
+    }
+
+    .catatan-dosen-summary {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .catatan-dosen-content {
+        padding: 19px;
+    }
+
+    .catatan-dosen-card {
+        padding: 18px;
+    }
+
+    .catatan-dosen-form {
+        padding: 17px;
     }
 }
 
+@media (max-width: 480px) {
+    .catatan-dosen-heading h1 {
+        font-size: 21px;
+    }
 
-/* FORM CATATAN DOSEN */
-.catatan-dosen-form {
-    margin-top: 25px;
-    padding: 24px;
-    background: #f8f7ff;
-    border: 1px solid #e5e0fa;
-    border-radius: 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
+    .catatan-dosen-mahasiswa {
+        grid-template-columns: 1fr;
+    }
 
-.catatan-dosen-form label {
-    display: block;
-    font-size: 14px;
-    font-weight: 700;
-    color: #29264b;
-    margin-top: 8px;
-}
+    .catatan-dosen-mahasiswa > div:last-child {
+        grid-column: auto;
+    }
 
-.catatan-dosen-form textarea,
-.catatan-dosen-form select {
-    width: 100%;
-    padding: 13px 15px;
-    border: 1px solid #ded9ef;
-    border-radius: 10px;
-    background: #fff;
-    color: #333;
-    font-family: inherit;
-    font-size: 14px;
-    outline: none;
-}
-
-.catatan-dosen-form textarea {
-    min-height: 110px;
-    resize: vertical;
-    line-height: 1.6;
-}
-
-.catatan-dosen-form textarea:focus,
-.catatan-dosen-form select:focus {
-    border-color: #7454dc;
-    box-shadow: 0 0 0 3px rgba(116, 84, 220, 0.1);
-}
-
-.btn-simpan-revisi {
-    margin-top: 10px;
-    padding: 13px 20px;
-    border: none;
-    border-radius: 10px;
-    background: #7454dc;
-    color: white;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.btn-simpan-revisi:hover {
-    background: #5e40c5;
-    transform: translateY(-2px);
+    .catatan-dosen-content-header h2 {
+        font-size: 16px;
+    }
 }

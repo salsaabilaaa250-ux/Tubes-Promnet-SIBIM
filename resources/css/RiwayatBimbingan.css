@@ -1,26 +1,60 @@
 /* LAYOUT UTAMA */
 .skripsi-main {
-    margin-left: 250px;
-    width: calc(100% - 250px);
+    margin-left: 265px;
+    width: calc(100% - 265px);
     min-height: 100vh;
-    padding: 30px 35px 35px;
+    padding: 24px 35px 35px;
     background: transparent;
     box-sizing: border-box;
     overflow-x: hidden;
 }
 
-/* HEADER (PUTIH TERANG DI ATAS WALLPAPER) */
+/* HEADER - KOTAK UNGU GRADASI */
 .riwayat-header {
-    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 24px;
+    padding: 26px 30px;
+    border-radius: 22px;
+    background: linear-gradient(105deg, #2d2361 0%, #5b3ec0 55%, #825eea 100%);
+    box-shadow: 0 12px 28px rgba(63, 41, 138, 0.16);
+}
+
+.riwayat-header::before,
+.riwayat-header::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.07);
+    pointer-events: none;
+}
+
+.riwayat-header::before {
+    width: 210px;
+    height: 210px;
+    top: -105px;
+    right: 150px;
+}
+
+.riwayat-header::after {
+    width: 140px;
+    height: 140px;
+    bottom: -80px;
+    right: 35px;
+}
+
+.riwayat-header > * {
+    position: relative;
+    z-index: 2;
 }
 
 .riwayat-label {
     display: inline-block;
     padding: 5px 12px;
     border-radius: 50px;
-    background: rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.18);
     backdrop-filter: blur(8px);
-    color: #ffffff;
+    color: #e6dcff;
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 1.5px;
@@ -29,16 +63,17 @@
 
 .riwayat-header h1 {
     color: #ffffff;
-    font-size: 30px;
+    font-size: 28px;
     font-weight: 800;
     margin-bottom: 6px;
-    text-shadow: 0 2px 10px rgba(25, 15, 55, 0.4);
+    text-shadow: none;
 }
 
 .riwayat-header p {
-    color: rgba(255, 255, 255, 0.9);
+    color: rgba(255, 255, 255, 0.88);
     font-size: 14px;
-    text-shadow: 0 1px 6px rgba(25, 15, 55, 0.35);
+    margin: 0;
+    text-shadow: none;
 }
 
 /* SUMMARY */
@@ -47,47 +82,48 @@
     align-items: center;
     gap: 18px;
     background: linear-gradient(120deg, #7454dc, #9a7bf0);
-    padding: 25px;
+    padding: 22px 25px;
     border-radius: 18px;
     color: #ffffff;
-    margin-bottom: 28px;
+    margin-bottom: 24px;
     max-width: 350px;
-    box-shadow: 0 10px 25px rgba(116, 84, 220, 0.25);
+    box-shadow: 0 10px 25px rgba(116, 84, 220, 0.22);
     box-sizing: border-box;
 }
 
 .riwayat-summary-icon {
-    width: 55px;
-    height: 55px;
+    width: 52px;
+    height: 52px;
     background: rgba(255, 255, 255, 0.2);
-    border-radius: 15px;
+    border-radius: 14px;
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 25px;
+    font-size: 24px;
     flex-shrink: 0;
 }
 
 .riwayat-summary span {
     font-size: 12px;
-    opacity: 0.9;
+    opacity: 0.92;
 }
 
 .riwayat-summary h2 {
-    font-size: 27px;
+    font-size: 26px;
+    font-weight: 800;
     margin-top: 4px;
 }
 
 /* CARD (SEMI-TRANSPARAN GLASSMORPHISM) */
 .riwayat-card {
     width: 100%;
-    background: rgba(255, 255, 255, 0.88);
+    background: rgba(255, 255, 255, 0.92);
     backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(220, 220, 240, 0.65);
     border-radius: 18px;
     padding: 25px;
     margin-bottom: 22px;
-    box-shadow: 0 5px 20px rgba(32, 32, 75, 0.08);
+    box-shadow: 0 5px 20px rgba(32, 32, 75, 0.06);
     box-sizing: border-box;
 }
 
@@ -140,7 +176,7 @@
 
 /* DETAIL */
 .riwayat-detail {
-    background: rgba(250, 249, 255, 0.9);
+    background: rgba(250, 249, 255, 0.95);
     border-radius: 12px;
     padding: 18px;
     margin-bottom: 20px;
@@ -166,7 +202,7 @@
 
 .riwayat-catatan-item {
     border-left: 3px solid #7454dc;
-    background: rgba(250, 249, 255, 0.9);
+    background: rgba(250, 249, 255, 0.95);
     border-radius: 0 12px 12px 0;
     padding: 17px;
     margin-bottom: 12px;
@@ -192,7 +228,7 @@
 .riwayat-empty-catatan {
     color: #9995aa;
     font-size: 13px;
-    background: rgba(250, 249, 255, 0.9);
+    background: rgba(250, 249, 255, 0.95);
     padding: 18px;
     border-radius: 12px;
 }
@@ -200,14 +236,14 @@
 /* EMPTY STATE (SEMI-TRANSPARAN GLASSMORPHISM) */
 .riwayat-empty {
     width: 100%;
-    background: rgba(255, 255, 255, 0.88);
+    background: rgba(255, 255, 255, 0.92);
     backdrop-filter: blur(12px);
     border: 1px dashed rgba(217, 211, 236, 0.85);
     border-radius: 18px;
     text-align: center;
     padding: 55px 20px;
     box-sizing: border-box;
-    box-shadow: 0 5px 20px rgba(32, 32, 75, 0.08);
+    box-shadow: 0 5px 20px rgba(32, 32, 75, 0.06);
 }
 
 .riwayat-empty div {
@@ -229,9 +265,13 @@
 /* RESPONSIVE */
 @media (max-width: 900px) {
     .skripsi-main {
-        margin-left: 220px;
-        width: calc(100% - 220px);
+        margin-left: 265px;
+        width: calc(100% - 265px);
         padding: 25px 20px;
+    }
+
+    .riwayat-header {
+        padding: 22px;
     }
 }
 
@@ -257,6 +297,6 @@
     .skripsi-main {
         margin-left: 0;
         width: 100%;
-        padding: 25px 18px;
+        padding: 20px 18px;
     }
 }

@@ -1,368 +1,301 @@
 
-/* =====================================
-   DATA SKRIPSI ADMIN
-===================================== */
-
-.app-container {
-    display: block !important;
+.skripsi-admin-page {
     width: 100%;
-    min-height: 100vh;
-}
-
-.main-content {
-    display: block;
-    width: calc(100% - 250px) !important;
-    max-width: calc(100% - 250px);
-    min-width: 0;
-    margin-left: 250px !important;
-    overflow-x: hidden;
-}
-
-.admin-main {
-    width: 100%;
-    max-width: 1300px;
+    max-width: 1500px;
     margin: 0 auto;
-    padding: 30px;
+}
+
+.skripsi-hero-banner {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 24px;
+    padding: 28px 32px;
+    border-radius: 22px;
+    background: linear-gradient(108deg, #2d2361 0%, #5b3ec0 55%, #825eea 100%);
+    box-shadow: 0 12px 28px rgba(63, 41, 138, 0.16);
+}
+
+.skripsi-hero-banner::before,
+.skripsi-hero-banner::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.07);
+    pointer-events: none;
+}
+
+.skripsi-hero-banner::before {
+    width: 220px;
+    height: 220px;
+    top: -110px;
+    right: 170px;
+}
+
+.skripsi-hero-banner::after {
+    width: 150px;
+    height: 150px;
+    bottom: -85px;
+    right: 40px;
+}
+
+.skripsi-hero-banner > div:first-child {
+    position: relative;
+    z-index: 2;
+}
+
+.skripsi-hero-eyebrow {
+    display: inline-block;
+    padding: 5px 12px;
+    margin-bottom: 10px;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.16);
+    color: #e6dcff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.skripsi-hero-banner h1 {
+    color: #ffffff;
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.25;
+    margin-bottom: 6px;
+}
+
+.skripsi-hero-banner p {
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.skripsi-hero-badge {
+    position: relative;
+    z-index: 2;
+    background: #ffffff;
+    color: #5b3ec0;
+    padding: 12px 20px;
+    border-radius: 14px;
+    font-size: 13px;
+    font-weight: 800;
+    white-space: nowrap;
+    box-shadow: 0 6px 18px rgba(30, 15, 60, 0.14);
+    flex-shrink: 0;
+}
+
+.skripsi-alert {
+    margin-bottom: 20px;
+    padding: 14px 18px;
+    border-radius: 14px;
+    background: #dff5e8;
+    color: #25834e;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.skripsi-panel-card {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #eee9f5;
+    border-radius: 20px;
+    padding: 26px;
+    box-shadow: 0 5px 20px rgba(55, 35, 85, 0.04);
     box-sizing: border-box;
 }
 
-.page-heading {
+.skripsi-panel-head {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 15px;
-    margin-bottom: 25px;
-}
-
-.page-heading h1 {
-    color: #292c4b;
-    font-size: 26px;
-    margin-bottom: 7px;
-}
-
-.page-heading p {
-    color: #85859a;
-    font-size: 14px;
-}
-
-.btn-primary,
-.btn-secondary,
-.btn-detail,
-.btn-edit,
-.btn-delete {
-    display: inline-block;
-    border: none;
-    border-radius: 8px;
-    padding: 10px 15px;
-    font-size: 13px;
-    font-weight: 600;
-    text-decoration: none;
-    cursor: pointer;
-    font-family: inherit;
-}
-
-.btn-primary {
-    background: #6550b8;
-    color: white;
-}
-
-.btn-secondary {
-    background: #eeeeF5;
-    color: #55536b;
-}
-
-.btn-detail {
-    background: #e8e6fa;
-    color: #6550b8;
-}
-
-.btn-edit {
-    background: #fff1d9;
-    color: #a66b12;
-}
-
-.btn-delete {
-    background: #ffe8e8;
-    color: #d44747;
-}
-
-.btn-primary:hover,
-.btn-secondary:hover,
-.btn-detail:hover,
-.btn-edit:hover,
-.btn-delete:hover {
-    opacity: .85;
-}
-
-.table-card,
-.form-card,
-.detail-card {
-    background: white;
-    border-radius: 14px;
-    padding: 24px;
-    box-shadow: 0 4px 20px rgba(35, 30, 70, .06);
-}
-
-.table-header {
-    display: flex;
     justify-content: space-between;
-    align-items: center;
+    gap: 16px;
     margin-bottom: 20px;
 }
 
-.table-header h3 {
-    color: #292c4b;
-    font-size: 17px;
+.skripsi-panel-head h3 {
+    color: #292052;
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 4px;
 }
 
-.table-header span {
-    color: #85859a;
-    font-size: 13px;
+.skripsi-panel-head p {
+    color: #91889e;
+    font-size: 12px;
 }
 
-.table-responsive {
+.skripsi-count-pill {
+    background: #f0eaff;
+    color: #6841b5;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.skripsi-table-scroll {
     width: 100%;
     overflow-x: auto;
 }
 
-table {
+.skripsi-data-table {
     width: 100%;
     border-collapse: collapse;
-    min-width: 900px;
 }
 
-thead {
-    background: #f6f5fb;
+.skripsi-data-table thead {
+    background: #f8f5fc;
 }
 
-th {
-    color: #65627c;
+.skripsi-data-table th {
+    color: #725c91;
     font-size: 12px;
+    font-weight: 700;
     text-align: left;
-    padding: 15px 12px;
+    padding: 14px 16px;
+    border-bottom: 1px solid #f0ebf7;
     white-space: nowrap;
 }
 
-td {
-    padding: 15px 12px;
-    border-bottom: 1px solid #eeeeF4;
-    color: #55536b;
+.skripsi-data-table td {
+    color: #55546b;
     font-size: 13px;
-    vertical-align: middle;
+    padding: 16px;
+    border-bottom: 1px solid #f0ebf7;
+    vertical-align: top;
 }
 
-td strong {
+.skripsi-data-table tbody tr:hover {
+    background: #faf8ff;
+}
+
+.skripsi-data-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.skripsi-data-table .col-no,
+.skripsi-data-table .col-mahasiswa,
+.skripsi-data-table .col-bidang,
+.skripsi-data-table .col-proposal,
+.skripsi-data-table .col-status {
+    white-space: nowrap;
+}
+
+.skripsi-data-table .col-mahasiswa strong {
     display: block;
-    color: #292c4b;
+    color: #29284e;
+    font-weight: 700;
+    margin-bottom: 3px;
 }
 
-td small {
+.skripsi-data-table .col-mahasiswa small {
     display: block;
-    color: #9290a3;
-    margin-top: 5px;
+    color: #91889e;
+    font-size: 11px;
 }
 
-.action-group {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.action-group form {
-    margin: 0;
-}
-
-.status-label {
-    display: inline-block;
-    padding: 7px 11px;
-    background: #f0edff;
-    color: #6550b8;
-    border-radius: 20px;
-    font-size: 12px;
+.skripsi-data-table .col-judul {
+    min-width: 220px;
+    max-width: 280px;
+    color: #29284e;
     font-weight: 600;
+    line-height: 1.55;
 }
 
-.empty-data {
-    text-align: center;
-    padding: 35px;
-    color: #9290a3;
-}
-
-.alert-success,
-.alert-error {
-    padding: 14px 18px;
-    border-radius: 9px;
-    margin-bottom: 20px;
-    font-size: 14px;
-}
-
-.alert-success {
-    background: #e8f8ee;
-    color: #23834b;
-}
-
-.alert-error {
-    background: #fff0f0;
-    color: #c33d3d;
-}
-
-.alert-error p + p {
-    margin-top: 5px;
-}
-
-/* FORM */
-
-.form-card {
-    max-width: 900px;
-}
-
-.form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin-bottom: 20px;
-}
-
-.form-group label {
-    font-size: 13px;
-    font-weight: 600;
-    color: #44425d;
-}
-
-.form-group input,
-.form-group select,
-.form-group textarea {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 12px 14px;
-    border: 1px solid #deddea;
-    border-radius: 8px;
-    outline: none;
-    font-size: 13px;
-    font-family: inherit;
-    color: #39374f;
-    background: white;
-}
-
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-    border-color: #6550b8;
-    box-shadow: 0 0 0 3px rgba(101, 80, 184, .1);
-}
-
-.form-group textarea {
-    resize: vertical;
-}
-
-.form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-}
-
-.form-actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 10px;
-    margin-top: 25px;
-}
-
-.current-file {
-    font-size: 13px;
-    color: #77758b;
-}
-
-.current-file a,
-.file-link {
-    color: #6550b8;
-    font-weight: 600;
-    text-decoration: none;
-}
-
-/* DETAIL */
-
-.detail-card {
-    max-width: 950px;
-}
-
-.detail-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 15px;
-    padding-bottom: 22px;
-    border-bottom: 1px solid #eeeeF4;
-}
-
-.detail-subtitle,
-.detail-item span,
-.detail-description span {
-    display: block;
-    color: #9290a3;
-    font-size: 12px;
-    margin-bottom: 8px;
-}
-
-.detail-heading h2 {
-    color: #292c4b;
-    font-size: 20px;
+.skripsi-data-table .col-bidang {
+    max-width: 170px;
     line-height: 1.5;
 }
 
-.detail-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 22px;
-    padding: 25px 0;
+.skripsi-data-table .col-deskripsi {
+    min-width: 300px;
+    max-width: 460px;
+    line-height: 1.65;
+    white-space: normal;
+    text-align: justify;
 }
 
-.detail-item strong {
-    color: #39374f;
-    font-size: 14px;
-    overflow-wrap: anywhere;
+.skripsi-link-proposal {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 10px;
+    background: #f0eaff;
+    color: #6841b5;
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.2s ease;
 }
 
-.detail-description {
-    padding: 18px 0;
-    border-top: 1px solid #eeeeF4;
+.skripsi-link-proposal:hover {
+    background: #6841b5;
+    color: #ffffff;
 }
 
-.detail-description p {
-    color: #55536b;
-    font-size: 14px;
-    line-height: 1.7;
-    white-space: pre-line;
+.skripsi-no-file {
+    color: #91889e;
+    font-size: 12px;
 }
 
-@media (max-width: 768px) {
-    .main-content {
-        width: 100% !important;
-        max-width: 100%;
-        margin-left: 0 !important;
-    }
+.skripsi-status-pill {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
 
-    .admin-main {
-        padding: 20px 15px;
-    }
+.skripsi-status-pill.is-approved {
+    background: #dff5e8;
+    color: #25834e;
+}
 
-    .page-heading {
+.skripsi-status-pill.is-waiting {
+    background: #fff1d6;
+    color: #a66c13;
+}
+
+.skripsi-status-pill.is-rejected {
+    background: #ffe8ec;
+    color: #d14c4c;
+}
+
+.skripsi-empty-cell {
+    text-align: center !important;
+    padding: 40px 16px !important;
+    color: #91889e !important;
+    font-size: 13px !important;
+}
+
+@media (max-width: 900px) {
+    .skripsi-hero-banner {
+        flex-direction: column;
         align-items: flex-start;
+        padding: 22px;
+    }
+
+    .skripsi-hero-badge {
+        width: 100%;
+        text-align: center;
+    }
+
+    .skripsi-panel-head {
         flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 600px) {
+    .skripsi-hero-banner h1 {
+        font-size: 22px;
     }
 
-    .form-row,
-    .detail-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .table-card,
-    .form-card,
-    .detail-card {
-        padding: 16px;
-    }
-
-    .detail-heading {
-        flex-direction: column;
+    .skripsi-panel-card {
+        padding: 18px;
     }
 }

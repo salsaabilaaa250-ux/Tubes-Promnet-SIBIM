@@ -1,134 +1,191 @@
+/* =========================================
+   MAHASISWA BIMBINGAN - SIBIM
+========================================= */
 
-/* ==============================
-   MAHASISWA BIMBINGAN
-============================== */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
 
-/* SIDEBAR FIX */
-.sidebar {
+/* AREA UTAMA */
+.main-content.bimbingan-main {
+    display: block !important;
     position: fixed !important;
-    top: 0;
-    left: 0;
-    width: 296px;
-    height: 100vh;
-    min-height: 100vh;
-    overflow-y: auto;
-    z-index: 1000;
-    box-sizing: border-box;
-}
 
-/* LAYOUT UTAMA */
-.bimbingan-main {
-    position: relative !important;
     top: 0 !important;
-    margin-top: 0 !important;
-    margin-left: 296px !important;
-    width: calc(100% - 296px) !important;
-    min-height: 100vh;
-    padding: 25px 40px 45px !important;
-    box-sizing: border-box;
-    background: #f7f6fc;
+    left: 265px !important;
+    right: 0 !important;
+    bottom: 0 !important;
+
+    width: calc(100% - 265px) !important;
+    height: auto !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-width: none !important;
+
+    margin: 0 !important;
+    padding: 24px 28px 36px !important;
+
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+
     transform: none !important;
+    background: transparent !important;
+    box-sizing: border-box !important;
 }
 
-/* HEADER */
+/* MENGHILANGKAN BREADCRUMB KHUSUS HALAMAN INI */
+body:has(.bimbingan-main) .breadcrumb,
+body:has(.bimbingan-main) .navbar-breadcrumb,
+body:has(.bimbingan-main) .page-breadcrumb,
+body:has(.bimbingan-main) .page-header-breadcrumb {
+    display: none !important;
+}
+
+/* HEADER UNGU */
 .bimbingan-heading {
+    position: relative;
+    overflow: hidden;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 25px;
-    margin-bottom: 35px;
+    gap: 24px;
+
+    width: 100%;
+    margin: 0 0 24px 0 !important;
+    padding: 24px 28px;
+
+    border-radius: 20px;
+    background: linear-gradient(
+        115deg,
+        #30204f,
+        #6841b5,
+        #8964d5
+    );
+
+    box-shadow: 0 10px 28px rgba(72, 43, 120, 0.16);
+}
+
+.bimbingan-heading > div:first-child {
+    position: relative;
+    z-index: 2;
 }
 
 .bimbingan-label {
     display: inline-block;
-    padding: 7px 13px;
-    background: #eee9ff;
-    color: #7454dc;
-    border-radius: 20px;
-    font-size: 11px;
+    padding: 5px 12px;
+    margin-bottom: 10px;
+
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.16);
+
+    color: #e8dff9;
+    font-size: 10px;
     font-weight: 800;
-    letter-spacing: 1px;
-    margin-bottom: 12px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
 }
 
 .bimbingan-heading h1 {
-    color: #20204b;
-    font-size: 30px;
+    margin: 0 0 6px;
+
+    color: #ffffff;
+    font-size: 26px;
     font-weight: 800;
-    margin-bottom: 9px;
+    line-height: 1.3;
 }
 
 .bimbingan-heading p {
-    color: #85849a;
-    font-size: 14px;
+    margin: 0;
+
+    color: #e2d8f5;
+    font-size: 13px;
+    line-height: 1.6;
 }
 
-/* TOTAL CARD */
+/* TOTAL MAHASISWA */
 .bimbingan-total {
+    position: relative;
+    z-index: 2;
+
     display: flex;
     align-items: center;
-    gap: 15px;
-    background: white;
-    padding: 20px 25px;
-    border-radius: 17px;
-    border: 1px solid #eeecf6;
-    box-shadow: 0 5px 20px rgba(40, 35, 80, 0.04);
+    gap: 14px;
+
     min-width: 190px;
-    box-sizing: border-box;
+    flex-shrink: 0;
+
+    padding: 16px 22px;
+
+    background: #ffffff;
+    border: 1px solid #eee9f5;
+    border-radius: 16px;
+
+    box-shadow: 0 6px 18px rgba(30, 15, 60, 0.14);
 }
 
 .bimbingan-total > span {
-    width: 48px;
-    height: 48px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: #eee9ff;
-    border-radius: 14px;
-    font-size: 23px;
+    display: grid;
+    place-items: center;
+
+    width: 44px;
+    height: 44px;
     flex-shrink: 0;
+
+    background: #f0eaff;
+    border-radius: 13px;
+    font-size: 21px;
 }
 
 .bimbingan-total p {
-    color: #89889d;
-    font-size: 12px;
-    margin-bottom: 5px;
+    margin: 0 0 3px;
+
+    color: #91889e;
+    font-size: 11px;
 }
 
 .bimbingan-total h2 {
-    color: #20204b;
-    font-size: 27px;
+    margin: 0;
+
+    color: #35294b;
+    font-size: 26px;
     font-weight: 800;
+    line-height: 1.1;
 }
 
-/* CONTENT */
+/* KONTEN DAFTAR MAHASISWA */
 .bimbingan-content {
-    background: white;
-    border: 1px solid #eeecf6;
-    border-radius: 20px;
-    padding: 27px;
-    box-shadow: 0 5px 20px rgba(40, 35, 80, 0.04);
-    box-sizing: border-box;
     width: 100%;
+    margin: 0;
+    padding: 25px;
+
+    background: #ffffff;
+    border: 1px solid #eee9f5;
+    border-radius: 18px;
+
+    box-shadow: 0 5px 20px rgba(55, 35, 85, 0.04);
 }
 
 .bimbingan-content-heading {
-    margin-bottom: 25px;
+    margin-bottom: 20px;
 }
 
 .bimbingan-content-heading h2 {
-    color: #20204b;
-    font-size: 19px;
+    margin: 0 0 5px;
+
+    color: #49306f;
+    font-size: 17px;
     font-weight: 800;
-    margin-bottom: 7px;
 }
 
 .bimbingan-content-heading p {
-    color: #9290a4;
-    font-size: 13px;
+    margin: 0;
+
+    color: #91889e;
+    font-size: 12px;
 }
 
-/* TABLE */
+/* TABEL */
 .bimbingan-table-wrapper {
     width: 100%;
     overflow-x: auto;
@@ -141,33 +198,38 @@
 }
 
 .bimbingan-table thead {
-    background: #f7f5fd;
+    background: #f8f5fc;
 }
 
 .bimbingan-table th {
-    color: #77758d;
+    padding: 14px;
+
+    color: #725c91;
     font-size: 12px;
     font-weight: 700;
     text-align: left;
-    padding: 16px 14px;
+
+    border-bottom: 1px solid #f0ebf7;
 }
 
 .bimbingan-table td {
-    color: #55546b;
+    padding: 15px 14px;
+
+    color: #655a75;
     font-size: 13px;
-    padding: 17px 14px;
-    border-bottom: 1px solid #f0eef6;
+
+    border-bottom: 1px solid #f0ebf7;
 }
 
 .bimbingan-table tbody tr:hover {
-    background: #fbfaff;
+    background: #faf8ff;
 }
 
 .bimbingan-table tbody tr:last-child td {
     border-bottom: none;
 }
 
-/* STUDENT NAME */
+/* NAMA DAN AVATAR */
 .bimbingan-name {
     display: flex;
     align-items: center;
@@ -175,109 +237,142 @@
 }
 
 .bimbingan-name strong {
-    color: #29284e;
+    color: #35294b;
     font-weight: 700;
 }
 
 .bimbingan-avatar {
+    display: grid;
+    place-items: center;
+
     width: 35px;
     height: 35px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 11px;
-    background: #eee9ff;
-    color: #7454dc;
-    font-weight: 800;
     flex-shrink: 0;
+
+    border-radius: 11px;
+    background: #f0eaff;
+    color: #7651c9;
+    font-weight: 800;
 }
 
-/* STATUS */
+/* STATUS MAHASISWA */
 .status-mahasiswa {
     display: inline-block;
-    padding: 6px 11px;
+    padding: 6px 12px;
+
     border-radius: 20px;
     font-size: 11px;
     font-weight: 700;
 }
 
 .status-aktif {
-    background: #e4f8ec;
-    color: #239653;
+    background: #dff5e8;
+    color: #25834e;
 }
 
 .status-cuti {
-    background: #fff3d9;
-    color: #b47b15;
+    background: #fff1d6;
+    color: #a66c13;
 }
 
 .status-nonaktif {
-    background: #ffe8e8;
+    background: #ffe8ec;
     color: #d14c4c;
 }
 
 .status-lulus {
-    background: #e9eaff;
-    color: #6254c9;
+    background: #f0eaff;
+    color: #7651c9;
 }
 
 /* EMPTY STATE */
 .bimbingan-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 270px;
+    padding: 40px 20px;
+
     text-align: center;
-    padding: 65px 20px;
-    background: #fbfaff;
-    border: 1px dashed #dcd5f2;
+
+    background: #faf8ff;
+    border: 1px dashed #dfd5f2;
     border-radius: 16px;
 }
 
 .empty-icon {
-    font-size: 45px;
-    margin-bottom: 15px;
+    margin-bottom: 12px;
+    font-size: 44px;
 }
 
 .bimbingan-empty h3 {
-    color: #20204b;
-    font-size: 18px;
-    margin-bottom: 9px;
+    margin: 0 0 6px;
+
+    color: #35294b;
+    font-size: 17px;
+    font-weight: 800;
 }
 
 .bimbingan-empty p {
-    color: #9290a4;
+    margin: 0;
+
+    color: #91889e;
     font-size: 13px;
 }
 
-/* RESPONSIVE */
-@media (max-width: 1000px) {
-    .bimbingan-main {
-        padding: 35px 25px !important;
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+    .main-content.bimbingan-main {
+        left: 0 !important;
+        width: 100% !important;
+        top: 0 !important;
+        padding: 20px 18px !important;
     }
 
     .bimbingan-heading {
-        align-items: flex-start;
         flex-direction: column;
-    }
-}
-
-@media (max-width: 600px) {
-    .sidebar {
-        width: 250px;
-    }
-
-    .bimbingan-main {
-        width: 100% !important;
-        margin-left: 0 !important;
-        padding: 80px 17px 30px !important;
-    }
-
-    .bimbingan-heading h1 {
-        font-size: 24px;
-    }
-
-    .bimbingan-content {
-        padding: 17px;
+        align-items: flex-start;
+        padding: 20px;
     }
 
     .bimbingan-total {
         width: 100%;
     }
+}
+
+@media (max-width: 600px) {
+    .main-content.bimbingan-main {
+        padding: 16px 14px !important;
+    }
+
+    .bimbingan-heading h1 {
+        font-size: 22px;
+    }
+
+    .bimbingan-content {
+        padding: 18px;
+    }
+
+    .bimbingan-empty {
+        min-height: 220px;
+    }
+}
+
+/* HAPUS NAVBAR ATAS KHUSUS HALAMAN MAHASISWA BIMBINGAN */
+body:has(.bimbingan-main) .navbar,
+body:has(.bimbingan-main) .topbar,
+body:has(.bimbingan-main) .top-navbar,
+body:has(.bimbingan-main) .header-navbar {
+    display: none !important;
+}
+
+/* NAIKKAN SIDEBAR */
+body:has(.bimbingan-main) .sidebar {
+    top: 0 !important;
+    height: 100vh !important;
 }

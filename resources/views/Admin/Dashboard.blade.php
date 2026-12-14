@@ -1,138 +1,218 @@
+
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Dashboard Admin | SIBIM</title>
 
     @vite(['resources/css/Admin.css'])
 </head>
+
 <body>
 
-    <!-- SIDEBAR -->
-    <div class="sidebar">
+    <div class="app-container">
 
-        <div class="logo">SI<span>BIM</span></div>
+        {{-- SIDEBAR ADMIN --}}
+        @include('Partials.Admin.Sidebar')
 
-        <p>Menu Utama</p>
-        <a href="/admin/dashboard" class="active">Dashboard</a>
-        <a href="#">Data Mahasiswa</a>
-        <a href="#">Data Dosen</a>
-        <a href="#">Data Skripsi</a>
-        <a href="#">Penugasan Pembimbing</a>
+        {{-- KONTEN UTAMA --}}
+        <div class="main">
 
-        <p>Monitoring</p>
-        <a href="#">Monitoring Bimbingan</a>
-        <a href="#">Rekapitulasi</a>
+            {{-- NAVBAR ADMIN --}}
+            @include('Partials.Admin.Navbar')
 
-        <p>Lainnya</p>
-        <a href="#">Informasi</a>
-        <a href="/login">Logout</a>
+            <main class="admin-main">
 
-    </div>
+                {{-- HEADER DASHBOARD --}}
+                <div class="header">
 
-    <!-- MAIN CONTENT -->
-    <div class="main">
+                    <div class="welcome-text">
+                        <span class="welcome-label">PANEL ADMINISTRATOR</span>
 
-        <div class="header">
-            <div>
-                <h1>Dashboard Admin</h1>
-                <p>Selamat datang di halaman pengelolaan SIBIM.</p>
-            </div>
+                        <h1>Selamat datang, Admin! </h1>
 
-            <div class="profile">
-                Administrator
-            </div>
-        </div>
+                        <p>
+                            Kelola data dan pantau seluruh aktivitas
+                            bimbingan skripsi melalui SIBIM.
+                        </p>
+                    </div>
 
-        <!-- STATISTIK -->
-        <div class="cards">
+                </div>
 
-            <div class="card">
-                <p>Total Mahasiswa</p>
-                <h2>120</h2>
-            </div>
+                {{-- STATISTIK --}}
+                <div class="cards">
 
-            <div class="card">
-                <p>Total Dosen</p>
-                <h2>15</h2>
-            </div>
+                    <div class="card">
+                        <div class="card-icon">🎓</div>
+                        <p>Total Mahasiswa</p>
+                        <h2>{{ $totalMahasiswa }}</h2>
+                        <small>Mahasiswa terdaftar</small>
+                    </div>
 
-            <div class="card">
-                <p>Total Skripsi</p>
-                <h2>100</h2>
-            </div>
+                    <div class="card">
+                        <div class="card-icon">👩‍🏫</div>
+                        <p>Total Dosen</p>
+                        <h2>{{ $totalDosen }}</h2>
+                        <small>Dosen pembimbing</small>
+                    </div>
 
-            <div class="card">
-                <p>Total Bimbingan</p>
-                <h2>250</h2>
-            </div>
+                    <div class="card">
+                        <div class="card-icon">📚</div>
+                        <p>Total Skripsi</p>
+                        <h2>{{ $totalSkripsi }}</h2>
+                        <small>Data skripsi</small>
+                    </div>
 
-        </div>
+                    <div class="card">
+                        <div class="card-icon">📝</div>
+                        <p>Total Bimbingan</p>
+                        <h2>{{ $totalBimbingan }}</h2>
+                        <small>Aktivitas bimbingan</small>
+                    </div>
 
-        <!-- MONITORING -->
-        <div class="content">
+                </div>
 
-            <h3>Monitoring Bimbingan Terbaru</h3>
+                {{-- RINGKASAN BIMBINGAN --}}
+                <div class="content">
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>No</th>
-                        <th>Mahasiswa</th>
-                        <th>Topik Bimbingan</th>
-                        <th>Dosen Pembimbing</th>
-                        <th>Tanggal</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
+                    <h3>Ringkasan Aktivitas Bimbingan</h3>
 
-                <tbody>
-                    <tr>
-                        <td>1</td>
-                        <td>Mahasiswa A</td>
-                        <td>Revisi Bab I</td>
-                        <td>Dosen A</td>
-                        <td>02 Desember 2026</td>
-                        <td>Menunggu</td>
-                    </tr>
+                    <p class="content-desc">
+                        Gambaran status pengajuan bimbingan mahasiswa.
+                    </p>
 
-                    <tr>
-                        <td>2</td>
-                        <td>Mahasiswa B</td>
-                        <td>Konsultasi Bab II</td>
-                        <td>Dosen B</td>
-                        <td>04 Desember 2026</td>
-                        <td>Disetujui</td>
-                    </tr>
+                    <div class="summary-list">
 
-                    <tr>
-                        <td>3</td>
-                        <td>Mahasiswa C</td>
-                        <td>Revisi Bab III</td>
-                        <td>Dosen A</td>
-                        <td>05 Desember 2026</td>
-                        <td>Menunggu</td>
-                    </tr>
-                </tbody>
-            </table>
+                        <div class="summary-item">
+                            <div>
+                                <span class="summary-dot approved"></span>
+                                Disetujui
+                            </div>
+                            <strong>{{ $totalDisetujui }}</strong>
+                        </div>
 
-        </div>
+                        <div class="summary-item">
+                            <div>
+                                <span class="summary-dot waiting"></span>
+                                Menunggu Verifikasi
+                            </div>
+                            <strong>{{ $totalMenunggu }}</strong>
+                        </div>
 
-        <!-- INFORMASI -->
-        <div class="content">
+                        <div class="summary-item">
+                            <div>
+                                <span class="summary-dot rejected"></span>
+                                Ditolak
+                            </div>
+                            <strong>{{ $totalDitolak }}</strong>
+                        </div>
 
-            <h3>Informasi Sistem</h3>
+                    </div>
 
-            <p>
-                Admin dapat mengelola data mahasiswa, dosen,
-                skripsi, penugasan pembimbing, serta memantau
-                seluruh aktivitas bimbingan skripsi.
-            </p>
+                </div>
+
+                {{-- MONITORING BIMBINGAN --}}
+                <div class="content">
+
+                    <h3>Monitoring Bimbingan Terbaru</h3>
+
+                    <p class="content-desc">
+                        Aktivitas bimbingan mahasiswa yang baru tercatat.
+                    </p>
+
+                    <div class="table-responsive">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>Mahasiswa</th>
+                                    <th>Topik Bimbingan</th>
+                                    <th>Dosen Pembimbing</th>
+                                    <th>Tanggal</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                @forelse ($bimbinganTerbaru as $bimbingan)
+
+                                    <tr>
+                                        <td>{{ $loop->iteration }}</td>
+
+                                        <td>
+                                            {{ $bimbingan->nama_mahasiswa }}
+                                        </td>
+
+                                        <td>
+                                            {{ $bimbingan->bab_dibahas }}
+                                        </td>
+
+                                        <td>
+                                            {{ $bimbingan->nama_dosen }}
+                                        </td>
+
+                                        <td>
+                                            {{ date('d-m-Y', strtotime($bimbingan->tanggal_bimbingan)) }}
+                                        </td>
+
+                                        <td>
+                                            @if ($bimbingan->status_tindak_lanjut == 'Selesai')
+                                                <span class="status approved">Selesai</span>
+                                            @elseif ($bimbingan->status_tindak_lanjut == 'Sedang Dikerjakan')
+                                                <span class="status waiting">Sedang Dikerjakan</span>
+                                            @else
+                                                <span class="status rejected">Belum Dikerjakan</span>
+                                            @endif
+                                        </td>
+                                    </tr>
+
+                                @empty
+
+                                    <tr>
+                                        <td colspan="6" style="text-align: center;">
+                                            Belum ada aktivitas bimbingan.
+                                        </td>
+                                    </tr>
+
+                                @endforelse
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                {{-- INFORMASI SISTEM --}}
+                <div class="content information-card">
+
+                    <div class="information-icon">💡</div>
+
+                    <div>
+                        <h3>Informasi Sistem</h3>
+
+                        <p>
+                            Admin dapat mengelola data mahasiswa, dosen,
+                            skripsi, penugasan pembimbing, serta memantau
+                            seluruh aktivitas bimbingan skripsi.
+                        </p>
+                    </div>
+
+                </div>
+
+            </main>
 
         </div>
 
     </div>
 
 </body>
+
 </html>
