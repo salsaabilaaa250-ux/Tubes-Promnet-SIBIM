@@ -58,20 +58,55 @@ class VerifikasiBimbinganController extends Controller
             abort(404);
         }
 
-        DB::table('pengajuan_bimbingan')
-            ->where('id_pengajuan', $id)
-            ->where('id_dosen', Auth::id())
-            ->update([
-                'status_pengajuan' => $request->status_pengajuan,
-                'updated_at' => now()
-            ]);
+        DB::transaction(function () use ($request, $id) {
+
+            // Memperbarui status pengajuan
+            DB::table('pengajuan_bimbingan')
+                ->where('id_pengajuan', $id)
+                ->where('id_dosen', Auth::id())
+                ->update([
+                    'status_pengajuan' => $request->status_pengajuan,
+                    'updated_at' => now()
+                ]);
+
+            // Membuat catatan otomatis jika pengajuan disetujui
+            if ($request->status_pengajuan == 'Disetujui') {
+
+                $sudahAda = DB::table('catatan_bimbingan')
+                    ->where('id_pengajuan', $id)
+                    ->exists();
+
+                if (!$sudahAda) {
+
+                    DB::table('catatan_bimbingan')->insert([
+                        'id_pengajuan' => $id,
+                        'tanggal_bimbingan' => now()->toDateString(),
+
+                        'bab_dibahas' => 'Pembahasan Bimbingan',
+
+                        // Nilai awal agar tidak NULL
+                        'hasil_bimbingan' => 'Belum diisi oleh dosen pembimbing.',
+                        'revisi' => 'Belum ada arahan revisi dari dosen.',
+
+                        'status_tindak_lanjut' => 'Belum Dikerjakan',
+
+                        'hasil_revisi' => null,
+                        'tanggapan_revisi' => null,
+                        'status_revisi' => 'Menunggu Pemeriksaan',
+
+                        'created_at' => now(),
+                        'updated_at' => now()
+                    ]);
+                }
+            }
+        });
 
         return redirect()
             ->route('dosen.verifikasi-bimbingan.index')
             ->with('success', 'Keputusan pengajuan berhasil disimpan.');
     }
 
-    // Membatalkan keputusan dan mengembalikan status ke Menunggu
+    // Membatalkan keputusan
     public function batalkan($id)
     {
         $data = DB::table('pengajuan_bimbingan')

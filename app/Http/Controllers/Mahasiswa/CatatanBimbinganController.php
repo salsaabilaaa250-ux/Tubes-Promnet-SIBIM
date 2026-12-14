@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Mahasiswa;
 
 use App\Http\Controllers\Controller;
 use App\Models\CatatanBimbingan;
-use App\Models\PengajuanBimbingan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -19,7 +18,7 @@ class CatatanBimbinganController extends Controller
             ->first();
     }
 
-    // Menampilkan semua catatan bimbingan mahasiswa
+    // Menampilkan catatan bimbingan mahasiswa
     public function index()
     {
         $mahasiswa = $this->mahasiswa();
@@ -33,63 +32,35 @@ class CatatanBimbinganController extends Controller
         return view('Mahasiswa.CatatanBimbingan.Index', compact('catatan'));
     }
 
-    // Menampilkan form tambah catatan
+    // Menampilkan form tambah
     public function create()
     {
-        $mahasiswa = $this->mahasiswa();
-
-        abort_if(!$mahasiswa, 403);
-
-        // Mengambil semua pengajuan milik mahasiswa
-        $pengajuan = PengajuanBimbingan::where(
-            'id_mahasiswa',
-            $mahasiswa->id_mahasiswa
-        )->get();
-
-        return view(
-            'Mahasiswa.CatatanBimbingan.Create',
-            compact('pengajuan')
-        );
+        abort(404);
     }
 
-    // Menyimpan catatan bimbingan
+    // Mahasiswa tidak membuat catatan konsultasi dosen
     public function store(Request $request)
+    {
+        abort(403);
+    }
+
+    // Menampilkan detail catatan
+    public function show($id)
     {
         $mahasiswa = $this->mahasiswa();
 
         abort_if(!$mahasiswa, 403);
 
-        $request->validate([
-            'id_pengajuan' => 'required|exists:pengajuan_bimbingan,id_pengajuan',
-            'tanggal_bimbingan' => 'required|date',
-            'bab_dibahas' => 'nullable|string|max:100',
-            'hasil_bimbingan' => 'required|string',
-            'revisi' => 'nullable|string',
-        ]);
+        $catatan = CatatanBimbingan::where('id_catatan', $id)
+            ->whereHas('pengajuan', function ($query) use ($mahasiswa) {
+                $query->where('id_mahasiswa', $mahasiswa->id_mahasiswa);
+            })
+            ->firstOrFail();
 
-        // Memastikan pengajuan benar-benar milik mahasiswa yang login
-        $pengajuan = PengajuanBimbingan::where(
-            'id_pengajuan',
-            $request->id_pengajuan
-        )
-        ->where('id_mahasiswa', $mahasiswa->id_mahasiswa)
-        ->firstOrFail();
-
-        CatatanBimbingan::create([
-            'id_pengajuan' => $pengajuan->id_pengajuan,
-            'tanggal_bimbingan' => $request->tanggal_bimbingan,
-            'bab_dibahas' => $request->bab_dibahas,
-            'hasil_bimbingan' => $request->hasil_bimbingan,
-            'revisi' => $request->revisi,
-            'status_tindak_lanjut' => 'Belum Dikerjakan',
-        ]);
-
-        return redirect()
-            ->route('mahasiswa.catatan-bimbingan.index')
-            ->with('success', 'Catatan bimbingan berhasil ditambahkan!');
+        return view('Mahasiswa.CatatanBimbingan.Show', compact('catatan'));
     }
 
-    // Menampilkan form edit
+    // Form edit khusus hasil revisi mahasiswa
     public function edit($id)
     {
         $mahasiswa = $this->mahasiswa();
@@ -102,13 +73,10 @@ class CatatanBimbinganController extends Controller
             })
             ->firstOrFail();
 
-        return view(
-            'Mahasiswa.CatatanBimbingan.Edit',
-            compact('catatan')
-        );
+        return view('Mahasiswa.CatatanBimbingan.Edit', compact('catatan'));
     }
 
-    // Memperbarui catatan
+    // Menyimpan hasil revisi mahasiswa
     public function update(Request $request, $id)
     {
         $mahasiswa = $this->mahasiswa();
@@ -122,43 +90,21 @@ class CatatanBimbinganController extends Controller
             ->firstOrFail();
 
         $request->validate([
-            'tanggal_bimbingan' => 'required|date',
-            'bab_dibahas' => 'nullable|string|max:100',
-            'hasil_bimbingan' => 'required|string',
-            'revisi' => 'nullable|string',
-            'status_tindak_lanjut' => 'required|in:Belum Dikerjakan,Sedang Dikerjakan,Selesai',
+            'hasil_revisi' => 'required|string',
         ]);
 
-        $catatan->update($request->only([
-            'tanggal_bimbingan',
-            'bab_dibahas',
-            'hasil_bimbingan',
-            'revisi',
-            'status_tindak_lanjut',
-        ]));
+        $catatan->update([
+            'hasil_revisi' => $request->hasil_revisi,
+        ]);
 
         return redirect()
             ->route('mahasiswa.catatan-bimbingan.index')
-            ->with('success', 'Catatan bimbingan berhasil diperbarui!');
+            ->with('success', 'Hasil revisi berhasil dikirim!');
     }
 
-    // Menghapus catatan
+    // Mahasiswa tidak menghapus catatan bimbingan
     public function destroy($id)
     {
-        $mahasiswa = $this->mahasiswa();
-
-        abort_if(!$mahasiswa, 403);
-
-        $catatan = CatatanBimbingan::where('id_catatan', $id)
-            ->whereHas('pengajuan', function ($query) use ($mahasiswa) {
-                $query->where('id_mahasiswa', $mahasiswa->id_mahasiswa);
-            })
-            ->firstOrFail();
-
-        $catatan->delete();
-
-        return redirect()
-            ->route('mahasiswa.catatan-bimbingan.index')
-            ->with('success', 'Catatan bimbingan berhasil dihapus!');
+        abort(403);
     }
 }
