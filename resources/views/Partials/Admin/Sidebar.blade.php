@@ -1,11 +1,17 @@
 <aside class="sidebar">
 
     <!-- BRAND -->
-    <div class="sidebar-brand">
-        <div class="brand-logo">S</div>
-        <div class="brand-text">
-            <h2>SIBIM<span>.</span></h2>
-            <p>Sistem Informasi Bimbingan Skripsi</p>
+    <div style="display: flex; align-items: center; gap: 12px; padding: 4px 6px 20px; margin-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.12);">
+        <div style="width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, #8b68e8, #633fc4); box-shadow: 0 6px 16px rgba(139, 104, 232, 0.35); display: flex; align-items: center; justify-content: center; color: #ffffff; font-size: 20px; font-weight: 800; flex-shrink: 0;">
+            S
+        </div>
+        <div>
+            <h2 style="margin: 0; color: #ffffff; font-size: 21px; font-weight: 800; letter-spacing: 0.8px; line-height: 1.1;">
+                SIBIM<span style="color: #f6b26b;">.</span>
+            </h2>
+            <small style="display: block; margin-top: 4px; color: #b9abcf; font-size: 10px; line-height: 1.3;">
+                Sistem Informasi Bimbingan Skripsi
+            </small>
         </div>
     </div>
 
@@ -16,58 +22,44 @@
 
         <a href="{{ route('admin.dashboard') }}"
            class="menu-item {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
-            <i data-lucide="layout-dashboard"></i>
+            <span class="menu-icon">🏠</span>
             <span>Dashboard</span>
         </a>
 
         <a href="{{ route('admin.mahasiswa.index') }}"
            class="menu-item {{ request()->routeIs('admin.mahasiswa.*') ? 'active' : '' }}">
-            <i data-lucide="users"></i>
+            <span class="menu-icon">🎓</span>
             <span>Data Mahasiswa</span>
         </a>
 
         <a href="{{ route('admin.dosen.index') }}"
            class="menu-item {{ request()->routeIs('admin.dosen.*') ? 'active' : '' }}">
-            <i data-lucide="graduation-cap"></i>
+            <span class="menu-icon">👨‍🏫</span>
             <span>Data Dosen</span>
         </a>
 
         <a href="{{ route('admin.skripsi.index') }}"
            class="menu-item {{ request()->routeIs('admin.skripsi.*') ? 'active' : '' }}">
-            <i data-lucide="book-open"></i>
+            <span class="menu-icon">📚</span>
             <span>Data Skripsi</span>
         </a>
 
         <a href="{{ route('admin.penugasan-pembimbing.index') }}"
            class="menu-item {{ request()->routeIs('admin.penugasan-pembimbing.*') ? 'active' : '' }}">
-            <i data-lucide="user-check"></i>
+            <span class="menu-icon">🤝</span>
             <span>Penugasan Pembimbing</span>
-        </a>
-
-        <p class="menu-label">MANAJEMEN</p>
-
-        <a href="{{ route('admin.manajemen-akun.index') }}"
-           class="menu-item {{ request()->routeIs('admin.manajemen-akun.*') ? 'active' : '' }}">
-            <i data-lucide="user-cog"></i>
-            <span>Manajemen Akun</span>
         </a>
 
         <a href="{{ route('admin.monitoring-bimbingan.index') }}"
            class="menu-item {{ request()->routeIs('admin.monitoring-bimbingan.*') ? 'active' : '' }}">
-            <i data-lucide="chart-no-axes-combined"></i>
+            <span class="menu-icon">📊</span>
             <span>Monitoring Bimbingan</span>
         </a>
 
         <a href="{{ route('admin.rekapitulasi.index') }}"
            class="menu-item {{ request()->routeIs('admin.rekapitulasi.*') ? 'active' : '' }}">
-            <i data-lucide="chart-pie"></i>
+            <span class="menu-icon">📑</span>
             <span>Rekapitulasi</span>
-        </a>
-
-        <a href="{{ route('admin.informasi.index') }}"
-           class="menu-item {{ request()->routeIs('admin.informasi.*') ? 'active' : '' }}">
-            <i data-lucide="megaphone"></i>
-            <span>Informasi</span>
         </a>
 
     </nav>
@@ -78,8 +70,8 @@
         <form action="{{ route('logout') }}" method="POST">
             @csrf
 
-            <button type="submit" class="menu-item logout-btn">
-                <i data-lucide="log-out"></i>
+            <button type="submit" class="logout-btn">
+                <span class="menu-icon">🚪</span>
                 <span>Keluar</span>
             </button>
         </form>
