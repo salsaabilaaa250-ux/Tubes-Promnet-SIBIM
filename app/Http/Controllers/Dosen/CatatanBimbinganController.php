@@ -37,10 +37,10 @@ class CatatanBimbinganController extends Controller
             'revisi' => 'nullable|string',
             'status_tindak_lanjut' => 'required|in:Belum Dikerjakan,Sedang Dikerjakan,Selesai',
             'tanggapan_revisi' => 'nullable|string',
-            'status_revisi' => 'required|in:Menunggu Pemeriksaan,Perlu Perbaikan,Disetujui',
+            'status_verifikasi' => 'required|in:Menunggu,Perlu Revisi,Disetujui',
         ]);
 
-        // Memastikan catatan milik mahasiswa bimbingan dosen yang login
+        // Memastikan catatan milik dosen yang sedang login
         $data = DB::table('catatan_bimbingan')
             ->join('pengajuan_bimbingan', 'catatan_bimbingan.id_pengajuan', '=', 'pengajuan_bimbingan.id_pengajuan')
             ->where('catatan_bimbingan.id_catatan', $id)
@@ -52,20 +52,20 @@ class CatatanBimbinganController extends Controller
             abort(404);
         }
 
-        // Menyimpan perubahan
+        // Menyimpan pemeriksaan dosen
         DB::table('catatan_bimbingan')
             ->where('id_catatan', $id)
             ->update([
                 'hasil_bimbingan' => $request->hasil_bimbingan,
                 'revisi' => $request->revisi,
                 'status_tindak_lanjut' => $request->status_tindak_lanjut,
-                'tanggapan_revisi' => $request->tanggapan_revisi,
-                'status_revisi' => $request->status_revisi,
+                'hasil_verifikasi' => $request->tanggapan_revisi,
+                'status_verifikasi' => $request->status_verifikasi,
                 'updated_at' => now(),
             ]);
 
         return redirect()
             ->route('dosen.catatan-bimbingan.index')
-            ->with('success', 'Catatan dan pemeriksaan hasil revisi berhasil disimpan!');
+            ->with('success', 'Pemeriksaan hasil revisi berhasil disimpan!');
     }
 }
